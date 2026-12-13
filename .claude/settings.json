@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl *://www.dongqiudi.com/*)",
+      "Bash(curl *://dongqiudi.com/*)",
+      "Bash(curl *://m.dongqiudi.com/*)",
+      "Bash(curl *://sport-data.dongqiudi.com/*)",
+      "Bash(curl *://sports.sina.cn/*)",
+      "Bash(curl *://sports.sina.com.cn/*)"
+    ]
+  }
+}
