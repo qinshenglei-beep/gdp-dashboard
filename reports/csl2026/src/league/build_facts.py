@@ -148,6 +148,74 @@ for g in ['overall', 'CB', 'FB', 'CM', 'OM', 'ST', 'GK']:
     check(f'{g} sorted', all(rows[k][key] >= rows[k + 1][key] for k in range(len(rows) - 1)))
     check(f'{g} min share >= 8', all((r.get('share_ps') or r['share']) >= 8 - 1e-6 for r in rows))
     lists[g] = dict(pool=L4['pool_' + g], rows=out)
+# ---------- Impect squad rating, opponent levels, receiving zones (ad-hoc pull L8, iteration 1915) ----------
+L8 = R('L8_team_extra')
+check('L8 iteration 1915', L8['iterationId'] == 1915)
+check('ISR dates bracket the season', L8['isr_dates'] == ['2026-03-03', '2026-11-10'] and L8['first_match'] == '2026-03-06')
+for i in IDS:
+    TEAMS[i]['isr0'] = L8['isr'][L8['isr_dates'][0]][str(i)]
+    TEAMS[i]['isr1'] = L8['isr'][L8['isr_dates'][1]][str(i)]
+    TEAMS[i]['isr_ser'] = [[d, L8['isr_series'][d][str(i)]] for d in sorted(L8['isr_series'])]
+check('ISR in (0,1)', all(0 < TEAMS[i][k] < 1 for i in IDS for k in ('isr0', 'isr1')))
+LEV = ['TOP', 'HIGH', 'AVERAGE', 'BOTTOM']
+MC = L8['match_cols']; MR = [dict(zip(MC, r)) for r in L8['matches']]
+check('480 team-matches', len(MR) == 480)
+check('opponent level known for every match', all(r['opponentLevel'] in LEV for r in MR))
+byk = {(r['matchId'], r['squadId']): r for r in MR}
+check('team-match rows mirror', all((r['matchId'], r['opponentSquadId']) in byk and byk[(r['matchId'], r['opponentSquadId'])]['goalsTeam'] == r['goalsOpponent']
+                                    and abs(byk[(r['matchId'], r['opponentSquadId'])]['xgT'] - r['xgO']) < 1e-9 for r in MR))
+TROW = {r[0]: r for r in TABLE}
+for i in IDS:
+    rows = [r for r in MR if r['squadId'] == i]
+    lv = {}
+    for L in LEV:
+        rr = [r for r in rows if r['opponentLevel'] == L]
+        w = sum(1 for r in rr if r['goalsTeam'] > r['goalsOpponent']); d = sum(1 for r in rr if r['goalsTeam'] == r['goalsOpponent'])
+        lv[L] = dict(n=len(rr), w=w, d=d, l=len(rr) - w - d, pts=3 * w + d, gf=sum(r['goalsTeam'] for r in rr), ga=sum(r['goalsOpponent'] for r in rr),
+                     xg=sum(r['xgT'] for r in rr), xga=sum(r['xgO'] for r in rr))
+    TEAMS[i]['lev'] = lv
+    check(f'opp level matches = 30 {i}', sum(v['n'] for v in lv.values()) == 30)
+    check(f'opp level points = points before deductions {i}', sum(v['pts'] for v in lv.values()) == RAWPTS[i])
+    check(f'opp level goals = table GF/GA {i}', sum(v['gf'] for v in lv.values()) == TROW[i][4] and sum(v['ga'] for v in lv.values()) == TROW[i][5])
+    check(f'opp level xG = season xG {i}', abs(sum(v['xg'] for v in lv.values()) - TEAMS[i]['xg']) < 0.01 and abs(sum(v['xga'] for v in lv.values()) - TEAMS[i]['xga']) < 0.01)
+LEVN = {L: sum(TEAMS[i]['lev'][L]['n'] for i in IDS) for L in LEV}
+check('level counts sum to 480', sum(LEVN.values()) == 480)
+RZ = ['BTL', 'OUT_WIDE', 'FDR', 'IN_THE_BOX']
+for i in IDS:
+    rc = L8['recv'][str(i)]
+    check(f'recv matches 30 {i}', rc['matches'] == 30)
+    check(f'recv iteration = match mean {i}', all(abs(rc['own'][k] - rc['own_matchmean'][k]) < 0.01 for k in rc['own']))
+    kk = lambda z: 'BYPASSED_OPPONENTS_RECEIVING_BY_ACTION_AVAILABILITY_' + z
+    check(f'recv zones <= total {i}', sum(rc['own'][kk(z)] for z in RZ) <= rc['own']['BYPASSED_OPPONENTS_RECEIVING'] + 1e-6)
+    TEAMS[i]['recv'] = {'own': {z: rc['own'][kk(z)] for z in RZ}, 'conc': {z: rc['conceded'][kk(z)] for z in RZ},
+                        'own_n': {z: rc['own']['BYPASSED_OPPONENTS_RECEIVING_NUMBER_BY_ACTION_AVAILABILITY_' + z] for z in RZ}}
+# league balance: every team-match is someone's opponent, so league own total = league conceded total
+for z in RZ:
+    check(f'recv league own = conceded {z}', abs(sum(TEAMS[i]['recv']['own'][z] for i in IDS) - sum(TEAMS[i]['recv']['conc'][z] for i in IDS)) < 0.05)
+
+# ---------- Impect player profiles (published player_iteration_profile_scores, iteration 1915) ----------
+# Best fit = highest published profile score among the profiles whose position set overlaps the list's
+# position group AND in whose position set the player has >= 8 full-match equivalents (the report's floor).
+# Profiles whose displayed whole percent equals the best one are all listed. None reached -> no profile shown.
+L7 = R('L7_profiles')
+check('profiles iteration 1915', L7['iterationId'] == 1915)
+PGRP = {'CB': {'CENTRAL_DEFENDER'}, 'FB': {'RIGHT_WINGBACK_DEFENDER', 'LEFT_WINGBACK_DEFENDER'}, 'CM': {'DEFENSE_MIDFIELD', 'CENTRAL_MIDFIELD'},
+        'OM': {'ATTACKING_MIDFIELD', 'RIGHT_WINGER', 'LEFT_WINGER'}, 'ST': {'CENTER_FORWARD'}, 'GK': {'GOALKEEPER'}}
+def pct(v): return int(v * 100 + 0.5)  # half-up whole percent
+for g, grp in PGRP.items():
+    src = L7['lists'][g]
+    check(f'profile list ids {g}', [[r['sq'], r['id']] for r in src['rows']] == [[r['sq'], r['id']] for r in lists[g]['rows']])
+    check(f'profile set {g}', src['profiles'] == sorted(p for p, ps in L7['positions'].items() if set(ps) & grp))
+    for r, pr in zip(lists[g]['rows'], src['rows']):
+        check(f'profile scores in [0,1] {g} {r["id"]}', all(0 <= v <= 1 for v in pr['scores'].values()))
+        cand = sorted(((v, p) for p, v in pr['scores'].items() if pr['setShare'].get(','.join(sorted(L7['positions'][p])), 0) >= 8), reverse=True)
+        if not cand:
+            r['prof'] = None; continue
+        top = pct(cand[0][0])
+        r['prof'] = [[p, pct(v)] for v, p in cand if pct(v) == top]
+        r['prof_set'] = round(max(pr['setShare'][','.join(sorted(L7['positions'][p]))] for p, _ in r['prof']), 1)
+check('profiles: one FB without a qualifying set', sum(1 for g in PGRP for r in lists[g]['rows'] if r['prof'] is None) == 1)
+
 # scorers & final-pass assists (all players, per club entry)
 allp = [dict(sq=k[0], id=k[1], name=names[k][1] if k in names else None, goals=int(v['GOALS']), pens=int(v['GOALS_BY_ACTION_PENALTY_KICK']), xg=round(v['SHOT_XG'], 2),
              fp=int(fpv(*k)[3]), xa=round(v['EXPECTED_GOAL_ASSISTS'], 2), share=round(v['share'], 1)) for k, v in P5.items()]
@@ -161,7 +229,7 @@ scorers, assisters = top('goals'), top('fp')
 for p in scorers[:12]: check(f'scorer KPI == event goals {p["id"]}', p['goals'] == int(fpv(p['sq'], p['id'])[5]))
 
 # ---------- assemble ----------
-LD = dict(ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
+LD = dict(levn=LEVN, isr_dates=L8['isr_dates'], ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
           league=dict(n=240, hw=hw, dr=dr, aw=aw, goals=goals, hgoals=hgoals, agoals=goals - hgoals, sc=sc.most_common(10), btts=btts, o25=o25, nil=nil,
                       bins=L3['lg_bins'], stop=L3['lg_stop'], first=L3['first_goal'], forms=L1['form_league'], n_start=L1['n_start_rows'],
                       corner_types=L2['corner_types'], lg_sp=L2['lg_sp'], first_date=first_date, last_date=last_date,

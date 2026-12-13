@@ -323,6 +323,48 @@ ins('state', (
   ["c", "红牌", f'本赛季共 {LG["reds"]} 次红牌罚下。最多：{joinZ([zh(i) for i,v in order(lambda t:t["reds"]) if v==order(lambda t:t["reds"])[0][1]])}（各 {order(lambda t:t["reds"])[0][1]} 次）；{joinZ([zh(i) for i,v in order(lambda t:t["reds"]) if v==0])}没有红牌。']]))
 assert len(G(cbp,i0)[0][0]) == 1
 
+# ---------- ISR (Impect squad rating) before and after the season ----------
+d0, d1 = F['isr_dates']
+read = PREP.isoformat()
+pg('isr', 'Impect squad rating (ISR)', f'ISR on {dEN(d0)} 2026 (before the season) and {dEN(d1)} 2026 (after the final matchday) • expected share of points v an average European team at a neutral venue (0.50) • rank of 16 in brackets',
+   'Impect 球队实力评级（ISR）', f'2026 年{dZH(d0)}（赛季前）与{dZH(d1)}（末轮后）的 ISR • ISR = 在中立场对阵欧洲平均水平球队的预期得分率（0.50）• 括号内为 16 队中的排名', C[0][0], C[0][1])
+o1 = order(lambda t: float(f2(t['isr1']))); o0 = order(lambda t: float(f2(t['isr0'])))
+dl = order(lambda t: float(f2(t['isr1'])) - float(f2(t['isr0'])))   # change on displayed values
+g1 = G(o1, f2); g0 = G(o0, f2); gu = G(dl, lambda v: ('+' if v > 0 else '−' if v < 0 else '') + f2(abs(v))); gd = G(list(reversed(dl)), lambda v: ('+' if v > 0 else '−' if v < 0 else '') + f2(abs(v)))
+nup = sum(1 for i, v in dl if v > 0); ndn = sum(1 for i, v in dl if v < 0)
+assert len(g1[0][0]) == 1 and len(g0[0][0]) == 1 and dl[-1][1] < 0 < dl[0][1]
+ins('isr', (
+ [["c", "After the season", f'Highest ISR after the final matchday: {gE(g1[0])}, then {gE(g1[1])} and {gE(g1[2])}. Before the season the highest was {gE(g0[0])}.'],
+  ["c", "Change over the season", f'{nup} clubs rose and {ndn} fell. Largest rise: {gE(gu[0])}, then {gE(gu[1])}. Largest fall: {gE(gd[0])}.'],
+  ["c", "Reading the scale", f'ISR is Impect\'s strength index on one scale for men\'s clubs worldwide; 0.50 = an average European team. Impect recomputes the history as coverage grows; values as read on {dEN(read)} {PREP.year}. Ranks use the displayed two-decimal values.']],
+ [["c", "赛季结束后", f'末轮后 ISR 最高：{gZ(g1[0])}，其次为{gZ(g1[1])}和{gZ(g1[2])}。赛季前最高为{gZ(g0[0])}。'],
+  ["c", "赛季中的变化", f'{nup} 队上升，{ndn} 队下降。升幅最大：{gZ(gu[0])}，其次为{gZ(gu[1])}。降幅最大：{gZ(gd[0])}。'],
+  ["c", "数值说明", f'ISR 是 Impect 的球队实力指数，全球男足俱乐部使用同一标尺，0.50 = 欧洲平均水平球队。Impect 会随数据覆盖扩大重新计算历史数值；本页数值读取于 {PREP.year} 年{dZH(read)}。排名按显示的两位小数计算。']]))
+
+# ---------- results by opponent level ----------
+LEV = ['TOP', 'HIGH', 'AVERAGE', 'BOTTOM']; LEVN = F['levn']
+LVE = dict(TOP='Top', HIGH='High', AVERAGE='Average', BOTTOM='Bottom'); LVZ = dict(TOP='最强档', HIGH='较强档', AVERAGE='中游档', BOTTOM='较弱档')
+pg('opplev', 'Results by opponent level', 'Opponent level: the opponent\'s ISR on the match date, in four equal bands of that day\'s 16-club ISR range • points (before deductions) and shot-xG difference per match • n = matches',
+   '对阵不同水平对手的表现', 'Impect 对手水平：比赛日对手的 ISR 在当日 16 队 ISR 区间内四等分归档 • 场均积分（扣分前）与场均射门 xG 差 • n = 场次', C[0][0], C[0][1])
+MINN = 5
+NMIN = min(T[i]['lev'][L]['n'] for i in IDS for L in LEV); NMAX = max(T[i]['lev'][L]['n'] for i in IDS for L in LEV)
+def lvlead(L, desc=True):
+    el = [(i, T[i]['lev'][L]['pts'] / T[i]['lev'][L]['n']) for i in IDS if T[i]['lev'][L]['n'] >= MINN]
+    o = sorted(el, key=lambda x: -x[1] if desc else x[1]); top = f2(o[0][1])
+    return [i for i, v in o if f2(v) == top], top
+def lvE(g, L): return joinE([f'{en(i)} ({g[1]}, n = {T[i]["lev"][L]["n"]})' for i in g[0]])
+def lvZ(g, L): return joinZ([f'{zh(i)}（{g[1]}，{T[i]["lev"][L]["n"]} 场）' for i in g[0]])
+tH, tL, bH, bL = lvlead('TOP'), lvlead('TOP', False), lvlead('BOTTOM'), lvlead('BOTTOM', False)
+ins('opplev', (
+ [["c", "Bands", f'Team-matches by opponent band: Top {LEVN["TOP"]}, High {LEVN["HIGH"]}, Average {LEVN["AVERAGE"]}, Bottom {LEVN["BOTTOM"]}. Bands are set on each match date, so an opponent\'s band can change during the season. Each cell: {NMIN}–{NMAX} matches.'],
+  ["c", "Against Top-band opponents", f'Most points per match (clubs with at least {MINN} such matches): {lvE(tH, "TOP")}. Fewest: {lvE(tL, "TOP")}.'],
+  ["c", "Against Bottom-band opponents", f'Most points per match (at least {MINN} matches): {lvE(bH, "BOTTOM")}. Fewest: {lvE(bL, "BOTTOM")}.']],
+ [["c", "档位", f'按对手档位统计的球队场次：最强档 {LEVN["TOP"]}、较强档 {LEVN["HIGH"]}、中游档 {LEVN["AVERAGE"]}、较弱档 {LEVN["BOTTOM"]}。档位按每个比赛日划分，同一对手在赛季中可处于不同档位。每格 {NMIN}–{NMAX} 场。'],
+  ["c", "对阵最强档对手", f'场均积分最高（此类比赛至少 {MINN} 场的球队）：{lvZ(tH, "TOP")}。最低：{lvZ(tL, "TOP")}。'],
+  ["c", "对阵较弱档对手", f'场均积分最高（至少 {MINN} 场）：{lvZ(bH, "BOTTOM")}。最低：{lvZ(bL, "BOTTOM")}。']]))
+for k in (E, Z): k['opplev']['lev'] = [[L, LVE[L] if k is E else LVZ[L]] for L in LEV]
+assert min(T[i]['lev'][L]['n'] for i in IDS for L in LEV) == 3 and max(T[i]['lev'][L]['n'] for i in IDS for L in LEV) == 12
+
 # ---------- 21-23 ranking heat tables ----------
 RK = {
  'rk_att': [('GF', 'Goals', '进球', lambda t: t['GF'] / 30, 1, 2), ('xg', 'Shot xG', '射门 xG', lambda t: t['xg'] / 30, 1, 2), ('pxg', 'Packing xG', 'Packing xG', lambda t: t['pxg'] / 30, 1, 2),
@@ -331,6 +373,10 @@ RK = {
  'rk_def': [('GA', 'Goals against', '失球', lambda t: t['GA'] / 30, 0, 2), ('xga', 'xG against', '被 xG', lambda t: t['xga'] / 30, 0, 2), ('pxga', 'Packing xG against', '被 Packing xG', lambda t: t['pxga'] / 30, 0, 2),
             ('sha', 'Shots against', '被射门', lambda t: t['sha'] / 30, 0, 1), ('sbo', 'Opp. bypassing us', '被越过人数', lambda t: t['su']['SUFFERED_BYPASSED_OPPONENTS'], 0, 1), ('sbd', 'Def. bypassed', '后卫被越过', lambda t: t['su']['SUFFERED_BYPASSED_DEFENDERS'], 0, 1),
             ('ppda', 'PPDA', 'PPDA', lambda t: t['sc']['PPDA'], 0, 2), ('bw', 'Ball-win removed opp.', '抢断越过对手', lambda t: t['su']['BALL_WIN_REMOVED_OPPONENTS'], 1, 1), ('pr', 'Presses', '压迫次数', lambda t: t['su']['NUMBER_OF_PRESSES'], 1, 1)],
+ 'rk_recv': [('ob', 'Between the lines', '线间接球', lambda t: t['recv']['own']['BTL'], 1, 1), ('ow', 'Out wide', '边路接球', lambda t: t['recv']['own']['OUT_WIDE'], 1, 1),
+             ('of', 'In behind', '身后接球', lambda t: t['recv']['own']['FDR'], 1, 1), ('ox', 'In the box', '禁区内接球', lambda t: t['recv']['own']['IN_THE_BOX'], 1, 1),
+             ('cb', 'Opp. between the lines', '对手线间接球', lambda t: t['recv']['conc']['BTL'], 0, 1), ('cw', 'Opp. out wide', '对手边路接球', lambda t: t['recv']['conc']['OUT_WIDE'], 0, 1),
+             ('cf', 'Opp. in behind', '对手身后接球', lambda t: t['recv']['conc']['FDR'], 0, 1), ('cx', 'Opp. in the box', '对手禁区内接球', lambda t: t['recv']['conc']['IN_THE_BOX'], 0, 1)],
  'rk_duel': [('du', 'Duels won', '对抗成功率', lambda t: t['sc']['RATIO_DUELS'], 1, 'p'), ('ad', 'Aerial duels won', '空中对抗成功率', lambda t: t['sc']['RATIO_AERIAL_DUELS'], 1, 'p'), ('gd', 'Ground duels won', '地面对抗成功率', lambda t: t['sc']['RATIO_GROUND_DUELS'], 1, 'p'),
              ('sbw', 'Second-ball win rate', '二点球争抢成功率', lambda t: t['sc']['RATIO_SECOND_BALL_WINS'], 1, 'p'), ('cbl', 'Critical losses', '关键失误', lambda t: t['su']['CRITICAL_BALL_LOSS_NUMBER'], 0, 1), ('sbn', 'Second balls won', '二点球争抢成功次数', lambda t: t['su']['SECOND_BALL_WIN'], 1, 1),
              ('fo', 'Fouls', '犯规', lambda t: t['su']['NUMBER_OF_FOULS'], 0, 1), ('yc', 'Yellow cards', '黄牌', lambda t: t['su']['YELLOW_CARD'], 0, 2), ('rc', 'Dismissals (season)', '红牌（全季）', lambda t: t['reds'], 0, 0)],
@@ -350,6 +396,7 @@ def toprank(key):
 for key, (te, tz, se, sz) in {
     'rk_att': ('Impect rankings: attacking', 'Impect 排名：进攻', 'Per-match values, ranked 1–16 (1 = highest) • darker green = higher rank', '场均数据，1–16 排名（1 = 最高）• 绿色越深排名越高'),
     'rk_def': ('Impect rankings: defending', 'Impect 排名：防守', 'Per-match values, ranked 1–16 • conceded metrics and PPDA: 1 = lowest • ball wins and presses: 1 = highest', '场均数据，1–16 排名 • 失球类指标与 PPDA：1 = 最低 • 抢断与压迫：1 = 最高'),
+    'rk_recv': ('Impect rankings: receiving zones', 'Impect 排名：接球区域', 'Opponents bypassed per match by receiving passes between the lines, out wide, in behind and in the box • left four: own team, 1 = highest • right four: the team\'s opponents, 1 = lowest', '场均通过线间、边路、身后与禁区内接球越过的对手人数 • 左侧四项：本队，1 = 最高 • 右侧四项：对手，1 = 最低'),
     'rk_duel': ('Impect rankings: duels, ball security and discipline', 'Impect 排名：对抗、球权保护与纪律', 'Duel ratios and per-match counts, ranked 1–16 • critical losses, fouls and cards: 1 = fewest • dismissals are season totals incl. second yellows', '对抗成功率与场均次数，1–16 排名 • 关键失误、犯规与牌：1 = 最少 • 红牌为全季合计（含两黄变一红）')}.items():
     pg(key, te, se, tz, sz, C[5][0], C[5][1])
     o, cnt = toprank(key)
@@ -369,8 +416,8 @@ plist = {
  'overall': ('Overall Impect score: top 20', 'Impect 综合评分：前 20 名', f'Outfield players with at least 8 full-match equivalents for one club (pool: {LS["overall"]["pool"]}) • ranked by Impect score per 90, minutes-weighted across positions', f'在同一球队折合 8 场及以上的非门将球员（样本 {LS["overall"]["pool"]} 人）• 按每 90 分钟 Impect 评分排序，跨位置按出场时间加权'),
  'CB': ('Centre-backs: top 20', '中卫：前 20 名', f'Players with at least 8 full-match equivalents at centre-back (pool: {LS["CB"]["pool"]}) • Impect score per 90 at centre-back', f'中卫位置折合 8 场及以上的球员（样本 {LS["CB"]["pool"]} 人）• 中卫位置每 90 分钟 Impect 评分'),
  'FB': ('Full-backs: top 20', '边后卫：前 20 名', f'Right- and left-backs combined: at least 8 full-match equivalents at full-back (pool: {LS["FB"]["pool"]}) • Impect score per 90, minutes-weighted across right- and left-back', f'左右后卫合并：边后卫位置折合 8 场及以上（样本 {LS["FB"]["pool"]} 人）• 每 90 分钟 Impect 评分，左右后卫按出场时间加权'),
- 'CM': ('Central midfielders: top 20', '中场（后腰 + 中场）：前 20 名', f'Defensive and central midfielders: at least 8 full-match equivalents in these roles (pool: {LS["CM"]["pool"]}) • Impect position score per 90 for the group', f'后腰与中场：该位置组折合 8 场及以上（样本 {LS["CM"]["pool"]} 人）• 该位置组每 90 分钟 Impect 位置评分'),
- 'OM': ('Attacking midfielders and wingers: top 20', '前腰与边锋：前 20 名', f'Attacking midfielders and wingers: at least 8 full-match equivalents in these roles (pool: {LS["OM"]["pool"]}) • Impect position score per 90 for the group', f'前腰与左右边锋：该位置组折合 8 场及以上（样本 {LS["OM"]["pool"]} 人）• 该位置组每 90 分钟 Impect 位置评分'),
+ 'CM': ('Central midfielders: top 20', '中场（后腰 + 中场）：前 20 名', f'Defensive and central midfielders: at least 8 full-match equivalents in these roles (pool: {LS["CM"]["pool"]}) • Impect score per 90, computed by Impect over the whole group', f'后腰与中场：该位置组折合 8 场及以上（样本 {LS["CM"]["pool"]} 人）• 每 90 分钟 Impect 评分（由 Impect 按该位置组整体计算）'),
+ 'OM': ('Attacking midfielders and wingers: top 20', '前腰与边锋：前 20 名', f'Attacking midfielders and wingers: at least 8 full-match equivalents in these roles (pool: {LS["OM"]["pool"]}) • Impect score per 90, computed by Impect over the whole group', f'前腰与左右边锋：该位置组折合 8 场及以上（样本 {LS["OM"]["pool"]} 人）• 每 90 分钟 Impect 评分（由 Impect 按该位置组整体计算）'),
  'ST': ('Strikers: top 10', '中锋：前 10 名', f'At least 8 full-match equivalents at centre-forward (pool: {LS["ST"]["pool"]}) • Impect score per 90 at centre-forward', f'中锋位置折合 8 场及以上（样本 {LS["ST"]["pool"]} 人）• 中锋位置每 90 分钟 Impect 评分'),
  'GK': (f'Goalkeepers: all {LS["GK"]["pool"]} qualified', f'门将：全部 {LS["GK"]["pool"]} 名合格门将', 'At least 8 full matches in goal • ranked by goals prevented per 90 (post-shot xG faced minus goals conceded)', '门将位置折合 8 场及以上 • 按每 90 分钟扑救贡献排序（面对的射正后 xG 减失球）'),
 }
@@ -403,19 +450,21 @@ prepE = f'{PREP.day} {PREP.strftime("%B")} {PREP.year}'; prepZ = f'{PREP.year} �
 E['method']['items'] = [
  ["Source", "All figures come from Impect event data for the Chinese Super League 2026 (240 matches). Team values are per match unless stated; player values are per 90 minutes unless stated."],
  ["Player threshold", "Players need at least 8 full-match equivalents (720 minutes) for one club. Players who moved between CSL clubs are listed separately for each club."],
- ["Overall and full-back scores", "The overall list and the full-back list use a minutes-weighted average of each player's Impect score per 90 across the positions he played. Centre-back, centre-forward and goalkeeper lists use the score for that position; the midfield and attacking-midfield/winger lists use Impect's position-group scores."],
+ ["Overall and full-back scores", "The overall list and the full-back list use a minutes-weighted average of each player's Impect score per 90 across the positions he played. Centre-back and centre-forward lists use the score at that position; the midfield and attacking-midfield/winger lists use the Impect score that Impect computes over the whole position group (defensive + central midfield; attacking midfield + wingers)."],
  ["Multiple lists", "A player can appear in more than one list (for example the overall list and a position list) when he meets the threshold in each."],
  ["Analyses", "Some aggregations (expected points, game state, goal timing, first goals, comebacks, set-piece splits) were produced with custom analyses on Impect data rather than standard platform reports. They were checked against Impect's own totals (goals, shots, xG, cards)."],
- ["Impect score", "Impect's packing-based player rating per 90 minutes, split into offensive and defensive components."],
+ ["Impect score", "Impect's packing-based player rating per 90 minutes, split into offensive and defensive components. It is the same metric for every outfield position and is not built around one position's tasks, so each position list compares players only within that position group and adds position-related columns and the Impect profile fit."],
+ ["Impect profiles", "Impect's published profile scores (0–100%): each profile weights KPIs and scores for one position set and is ranked among all players in that set, without a minutes floor. Shown: the highest-scoring profile covering the list's positions in which the player has at least 8 full-match equivalents (profiles that round to the same percent are all listed; – = none reached 8). A profile measures closeness to a role, not quality. Chinese profile names are this report's translations."],
  ["Goalkeepers", "Goals prevented = post-shot xG faced minus goals conceded, per 90 minutes."],
 ]
 Z['method']['items'] = [
  ["数据来源", "所有数据均来自 Impect 2026 中超联赛事件数据（240 场）。球队数据除特别说明外为场均；球员数据除特别说明外为每 90 分钟。"],
  ["球员门槛", "球员须在同一球队折合 8 场（720 分钟）及以上。赛季中在中超球队之间转会的球员按球队分别列出。"],
- ["综合与边后卫评分", "综合榜和边后卫榜采用球员在各位置每 90 分钟 Impect 评分按出场时间加权的平均值。中卫、中锋和门将榜使用该位置评分；中场榜与前腰/边锋榜使用 Impect 的位置组评分。"],
+ ["综合与边后卫评分", "综合榜和边后卫榜采用球员在各位置每 90 分钟 Impect 评分按出场时间加权的平均值。中卫榜和中锋榜使用该位置的 Impect 评分；中场榜与前腰/边锋榜使用 Impect 按整个位置组（后腰 + 中场；前腰 + 左右边锋）计算的 Impect 评分。"],
  ["多榜单", "球员在多个榜单均达到门槛时，可同时出现在多个榜单中（例如综合榜与位置榜）。"],
  ["分析方式", "部分汇总（预期积分、比分状态、进球时间、首开纪录、落后后积分、定位球拆分）为基于 Impect 数据的自定义分析，而非平台标准报告；已与 Impect 官方合计（进球、射门、xG、红黄牌）核对。"],
- ["Impect 评分", "Impect 基于 Packing 的每 90 分钟球员评分，分为进攻与防守两部分。"],
+ ["Impect 评分", "Impect 基于 Packing 的每 90 分钟球员评分，分为进攻与防守两部分。所有非门将位置使用同一指标，并非针对某一位置的专项任务设计；因此各位置榜单只在同一位置组内比较，并另列该位置相关数据与 Impect 角色画像。"],
+ ["Impect 角色画像", "Impect 公布的角色画像评分（0–100%）：每种画像对某一位置集合的若干指标加权，并在该位置集合的全部球员中排名，不设出场门槛。表中显示覆盖本榜位置、且球员在该位置集合折合 8 场及以上的画像中得分最高者（四舍五入后百分比相同的全部列出；– 表示没有达到 8 场的画像）。画像反映与某种角色的吻合程度，不代表水平高低。画像中文名为本报告译名。"],
  ["门将", "扑救贡献 = 面对的射正后 xG 减去失球，按每 90 分钟计算。"],
 ]
 E['notes']['items'] = [
@@ -426,6 +475,8 @@ E['notes']['items'] = [
  ["Data version", f'Compared with the 9 November 2026 data snapshot, a re-pull on 13 December 2026 changed values in one match only (Shandong Taishan 3–1 Chongqing, 16 May); this report uses the re-pulled data.'],
  ["Rankings", "Ranks are based on the values as displayed (after rounding); clubs or players with equal displayed values share a rank."],
  ["Names", "Player names follow the Impect database spelling."],
+ ["Squad rating and opponent level", "ISR = Impect squad rating: expected share of points, (3 × wins + draws) / 3, against an average European team at a neutral venue (0.50); one worldwide scale for men's clubs, with non-European clubs placed on it through squad market value. Opponent level = the opponent's latest ISR on or before the match date, in four equal slices of that day's 16-club range (the Impect portal uses a reference competition, so its levels can differ). Ad-hoc analyses, checked against each club's matches, points, goals and xG."],
+ ["Receiving zones", "Opponents bypassed per match by receiving a team-mate's pass, by zone: between the lines = defensive, central and attacking midfield zones; out wide = wing and full-back zones; in behind = behind the defensive line from a pass played in front of it; in the box = the opponent's box. Opponents' values = what each club allowed. Ad-hoc analysis, checked against per-match sums."],
 ]
 Z['notes']['items'] = [
  ["范围", f'仅统计联赛，2026 年{dZH(LG["first_date"])} – {dZH(LG["last_date"])}。数据截止：2026 年 11 月 8 日。报告日期：{prepZ}。'],
@@ -435,10 +486,16 @@ Z['notes']['items'] = [
  ["数据版本", f'与 2026 年 11 月 9 日的数据快照相比，12 月 13 日重新拉取的数据仅有 1 场比赛的数值发生变化（5月16日 山东泰山 3–1 重庆）；本报告使用重新拉取后的数据。'],
  ["排名", "排名按显示数值（四舍五入后）计算；显示数值相同的球队或球员并列同一名次。"],
  ["姓名", "球员姓名沿用 Impect 数据库写法。"],
+ ["球队实力评级与对手水平", "ISR = Impect 球队实力评级：在中立场对阵欧洲平均水平球队的预期得分率，即（3 × 胜 + 平）/ 3，0.50 = 欧洲平均。全球男足俱乐部使用同一标尺，欧洲以外的球队由 Impect 通过球队身价置于该标尺上。对手水平 = 对手在比赛日当天或之前最近一次的 ISR，在当日 16 支中超球队 ISR 区间内四等分归档（Impect 平台按参照联赛分档，因此档位可能不同）。两者均为自定义分析，已与各队 30 场比赛的积分、进球和 xG 核对。"],
+ ["接球区域", "通过接到队友传球场均越过的对手人数，按区域划分：线间 = 后腰、中场、前腰区域；边路 = 边锋与边后卫区域；身后 = 从对手防线前传出、在防线身后接球；禁区内 = 对手禁区。对手数值 = 各队被对手完成的数值。自定义分析；赛季数值已与逐场合计核对。"],
 ]
 # ---------- style-of-play definitions (Impect squad_style_of_play glossary, 43 factors, all weight 1) ----------
-pg('styledef', 'Style-of-play definitions', 'How Impect builds the six style values on page 7 • factors as listed in the Impect style-of-play glossary, all weighted equally',
-   '比赛风格说明', '第 7 页六种比赛风格的构成 • 指标依据 Impect 比赛风格词表，各指标权重相同', C[7][0], C[7][1])
+ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('isr', 0), ('opplev', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
+         ('sp', 4), ('corners', 4), ('timing', 4), ('state', 4), ('rk_att', 5), ('rk_def', 5), ('rk_duel', 5), ('rk_recv', 5),
+         ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7), ('styledef', 7)]
+STYLE_PG = 3 + [k for k, _ in ORDER].index('style')
+pg('styledef', 'Style-of-play definitions', f'How Impect builds the six style values on page {STYLE_PG} • factors as listed in the Impect style-of-play glossary, all weighted equally',
+   '比赛风格说明', f'第 {STYLE_PG} 页六种比赛风格的构成 • 指标依据 Impect 比赛风格词表，各指标权重相同', C[7][0], C[7][1])
 # marks: 'i' = inverted (lower value ranks higher); 'o' = measured on the opponent (the less the opponent achieves, the higher)
 SD = [
  ('POSSESSION_AND_CONTROL', 'Possession and control', '控球主导',
@@ -505,9 +562,6 @@ cover = dict(
   tiles=[["冠军", "大连英博", f'{T[dal]["pts"]} 分，与成都同分'], ["场均进球", f2(g / n), f'{n} 场共 {g} 球'], ["主胜率", pc(LG['hw'] / n), f'主胜 {LG["hw"]}、平 {LG["dr"]}、客胜 {LG["aw"]}'], ["最佳射手", f'{top_sc["goals"]} 球', f'{top_sc["name"]}（{zh(top_sc["sq"])}）']],
   body=f'大连英博与成都蓉城同积 {T[dal]["pts"]} 分，大连凭两回合交锋全胜列第一。共 {len(ded)} 支球队被扣分（合计 {dsum} 分）。全季进球 {g} 个（场均 {f2(g/n)}），射门 xG 合计 {f1(LG["xg"])}。本报告涵盖赛果、球队画像、进攻与防守、定位球与比赛进程、Impect 球队排名以及分位置球员排行榜。',
   foot=f'数据：Impect &nbsp;•&nbsp; 报告日期 {prepZ} &nbsp;•&nbsp; 数据截止 2026 年 11 月 8 日 &nbsp;•&nbsp; 仅统计联赛；积分榜已计入联赛扣分'))
-ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
-         ('sp', 4), ('corners', 4), ('timing', 4), ('state', 4), ('rk_att', 5), ('rk_def', 5), ('rk_duel', 5),
-         ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7), ('styledef', 7)]
 for lang, P, cv in (('en', E, cover['en']), ('zh', Z, cover['zh'])):
     secs = []
     for si, s in enumerate(SEC):

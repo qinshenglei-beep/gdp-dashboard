@@ -77,12 +77,14 @@ function rankCol(title, fn, desc, fmt, w = 380) {
 }
 
 // ===== cover
+// Official CSL competition logo: none is available from Impect; set CSL_LOGO to the path/URL of the file supplied by the user.
+const CSL_LOGO = "";
 const C = T.cover;
 pages.push({cover: true, html: (n, total) => `<section class="page dark">
 <div style="position:absolute;left:80px;top:68px">${logo(258)}</div>
 <div style="position:absolute;right:70px;top:60px;width:130px;height:130px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#27272a;font-size:${ZHL ? 30 : 22}px;text-align:center;line-height:${ZHL ? 38 : 26}px">${ZHL ? "中超<br>联赛" : "Chinese<br>Super<br>League"}</div>
 <div style="position:absolute;left:80px;top:180px;font-size:31px;color:#a1a1aa">${C.kicker}</div>
-<div style="position:absolute;left:80px;top:250px;width:200px;height:200px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center">${crest(10047, 176)}</div>
+<div style="position:absolute;left:80px;top:250px;width:200px;height:200px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center">${CSL_LOGO ? `<img src="${CSL_LOGO}" style="max-width:176px;max-height:176px" alt="">` : `<div style="text-align:center;color:#065f46;font-weight:700;font-size:${ZHL ? 40 : 30}px;line-height:${ZHL ? 52 : 38}px">${ZHL ? "2026<br>中超联赛" : "CSL<br>2026"}</div>`}</div>
 <div style="position:absolute;left:322px;top:258px;font-size:${ZHL ? 100 : 92}px;font-weight:700;line-height:118px">${C.name}</div>
 <div style="position:absolute;left:322px;top:378px;font-size:27px;color:#e4e4e7">${C.sub}</div>
 <div style="position:absolute;left:322px;top:432px;display:flex;gap:14px;font-size:21px;font-weight:500">${C.pills.map((p, i) => `<span style="background:${i ? '#3f3f46' : '#065f46'};color:#fff;border-radius:999px;padding:6px 16px">${p}</span>`).join("")}</div>
@@ -137,6 +139,36 @@ pages.push({crumb: T.contents, title: T.contents, sub: T.contentsSub, body: T.se
     return `<div style="padding:0 24px">${legend([[l1, c1], [l2, c2]])}</div>` + `<div style="padding:8px 24px 0">` + o.map(id => { const t = TM[id]; return `<div style="display:flex;align-items:center;height:42px;border-top:1px solid #f4f4f5"><span style="width:34px;flex:none">${crest(id, 24)}</span><span style="width:96px;flex:none;font-size:16.5px">${ts(id)}</span><span style="width:40px;flex:none;text-align:right;font-size:16px;color:${c1};font-weight:700">${f0(t[k1])}</span><span style="width:160px;flex:none;display:flex;justify-content:flex-end;margin-left:6px"><span style="height:20px;width:${t[k1] / mx * 150}px;background:${c1};border-radius:2px 0 0 2px"></span></span><span style="width:160px;flex:none;border-left:1px solid #a1a1aa"><span style="display:block;height:20px;width:${t[k2] / mx * 150}px;background:${c2};border-radius:0 2px 2px 0"></span></span><span style="width:40px;flex:none;font-size:16px;color:${c2};font-weight:700;margin-left:4px">${f0(t[k2])}</span></div>`; }).join("") + `</div>`;
   }
   page("split", card(0, 0, 595, 804, h3(ZHL ? "主场与客场积分" : "Home and away points", ZHL ? "按合计排序" : "sorted by total") + pair("", "ph", "pa", U.home, U.away, "#16a34a", "#3b82f6")) + card(610, 0, 585, 804, h3(ZHL ? "上半程与下半程积分" : "Points by half of the season", ZHL ? "按合计排序" : "sorted by total") + pair("", "p1", "p2", U.h1, U.h2, "#71717a", "#10b981")) + insCol(P.split.ins));
+})();
+
+// ===== Impect squad rating (ISR): before v after the season
+(function () {
+  const d2 = v => Number(f2(v));
+  const rk = (id, k) => 1 + IDS.filter(j => d2(TM[j][k]) > d2(TM[id][k]) + 1e-9).length;
+  const o = IDS.slice().sort((a, b) => d2(TM[b].isr1) - d2(TM[a].isr1) || d2(TM[b].isr0) - d2(TM[a].isr0) || TM[b].isr1 - TM[a].isr1);
+  const all = IDS.flatMap(id => [TM[id].isr0, TM[id].isr1]);
+  const lo = Math.floor(Math.min(...all) * 20) / 20, hi = Math.ceil(Math.max(...all) * 20) / 20;
+  const CW = 560, sx = v => (v - lo) / (hi - lo) * CW;
+  const C0 = "#a1a1aa", C1 = "#16a34a";
+  let ax = "", axl = "";
+  for (let i = 0; lo + i * 0.05 <= hi + 1e-9; i++) { const v = lo + i * 0.05; ax += `<span style="position:absolute;left:${sx(v)}px;top:0;bottom:0;border-left:1px solid #f4f4f5"></span>`; axl += `<span style="position:absolute;left:${sx(v) - 20}px;top:0;width:40px;text-align:center">${f2(v)}</span>`; }
+  const rows = o.map(id => { const t = TM[id], a = sx(t.isr0), b = sx(t.isr1), dd = d2(t.isr1) - d2(t.isr0);
+    return `<div style="display:flex;align-items:center;height:39px;border-top:1px solid #f4f4f5;font-size:16.5px"><span style="width:34px;flex:none">${crest(id, 24)}</span><span style="width:104px;flex:none">${ts(id)}</span><span style="width:92px;flex:none;text-align:right;color:#52525b">${f2(t.isr0)} <span style="font-size:13.5px">(${rk(id, 'isr0')})</span></span><span style="width:${CW}px;flex:none;position:relative;height:39px;margin:0 22px">${ax}<span style="position:absolute;left:${Math.min(a, b)}px;width:${Math.abs(b - a)}px;top:18px;height:3px;background:${dd >= 0 ? '#bbf7d0' : '#fecaca'}"></span><span style="position:absolute;left:${a - 7}px;top:12px;width:14px;height:14px;border-radius:7px;background:${C0}"></span><span style="position:absolute;left:${b - 8}px;top:11px;width:16px;height:16px;border-radius:8px;background:${C1}"></span></span><span style="width:92px;flex:none;font-weight:700">${f2(t.isr1)} <span style="font-size:13.5px;font-weight:400;color:#52525b">(${rk(id, 'isr1')})</span></span><span style="width:70px;flex:none;text-align:right;color:${dd > 0 ? '#15803d' : dd < 0 ? '#b91c1c' : '#52525b'}">${sgn(dd, 2)}</span></div>`; }).join("");
+  const hd = `<div style="display:flex;font-size:14px;color:#71717a;height:22px;margin-top:4px"><span style="width:138px"></span><span style="width:92px;text-align:right">${ZHL ? "赛季前" : "Before"}</span><span style="width:${CW}px;margin:0 22px;position:relative;font-size:13.5px">${axl}</span><span style="width:92px">${ZHL ? "末轮后" : "After"}</span><span style="width:70px;text-align:right">${ZHL ? "变化" : "Change"}</span></div>`;
+  const lg = legend([[ZHL ? "2026年3月3日（赛季前）" : "3 Mar 2026 (before the season)", C0], [ZHL ? "2026年11月10日（末轮后）" : "10 Nov 2026 (after the final matchday)", C1]]);
+  page("isr", card(0, 0, 1190, 804, h3(ZHL ? "ISR：赛季前与末轮后" : "ISR before and after the season", ZHL ? "按末轮后 ISR 排序" : "sorted by ISR after the season") + `<div style="padding:8px 28px 0">${lg}${hd}${rows}</div>`) + insCol(P.isr.ins));
+})();
+
+// ===== results by Impect opponent level
+(function () {
+  const L = P.opplev.lev;
+  const th1 = `<tr><th></th><th></th>${L.map(l => `<th colspan="3" style="text-align:center;font-size:17px;border-bottom:2px solid #d4d4d8">${l[1]}</th>`).join("")}</tr>`;
+  const sub = ["n", ZHL ? "场均积分" : "Pts/m", ZHL ? "场均 xG 差" : "xG diff/m"];
+  const th2 = `<tr><th></th><th>${U.club}</th>${L.map(() => sub.map((h, k) => `<th class="n" style="font-size:14.5px;${k == 0 ? 'padding-left:26px!important' : ''}">${h}</th>`).join("")).join("")}</tr>`;
+  const ppm = L.map(l => IDS.filter(id => TM[id].lev[l[0]].n).map(id => TM[id].lev[l[0]].pts / TM[id].lev[l[0]].n));
+  const rows = IDS.map(id => `<tr style="height:30px"><td style="width:34px;padding:0 6px!important">${crest(id, 22)}</td><td style="font-size:16.5px;white-space:nowrap">${tn(id)}</td>${L.map((l, li) => { const v = TM[id].lev[l[0]]; if (!v.n) return `<td class="n" style="padding-left:26px!important">0</td><td class="n">–</td><td class="n">–</td>`; const p = v.pts / v.n, x = (v.xg - v.xga) / v.n, t = (p) / 3; return `<td class="n" style="padding-left:26px!important;color:#71717a">${v.n}</td><td class="n" style="font-weight:700;background:${ramp(GREEN, t)};color:${t > 0.6 ? '#fff' : '#18181b'}">${f2(p)}</td><td class="n" style="color:${x > 0 ? '#15803d' : x < 0 ? '#b91c1c' : '#52525b'}">${sgn(x, 2)}</td>`; }).join("")}</tr>`).join("");
+  const cap = ZHL ? "表格按最终排名排序。场均积分按扣分前积分计算（0–3，颜色越深越高）；xG 差 = 射门 xG − 被射门 xG。" : "Rows in final-table order. Points per match before deductions (0–3, darker = more); xG diff = shot xG for − shot xG against.";
+  page("opplev", card(0, 0, 1800, 576, `<div style="padding:6px 22px 0"><table class="tbl c pt" style="font-size:16.5px">${th1}${th2}${rows}</table><div class="cap" style="margin-top:4px">${cap}</div></div>`) + insRow(P.opplev.ins, 594, 210));
 })();
 
 // ===== style heat table
@@ -258,12 +290,12 @@ function heat(key) {
   const rows = IDS.map(id => `<tr style="height:37px"><td style="width:34px;padding:0 6px">${crest(id, 24)}</td><td style="font-size:17px;white-space:nowrap">${ts(id)}</td>${cols.map(c => { const r = c.r[id], t = 1 - (r - 1) / 15; return `<td style="text-align:center;background:${ramp(GREEN, t)};color:${t > 0.6 ? '#fff' : '#18181b'};padding:1px 2px"><div style="font-size:16px;font-weight:700;line-height:18px">${r}</div><div style="font-size:12px;line-height:14px;opacity:.85">${fmt(c, c.v[id])}</div></td>`; }).join("")}</tr>`).join("");
   page(key, card(0, 0, 1800, 704, `<div style="padding:10px 18px 0"><table style="border-collapse:separate;border-spacing:2px;width:100%"><tr><th></th><th></th>${cols.map(c => `<th style="font-size:15px;font-weight:600;color:#3f3f46;line-height:18px;padding:4px 2px;text-align:center">${ZHL ? c.zh : c.en}</th>`).join("")}</tr>${rows}</table></div>`) + `<div class="ins" style="left:0;top:722px;bottom:auto;width:1800px;height:82px;padding-top:16px"><div class="t" style="font-size:21px">${P[key].ins[0][1]}<span style="font-weight:400;font-size:19.5px;margin-left:24px;color:#27272a">${P[key].ins[0][2]}</span></div></div>`);
 }
-["rk_att", "rk_def", "rk_duel"].forEach(heat);
+["rk_att", "rk_def", "rk_duel", "rk_recv"].forEach(heat);
 
 // ===== player tables
 const posTxt = r => r.pos.map(p => `${U.pos_[p[0]]} ${f1(p[1])}`).join(" · ");
 function ptable(key, cols, rows, rowH = 33, fs = 16.5) {
-  const head = `<tr><th style="width:40px">#</th><th>${U.player}</th><th>${U.club}</th>${cols.map(c => `<th class="${c[0] === U.pos ? '' : 'n'}" style="line-height:17px;font-size:14px">${c[0]}</th>`).join("")}</tr>`;
+  const head = `<tr><th style="width:40px">#</th><th>${U.player}</th><th>${U.club}</th>${cols.map(c => `<th class="${c[0] === U.pos || (c[2] || "").includes("text-align:left") ? "" : "n"}" style="line-height:17px;font-size:14px">${c[0]}</th>`).join("")}</tr>`;
   const body = rows.map((r, i) => `<tr style="height:${rowH}px"><td style="color:#71717a">${r.rk}.</td><td style="font-weight:600;white-space:nowrap">${r.name}</td><td style="white-space:nowrap">${crest(r.sq, 20)} <span style="vertical-align:4px">${ts(r.sq)}</span></td>${cols.map(c => `<td class="n" style="${c[2] || ''}">${c[1](r)}</td>`).join("")}</tr>`).join("");
   return `<table class="tbl c pt" style="font-size:${fs}px">${head}${body}</table>`;
 }
@@ -287,23 +319,35 @@ const pacc = [ZHL ? "传球成功率" : "Pass acc.", r => pc(r.RATIO_PASSING_ACC
 const byp = [ZHL ? "越过对手" + per : "Opp. bypassed" + per, r => f1(r.BYPASSED_OPPONENTS)], bwin = [ZHL ? "抢断越过对手" + per : "Ball-win removed" + per, r => f1(r.BALL_WIN_REMOVED_OPPONENTS)];
 const press = [ZHL ? "压迫" + per : "Presses" + per, r => f1(r.NUMBER_OF_PRESSES)], xa90 = ["xA" + per, r => f2(r.EXPECTED_GOAL_ASSISTS)], xg90 = ["xG" + per, r => f2(r.SHOT_XG)], recv = [ZHL ? "接球越过后卫" + per : "Def. bypassed receiving" + per, r => f1(r.BYPASSED_DEFENDERS_RECEIVING)];
 const shots = [ZHL ? "射门" + per : "Shots" + per, r => f2(r.SHOT_AT_GOAL_NUMBER)], gt = [U.goals, r => r.goals], at = [U.ast, r => r.fp];
+// Impect player-profile names (EN from Impect's profile codes; ZH = this report's translation)
+const PROF = {
+  AERIALLY_DOMINANT_CB: ["Aerially dominant CB", "制空型中卫"], AGGRESSIVE_CB: ["Aggressive CB", "侵略型中卫"], BALL_PLAYING_CB: ["Ball-playing CB", "出球型中卫"], STRATEGIC_CB: ["Strategic CB", "策略型中卫"],
+  CLASSIC_BACK_4_RB: ["Classic back-four RB", "传统型右后卫"], CLASSIC_BACK_4_LB: ["Classic back-four LB", "传统型左后卫"], CREATIVE_RB: ["Creative RB", "创造型右后卫"], CREATIVE_LB: ["Creative LB", "创造型左后卫"],
+  RIGHT_WINGBACK: ["Right wing-back", "右翼卫"], LEFT_WINGBACK: ["Left wing-back", "左翼卫"],
+  ANCHORMAN: ["Anchorman", "拖后型后腰"], BALL_WINNING_MIDFIELDER: ["Ball-winning midfielder", "抢球型中场"], BOX_TO_BOX_MIDFIELDER: ["Box-to-box midfielder", "全能型中场"], DEEP_LYING_PLAYMAKER: ["Deep-lying playmaker", "拖后组织者"], CENTRAL_CREATOR: ["Central creator", "中路创造者"],
+  CLASSIC_RIGHT_WINGER: ["Classic right winger", "传统型右边锋"], CLASSIC_LEFT_WINGER: ["Classic left winger", "传统型左边锋"], DEEP_RUNNING_RIGHT_WINGER: ["Deep-running right winger", "前插型右边锋"], DEEP_RUNNING_LEFT_WINGER: ["Deep-running left winger", "前插型左边锋"],
+  DEFENSIVE_RIGHT_WINGER: ["Defensive right winger", "防守型右边锋"], DEFENSIVE_LEFT_WINGER: ["Defensive left winger", "防守型左边锋"], DEEP_LYING_STRIKER: ["Deep-lying striker", "回撤型前锋"],
+  COMPLETE_FORWARD: ["Complete forward", "全能型前锋"], DEEP_RUNNING_STRIKER: ["Deep-running striker", "前插型前锋"], POACHER: ["Poacher", "抢点型前锋"], PRESSING_STRIKER: ["Pressing striker", "压迫型前锋"], SECOND_STRIKER: ["Second striker", "影锋"], TARGET_MAN: ["Target man", "支点型前锋"],
+  BALL_PLAYING_GK: ["Ball-playing GK", "出球型门将"], BOX_DEFENDER_GK: ["Box-defender GK", "禁区控制型门将"], SHOT_STOPPER_GK: ["Shot-stopper GK", "扑救型门将"], SWEEPER_GK: ["Sweeper GK", "清道夫型门将"],
+};
+const profC = [ZHL ? "最吻合的 Impect 角色画像" : "Best-fit Impect profile", r => r.prof ? r.prof.map(p => PROF[p[0]][ZHL ? 1 : 0]).join(" / ") + ` <b>${r.prof[0][1]}%</b>` : "–", "text-align:left;font-size:14px;white-space:nowrap;color:#3f3f46"];
 const fmPos = [ZHL ? "该位置折合场次" : "Full matches in role", r => f1(r.share)];
 const posNote = ZHL ? "位置列为该球员在该队全部位置的出场分布；折合场次为该位置（组）的出场。评分及每 90 分钟数据为该位置（组）数据；进球与助攻为该队全季合计。" : "Positions list all of the player's minutes at that club; full matches count the role (group) only. Scores and per-90 values are for the role (group); goals and assists are season totals for that club.";
-plPage("CB", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], pacc, aer, byp, bwin], posNote);
-plPage("FB", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], byp, xa90, bwin, press], posNote);
-plPage("CM", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], pacc, byp, bwin, press], posNote);
-plPage("OM", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], xg90, xa90, recv, gt, at], posNote);
-plPage("ST", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], xg90, shots, recv, aer, gt, at], posNote);
-plPage("GK", [fmC, [ZHL ? "扑救贡献" + per : "Goals prevented" + per, r => f2(r.GK_PREVENTED_GOALS_TOTAL_POSTSHOT_XG), bold], [ZHL ? "失球" + per : "Conceded" + per, r => f2(r.CONCEDED_GOALS)], [ZHL ? "射正后 xG" + per : "Post-shot xG faced" + per, r => f2(r.CONCEDED_POSTSHOT_XG)], [ZHL ? "高空球接/击出率" : "High balls caught/punched", r => pc(r.GK_CAUGHT_AND_PUNCHED_HIGH_BALLS_PERCENT)], [ZHL ? "长传成功率" : "Successful launches", r => pc(r.GK_SUCCESSFUL_LAUNCHES_PERCENT)], [ZHL ? "传球成功率" : "Pass acc.", r => pc(r.RATIO_PASSING_ACCURACY)], [U.score, sc]], ZHL ? "长传指 35 米以上的运动战传球（不含球门球）。" : "Launches are open-play passes over 35 m (goal kicks excluded).");
+plPage("CB", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], pacc, aer, byp, bwin, profC], posNote);
+plPage("FB", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], byp, xa90, bwin, press, profC], posNote);
+plPage("CM", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], pacc, byp, bwin, press, profC], posNote);
+plPage("OM", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], xg90, xa90, recv, gt, at, profC], posNote);
+plPage("ST", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], xg90, shots, recv, aer, gt, at, profC], posNote);
+plPage("GK", [fmC, [ZHL ? "扑救贡献" + per : "Goals prevented" + per, r => f2(r.GK_PREVENTED_GOALS_TOTAL_POSTSHOT_XG), bold], [ZHL ? "失球" + per : "Conceded" + per, r => f2(r.CONCEDED_GOALS)], [ZHL ? "射正后 xG" + per : "Post-shot xG faced" + per, r => f2(r.CONCEDED_POSTSHOT_XG)], [ZHL ? "高空球接/击出率" : "High balls caught/punched", r => pc(r.GK_CAUGHT_AND_PUNCHED_HIGH_BALLS_PERCENT)], [ZHL ? "长传成功率" : "Successful launches", r => pc(r.GK_SUCCESSFUL_LAUNCHES_PERCENT)], [ZHL ? "传球成功率" : "Pass acc.", r => pc(r.RATIO_PASSING_ACCURACY)], [U.score, sc], profC], ZHL ? "长传指 35 米以上的运动战传球（不含球门球）。" : "Launches are open-play passes over 35 m (goal kicks excluded).");
 
 // ===== appendix
-function listPage(key, extra) {
-  const it = P[key].items; const half = Math.ceil(it.length / 2);
+function listPage(key, extra, split) {
+  const it = P[key].items; const half = split || Math.ceil(it.length / 2);
   const col = (arr, x) => card(x, 0, 890, 804, `<div style="padding:26px 34px">${arr.map(r => `<div style="margin-bottom:26px"><div style="font-size:22px;font-weight:600;color:#065f46">${r[0]}</div><div style="font-size:19.5px;line-height:31px;margin-top:6px">${r[1]}</div></div>`).join("")}${x && extra ? extra : ""}</div>`);
   page(key, col(it.slice(0, half), 0) + col(it.slice(half), 910));
 }
 listPage("method");
-listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfdf5;border-radius:10px;font-size:18px;line-height:28px">${ZHL ? `数据核对：报告生成时自动执行 ${LD.n_checks} 项一致性检查（由 240 场赛果重算积分榜、扣分、进球时段合计、红牌与事件列表、球员进球与球队合计、出场门槛等），全部通过。` : `Data checks: ${LD.n_checks} automated consistency checks ran when this report was built (table recomputed from the 240 results, deductions, goal-timing totals, red cards against the event list, player goals against team totals, playing-time thresholds); all passed.`}</div>`);
+listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfdf5;border-radius:10px;font-size:18px;line-height:28px">${ZHL ? `数据核对：报告生成时自动执行 ${LD.n_checks} 项一致性检查（由 240 场赛果重算积分榜、扣分、进球时段合计、红牌与事件列表、球员进球与球队合计、出场门槛、ISR 与对手档位下的积分/进球/xG 合计、接球区域逐场合计等），全部通过。` : `Data checks: ${LD.n_checks} automated consistency checks ran when this report was built (table recomputed from the 240 results, deductions, goal-timing totals, red cards against the event list, player goals against team totals, playing-time thresholds, points/goals/xG by opponent level against season totals, receiving zones against per-match sums); all passed.`}</div>`, 6);
 
 // style-of-play definitions (appendix)
 (function () {

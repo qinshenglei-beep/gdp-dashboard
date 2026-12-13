@@ -42,6 +42,8 @@ window.T = {
   "xpts",
   "numbers",
   "split",
+  "isr",
+  "opplev",
   "style",
   "forms",
   "poss",
@@ -59,6 +61,7 @@ window.T = {
   "rk_att",
   "rk_def",
   "rk_duel",
+  "rk_recv",
   "pl_overall",
   "pl_ga",
   "pl_CB",
@@ -91,6 +94,14 @@ window.T = {
     [
      "Home and away, first and second half of the season",
      6
+    ],
+    [
+     "Impect squad rating (ISR)",
+     7
+    ],
+    [
+     "Results by opponent level",
+     8
     ]
    ]
   ],
@@ -100,19 +111,19 @@ window.T = {
    [
     [
      "Style of play",
-     7
-    ],
-    [
-     "Starting formations",
-     8
-    ],
-    [
-     "Possession and territory",
      9
     ],
     [
-     "Where the touches happen: match phases",
+     "Starting formations",
      10
+    ],
+    [
+     "Possession and territory",
+     11
+    ],
+    [
+     "Where the touches happen: match phases",
+     12
     ]
    ]
   ],
@@ -122,11 +133,11 @@ window.T = {
    [
     [
      "Progression: opponents bypassed",
-     11
+     13
     ],
     [
      "Attacking: xG by phase",
-     12
+     14
     ]
    ]
   ],
@@ -136,19 +147,19 @@ window.T = {
    [
     [
      "Opponents' progression against each club",
-     13
-    ],
-    [
-     "Defending: xG conceded by phase",
-     14
-    ],
-    [
-     "Pressing",
      15
     ],
     [
-     "Ball wins and ball losses",
+     "Defending: xG conceded by phase",
      16
+    ],
+    [
+     "Pressing",
+     17
+    ],
+    [
+     "Ball wins and ball losses",
+     18
     ]
    ]
   ],
@@ -158,19 +169,19 @@ window.T = {
    [
     [
      "Set pieces by club",
-     17
-    ],
-    [
-     "Corners, penalties and headers",
-     18
-    ],
-    [
-     "When goals were scored",
      19
     ],
     [
-     "Game state, first goals and dismissals",
+     "Corners, penalties and headers",
      20
+    ],
+    [
+     "When goals were scored",
+     21
+    ],
+    [
+     "Game state, first goals and dismissals",
+     22
     ]
    ]
   ],
@@ -180,15 +191,19 @@ window.T = {
    [
     [
      "Impect rankings: attacking",
-     21
+     23
     ],
     [
      "Impect rankings: defending",
-     22
+     24
     ],
     [
      "Impect rankings: duels, ball security and discipline",
-     23
+     25
+    ],
+    [
+     "Impect rankings: receiving zones",
+     26
     ]
    ]
   ],
@@ -198,35 +213,35 @@ window.T = {
    [
     [
      "Overall Impect score: top 20",
-     24
-    ],
-    [
-     "Top scorers and assists",
-     25
-    ],
-    [
-     "Centre-backs: top 20",
-     26
-    ],
-    [
-     "Full-backs: top 20",
      27
     ],
     [
-     "Central midfielders: top 20",
+     "Top scorers and assists",
      28
     ],
     [
-     "Attacking midfielders and wingers: top 20",
+     "Centre-backs: top 20",
      29
     ],
     [
-     "Strikers: top 10",
+     "Full-backs: top 20",
      30
     ],
     [
-     "Goalkeepers: all 21 qualified",
+     "Central midfielders: top 20",
      31
+    ],
+    [
+     "Attacking midfielders and wingers: top 20",
+     32
+    ],
+    [
+     "Strikers: top 10",
+     33
+    ],
+    [
+     "Goalkeepers: all 21 qualified",
+     34
     ]
    ]
   ],
@@ -236,15 +251,15 @@ window.T = {
    [
     [
      "Methodology",
-     32
+     35
     ],
     [
      "Data notes",
-     33
+     36
     ],
     [
      "Style-of-play definitions",
-     34
+     37
     ]
    ]
   ]
@@ -646,6 +661,68 @@ window.T = {
     ]
    ]
   },
+  "isr": {
+   "title": "Impect squad rating (ISR)",
+   "sub": "ISR on 3 Mar 2026 (before the season) and 10 Nov 2026 (after the final matchday) • expected share of points v an average European team at a neutral venue (0.50) • rank of 16 in brackets",
+   "crumb": "Season overview",
+   "ins": [
+    [
+     "c",
+     "After the season",
+     "Highest ISR after the final matchday: Guoan (0.59), then Port (0.58) and Chengdu and Shenhua (0.56 each). Before the season the highest was Chengdu (0.58)."
+    ],
+    [
+     "c",
+     "Change over the season",
+     "13 clubs rose and 2 fell. Largest rise: Dalian and Liaoning (+0.13 each), then Chongqing (+0.11). Largest fall: Hainiu (−0.09)."
+    ],
+    [
+     "c",
+     "Reading the scale",
+     "ISR is Impect's strength index on one scale for men's clubs worldwide; 0.50 = an average European team. Impect recomputes the history as coverage grows; values as read on 13 Dec 2026. Ranks use the displayed two-decimal values."
+    ]
+   ]
+  },
+  "opplev": {
+   "title": "Results by opponent level",
+   "sub": "Opponent level: the opponent's ISR on the match date, in four equal bands of that day's 16-club ISR range • points (before deductions) and shot-xG difference per match • n = matches",
+   "crumb": "Season overview",
+   "ins": [
+    [
+     "c",
+     "Bands",
+     "Team-matches by opponent band: Top 111, High 112, Average 133, Bottom 124. Bands are set on each match date, so an opponent's band can change during the season. Each cell: 3–12 matches."
+    ],
+    [
+     "c",
+     "Against Top-band opponents",
+     "Most points per match (clubs with at least 5 such matches): Dalian (2.00, n = 8). Fewest: Hainiu (0.17, n = 6)."
+    ],
+    [
+     "c",
+     "Against Bottom-band opponents",
+     "Most points per match (at least 5 matches): Guoan (2.38, n = 8). Fewest: Hainiu (0.80, n = 5)."
+    ]
+   ],
+   "lev": [
+    [
+     "TOP",
+     "Top"
+    ],
+    [
+     "HIGH",
+     "High"
+    ],
+    [
+     "AVERAGE",
+     "Average"
+    ],
+    [
+     "BOTTOM",
+     "Bottom"
+    ]
+   ]
+  },
   "rk_att": {
    "title": "Impect rankings: attacking",
    "sub": "Per-match values, ranked 1–16 (1 = highest) • darker green = higher rank",
@@ -667,6 +744,18 @@ window.T = {
      "c",
      "Top-three placings",
      "Guoan ranked in the top three for 6 of the 9 metrics; Chengdu for 4; West Coast and Chongqing for 3."
+    ]
+   ]
+  },
+  "rk_recv": {
+   "title": "Impect rankings: receiving zones",
+   "sub": "Opponents bypassed per match by receiving passes between the lines, out wide, in behind and in the box • left four: own team, 1 = highest • right four: the team's opponents, 1 = lowest",
+   "crumb": "Impect team rankings",
+   "ins": [
+    [
+     "c",
+     "Top-three placings",
+     "Port ranked in the top three for 5 of the 8 metrics; Chengdu and Liaoning for 3; Guoan, Shenhua, West Coast and Zhejiang for 2."
     ]
    ]
   },
@@ -702,13 +791,13 @@ window.T = {
   },
   "pl_CM": {
    "title": "Central midfielders: top 20",
-   "sub": "Defensive and central midfielders: at least 8 full-match equivalents in these roles (pool: 49) • Impect position score per 90 for the group",
+   "sub": "Defensive and central midfielders: at least 8 full-match equivalents in these roles (pool: 49) • Impect score per 90, computed by Impect over the whole group",
    "crumb": "Player rankings",
    "note": "Serginho (Guoan) led with 0.86 per 90, ahead of Dawhan (Guoan, 0.81). 13 clubs are represented."
   },
   "pl_OM": {
    "title": "Attacking midfielders and wingers: top 20",
-   "sub": "Attacking midfielders and wingers: at least 8 full-match equivalents in these roles (pool: 47) • Impect position score per 90 for the group",
+   "sub": "Attacking midfielders and wingers: at least 8 full-match equivalents in these roles (pool: 47) • Impect score per 90, computed by Impect over the whole group",
    "crumb": "Player rankings",
    "note": "Cryzan (Taishan) led with 1.33 per 90, ahead of Alexandru Mitriță (Zhejiang, 0.99). 12 clubs are represented."
   },
@@ -745,7 +834,7 @@ window.T = {
     ],
     [
      "Overall and full-back scores",
-     "The overall list and the full-back list use a minutes-weighted average of each player's Impect score per 90 across the positions he played. Centre-back, centre-forward and goalkeeper lists use the score for that position; the midfield and attacking-midfield/winger lists use Impect's position-group scores."
+     "The overall list and the full-back list use a minutes-weighted average of each player's Impect score per 90 across the positions he played. Centre-back and centre-forward lists use the score at that position; the midfield and attacking-midfield/winger lists use the Impect score that Impect computes over the whole position group (defensive + central midfield; attacking midfield + wingers)."
     ],
     [
      "Multiple lists",
@@ -757,7 +846,11 @@ window.T = {
     ],
     [
      "Impect score",
-     "Impect's packing-based player rating per 90 minutes, split into offensive and defensive components."
+     "Impect's packing-based player rating per 90 minutes, split into offensive and defensive components. It is the same metric for every outfield position and is not built around one position's tasks, so each position list compares players only within that position group and adds position-related columns and the Impect profile fit."
+    ],
+    [
+     "Impect profiles",
+     "Impect's published profile scores (0–100%): each profile weights KPIs and scores for one position set and is ranked among all players in that set, without a minutes floor. Shown: the highest-scoring profile covering the list's positions in which the player has at least 8 full-match equivalents (profiles that round to the same percent are all listed; – = none reached 8). A profile measures closeness to a role, not quality. Chinese profile names are this report's translations."
     ],
     [
      "Goalkeepers",
@@ -797,12 +890,20 @@ window.T = {
     [
      "Names",
      "Player names follow the Impect database spelling."
+    ],
+    [
+     "Squad rating and opponent level",
+     "ISR = Impect squad rating: expected share of points, (3 × wins + draws) / 3, against an average European team at a neutral venue (0.50); one worldwide scale for men's clubs, with non-European clubs placed on it through squad market value. Opponent level = the opponent's latest ISR on or before the match date, in four equal slices of that day's 16-club range (the Impect portal uses a reference competition, so its levels can differ). Ad-hoc analyses, checked against each club's matches, points, goals and xG."
+    ],
+    [
+     "Receiving zones",
+     "Opponents bypassed per match by receiving a team-mate's pass, by zone: between the lines = defensive, central and attacking midfield zones; out wide = wing and full-back zones; in behind = behind the defensive line from a pass played in front of it; in the box = the opponent's box. Opponents' values = what each club allowed. Ad-hoc analysis, checked against per-match sums."
     ]
    ]
   },
   "styledef": {
    "title": "Style-of-play definitions",
-   "sub": "How Impect builds the six style values on page 7 • factors as listed in the Impect style-of-play glossary, all weighted equally",
+   "sub": "How Impect builds the six style values on page 9 • factors as listed in the Impect style-of-play glossary, all weighted equally",
    "crumb": "Appendix",
    "styles": [
     [
@@ -1018,5 +1119,5 @@ window.T = {
   }
  },
  "contents": "Contents",
- "contentsSub": "34 pages, eight sections"
+ "contentsSub": "37 pages, eight sections"
 };
