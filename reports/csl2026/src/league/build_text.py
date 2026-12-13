@@ -436,6 +436,58 @@ Z['notes']['items'] = [
  ["排名", "排名按显示数值（四舍五入后）计算；显示数值相同的球队或球员并列同一名次。"],
  ["姓名", "球员姓名沿用 Impect 数据库写法。"],
 ]
+# ---------- style-of-play definitions (Impect squad_style_of_play glossary, 43 factors, all weight 1) ----------
+pg('styledef', 'Style-of-play definitions', 'How Impect builds the six style values on page 7 • factors as listed in the Impect style-of-play glossary, all weighted equally',
+   '比赛风格说明', '第 7 页六种比赛风格的构成 • 指标依据 Impect 比赛风格词表，各指标权重相同', C[7][0], C[7][1])
+# marks: 'i' = inverted (lower value ranks higher); 'o' = measured on the opponent (the less the opponent achieves, the higher)
+SD = [
+ ('POSSESSION_AND_CONTROL', 'Possession and control', '控球主导',
+  'Higher with more possession, more progression and threat in settled possession, less progression by the opponent and fewer costly ball losses.',
+  '控球越多、阵地进攻推进与威胁越大、对手推进越少、丢球代价越小，得分越高。',
+  [('Ball possession rate', '控球率', ''), ('Opponents bypassed in settled possession', '阵地进攻越过对手人数', ''), ('Opponents bypassed with low passes', '地面传球越过对手人数', ''),
+   ('Opponents bypassed by receiving in the box', '禁区内接球越过对手人数', ''), ('Shot xG in settled possession', '阵地进攻射门 xG', ''), ('Defenders bypassed by the opponent', '对手越过本队后卫人数', 'o'),
+   ('Opponents bypassed by the opponent', '对手越过本队球员人数', 'o'), ('Team-mates removed by own ball losses', '丢球导致本队被越过人数', 'i'), ('Opponents bypassed per team-mate removed', '越过对手数 / 丢球被越过队友数', '')]),
+ ('HEAVY_METAL', 'Heavy metal', '重金属足球',
+  'Higher with a high press, ball wins that remove opponents, fast and dangerous attacking transitions, runs in behind, second balls and intense counter-pressing.',
+  '压迫位置越高、抢断越过对手越多、进攻转换越快越有威胁、身后接球与二点球越多、反抢强度越高，得分越高。',
+  [('Mean pressing height (m)', '平均压迫高度（米）', ''), ('Opponents removed by ball wins', '抢断越过对手人数', ''), ('Defenders bypassed in attacking transition', '进攻转换中越过后卫人数', ''),
+   ('Shot xG in attacking transition', '进攻转换射门 xG', ''), ('Opponents bypassed by receiving in behind (deep runs)', '身后接球（前插跑动）越过对手人数', ''), ('Second-ball starts', '制造二点球次数', ''),
+   ('Opponents bypassed in the second-ball phase', '二点球阶段越过对手人数', ''), ('Opponents removed by ball wins in defensive transition', '防守转换中抢断越过对手人数', ''), ('Mean pressure when counter-pressing', '反抢时平均压迫强度', '')]),
+ ('UNDERDOG_PRESSING', 'Underdog pressing', '积极逼抢压迫',
+  'Higher with a high and intense press on the opponent\'s build-up, ball wins in the middle and final thirds, fast transitions and second balls won.',
+  '对对手出球压迫越高越强、在中场和前场抢断越过对手越多、转换推进越快、二点球争抢成功越多，得分越高。',
+  [('Mean pressing height (m)', '平均压迫高度（米）', ''), ('Mean pressure on the opponent\'s build-up', '对手组织进攻时的平均压迫强度', ''), ('Opponents removed by ball wins in the final third', '前场三区抢断越过对手人数', ''),
+   ('Opponents removed by ball wins in the middle third', '中场三区抢断越过对手人数', ''), ('Defenders bypassed in attacking transition', '进攻转换中越过后卫人数', ''), ('Second balls won', '二点球争抢成功次数', '')]),
+ ('DIRECT_AERIAL', 'Direct and aerial', '直接与高空球',
+  'Higher with more second balls, headers and aerial duels won, more threat and progression from set pieces, more ball wins that remove opponents and fewer backward passes that bring opponents back.',
+  '二点球、头球和空中对抗越多，定位球威胁与推进越多，抢断越过对手越多，回传让对手重新回到防守的情况越少，得分越高。',
+  [('Second-ball starts', '制造二点球次数', ''), ('Opponents bypassed in the second-ball phase', '二点球阶段越过对手人数', ''), ('Opponents bypassed with headers', '头球越过对手人数', ''),
+   ('Aerial duels won', '空中对抗成功次数', ''), ('Shot xG in the set-piece phase', '定位球阶段射门 xG', ''), ('Opponents bypassed in the set-piece phase', '定位球阶段越过对手人数', ''),
+   ('Opponents removed by ball wins', '抢断越过对手人数', ''), ('Reverse-play ratio (backward passes bringing opponents back)', '回传让对手重回防守的比率', 'i')]),
+ ('SAFETY_FIRST', 'Safety first', '安全第一',
+  'Higher with fewer costly ball losses in possession, fewer defenders bypassed in the opponent\'s transitions, less shot xG for the opponent, more opponent touches in settled possession and more progression with chipped passes.',
+  '阵地控球时丢球代价越小、对手转换中越过本队后卫越少、对手射门 xG 越低、对手阵地控球触球占比越高、挑传推进越多，得分越高。',
+  [('Team-mates removed by ball losses in settled possession', '阵地控球时丢球导致本队被越过人数', 'i'), ('Defenders bypassed by the opponent in attacking transition', '对手进攻转换中越过本队后卫人数', 'o'),
+   ('Shot xG of the opponent', '对手射门 xG', 'o'), ('Opponent\'s share of touches in settled possession (1)', '对手阵地控球的触球占比（1）', ''), ('Opponents bypassed with chipped passes', '挑传越过对手人数', '')]),
+ ('COUNTER_ATTACKING', 'Counter-attacking', '防守反击',
+  'Higher with more defenders bypassed in attacking transition and from the own and middle thirds, more ball wins in the own third, fewer defenders bypassed in the opponent\'s transitions and more opponent touches in settled possession.',
+  '进攻转换及从本方三区、中场三区越过后卫越多，本方三区抢断越过对手越多，对手转换中越过本队后卫越少，对手阵地控球触球占比越高，得分越高。',
+  [('Defenders bypassed in attacking transition', '进攻转换中越过后卫人数', ''), ('Defenders bypassed from the middle third', '从中场三区越过后卫人数', ''), ('Defenders bypassed from the first third', '从本方三区越过后卫人数', ''),
+   ('Opponents removed by ball wins in the first third', '本方三区抢断越过对手人数', ''), ('Defenders bypassed by the opponent in attacking transition', '对手进攻转换中越过本队后卫人数', 'o'), ('Opponent\'s share of touches in settled possession (1)', '对手阵地控球的触球占比（1）', '')]),
+]
+assert [x[0] for x in SD] == ['POSSESSION_AND_CONTROL', 'HEAVY_METAL', 'UNDERDOG_PRESSING', 'DIRECT_AERIAL', 'SAFETY_FIRST', 'COUNTER_ATTACKING']
+assert [len(x[5]) for x in SD] == [9, 9, 6, 8, 5, 6] and sum(len(x[5]) for x in SD) == 43
+assert [x[1] for x in SD] == SN_E and [x[2] for x in SD] == SN_Z
+assert '积极逼抢压迫' in [x[2] for x in SD]
+E['styledef']['styles'] = [[x[1], x[3], [[f[0], f[2]] for f in x[5]]] for x in SD]
+Z['styledef']['styles'] = [[x[2], x[4], [[f[1], f[2]] for f in x[5]]] for x in SD]
+E['styledef']['method'] = ('Each style is the plain mean of its factors\' "better than" percentiles among the 16 clubs of the 2026 season, shown here on 0–100: 50 = league average. '
+    'Factors without a mark rank higher when the value is higher. ▼ = lower value ranks higher. ◆ = measured on the opponent: the less the opponent achieves, the higher. '
+    'The six styles are independent and do not add up to 100, so a club can rate high on several. (1) An Impect-internal ratio with no published column.')
+Z['styledef']['method'] = ('每种风格的数值 = 其各项指标在 2026 赛季 16 支球队中"优于"百分位的简单平均，本报告按 0–100 显示，50 = 联赛平均。'
+    '未标注的指标数值越高得分越高；▼ = 数值越低得分越高；◆ = 以对手数据计算，对手做得越少得分越高。'
+    '六种风格相互独立，相加不等于 100，一支球队可以同时在多种风格上得分较高。（1）Impect 内部比率，未作为单独指标发布。')
+
 # verify the recalculated match statement against the data
 m = [r for r in json.load(open(f'{B}/raw/L6_matches.json'))['matches'] if r[0] == 253483][0]
 assert (m[1], m[3], m[4], m[5], m[6]) == ('2026-05-16', 1884, 15235, 3.0, 1.0), m
@@ -455,7 +507,7 @@ cover = dict(
   foot=f'数据：Impect &nbsp;•&nbsp; 报告日期 {prepZ} &nbsp;•&nbsp; 数据截止 2026 年 11 月 8 日 &nbsp;•&nbsp; 仅统计联赛；积分榜已计入联赛扣分'))
 ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
          ('sp', 4), ('corners', 4), ('timing', 4), ('state', 4), ('rk_att', 5), ('rk_def', 5), ('rk_duel', 5),
-         ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7)]
+         ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7), ('styledef', 7)]
 for lang, P, cv in (('en', E, cover['en']), ('zh', Z, cover['zh'])):
     secs = []
     for si, s in enumerate(SEC):

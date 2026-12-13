@@ -305,6 +305,20 @@ function listPage(key, extra) {
 listPage("method");
 listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfdf5;border-radius:10px;font-size:18px;line-height:28px">${ZHL ? `数据核对：报告生成时自动执行 ${LD.n_checks} 项一致性检查（由 240 场赛果重算积分榜、扣分、进球时段合计、红牌与事件列表、球员进球与球队合计、出场门槛等），全部通过。` : `Data checks: ${LD.n_checks} automated consistency checks ran when this report was built (table recomputed from the 240 results, deductions, goal-timing totals, red cards against the event list, player goals against team totals, playing-time thresholds); all passed.`}</div>`);
 
+// style-of-play definitions (appendix)
+(function () {
+  const sd = P.styledef, mk = { i: "▼", o: "◆", "": "" };
+  const gap = 14, top = 112, h = Math.floor((804 - top - 2 * gap) / 3);
+  let b = card(0, 0, 1800, 96, `<div style="padding:12px 22px;font-size:16px;line-height:24px">${sd.method}</div>`, "background:#ecfdf5");
+  sd.styles.forEach((st, i) => {
+    const x = (i % 2) * 910, y = top + Math.floor(i / 2) * (h + gap);
+    b += card(x, y, 890, h, `<div class="colbar" style="background:#10b981"></div><div style="display:flex;height:100%">
+      <div style="width:330px;padding:12px 16px 0 26px"><div style="font-size:21px;font-weight:600;color:#065f46">${st[0]}</div><div style="font-size:15.5px;line-height:22px;margin-top:6px">${st[1]}</div></div>
+      <div style="flex:1;padding:10px 18px 0 0"><div style="font-size:13px;color:#6b7280;margin-bottom:2px">${ZHL ? `${st[2].length} 项指标` : `${st[2].length} factors`}</div>${st[2].map(f => `<div style="font-size:15px;line-height:20px;white-space:nowrap">• ${f[0]}${f[1] ? ` <b style="color:#b45309">${mk[f[1]]}</b>` : ""}</div>`).join("")}</div></div>`);
+  });
+  page("styledef", b);
+})();
+
 // ===== render
 (function () {
   const total = pages.length; let html = "";

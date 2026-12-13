@@ -68,7 +68,8 @@ window.T = {
   "pl_ST",
   "pl_GK",
   "method",
-  "notes"
+  "notes",
+  "styledef"
  ],
  "sections": [
   [
@@ -240,6 +241,10 @@ window.T = {
     [
      "Data notes",
      33
+    ],
+    [
+     "Style-of-play definitions",
+     34
     ]
    ]
   ]
@@ -794,8 +799,224 @@ window.T = {
      "Player names follow the Impect database spelling."
     ]
    ]
+  },
+  "styledef": {
+   "title": "Style-of-play definitions",
+   "sub": "How Impect builds the six style values on page 7 • factors as listed in the Impect style-of-play glossary, all weighted equally",
+   "crumb": "Appendix",
+   "styles": [
+    [
+     "Possession and control",
+     "Higher with more possession, more progression and threat in settled possession, less progression by the opponent and fewer costly ball losses.",
+     [
+      [
+       "Ball possession rate",
+       ""
+      ],
+      [
+       "Opponents bypassed in settled possession",
+       ""
+      ],
+      [
+       "Opponents bypassed with low passes",
+       ""
+      ],
+      [
+       "Opponents bypassed by receiving in the box",
+       ""
+      ],
+      [
+       "Shot xG in settled possession",
+       ""
+      ],
+      [
+       "Defenders bypassed by the opponent",
+       "o"
+      ],
+      [
+       "Opponents bypassed by the opponent",
+       "o"
+      ],
+      [
+       "Team-mates removed by own ball losses",
+       "i"
+      ],
+      [
+       "Opponents bypassed per team-mate removed",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Heavy metal",
+     "Higher with a high press, ball wins that remove opponents, fast and dangerous attacking transitions, runs in behind, second balls and intense counter-pressing.",
+     [
+      [
+       "Mean pressing height (m)",
+       ""
+      ],
+      [
+       "Opponents removed by ball wins",
+       ""
+      ],
+      [
+       "Defenders bypassed in attacking transition",
+       ""
+      ],
+      [
+       "Shot xG in attacking transition",
+       ""
+      ],
+      [
+       "Opponents bypassed by receiving in behind (deep runs)",
+       ""
+      ],
+      [
+       "Second-ball starts",
+       ""
+      ],
+      [
+       "Opponents bypassed in the second-ball phase",
+       ""
+      ],
+      [
+       "Opponents removed by ball wins in defensive transition",
+       ""
+      ],
+      [
+       "Mean pressure when counter-pressing",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Underdog pressing",
+     "Higher with a high and intense press on the opponent's build-up, ball wins in the middle and final thirds, fast transitions and second balls won.",
+     [
+      [
+       "Mean pressing height (m)",
+       ""
+      ],
+      [
+       "Mean pressure on the opponent's build-up",
+       ""
+      ],
+      [
+       "Opponents removed by ball wins in the final third",
+       ""
+      ],
+      [
+       "Opponents removed by ball wins in the middle third",
+       ""
+      ],
+      [
+       "Defenders bypassed in attacking transition",
+       ""
+      ],
+      [
+       "Second balls won",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Direct and aerial",
+     "Higher with more second balls, headers and aerial duels won, more threat and progression from set pieces, more ball wins that remove opponents and fewer backward passes that bring opponents back.",
+     [
+      [
+       "Second-ball starts",
+       ""
+      ],
+      [
+       "Opponents bypassed in the second-ball phase",
+       ""
+      ],
+      [
+       "Opponents bypassed with headers",
+       ""
+      ],
+      [
+       "Aerial duels won",
+       ""
+      ],
+      [
+       "Shot xG in the set-piece phase",
+       ""
+      ],
+      [
+       "Opponents bypassed in the set-piece phase",
+       ""
+      ],
+      [
+       "Opponents removed by ball wins",
+       ""
+      ],
+      [
+       "Reverse-play ratio (backward passes bringing opponents back)",
+       "i"
+      ]
+     ]
+    ],
+    [
+     "Safety first",
+     "Higher with fewer costly ball losses in possession, fewer defenders bypassed in the opponent's transitions, less shot xG for the opponent, more opponent touches in settled possession and more progression with chipped passes.",
+     [
+      [
+       "Team-mates removed by ball losses in settled possession",
+       "i"
+      ],
+      [
+       "Defenders bypassed by the opponent in attacking transition",
+       "o"
+      ],
+      [
+       "Shot xG of the opponent",
+       "o"
+      ],
+      [
+       "Opponent's share of touches in settled possession (1)",
+       ""
+      ],
+      [
+       "Opponents bypassed with chipped passes",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Counter-attacking",
+     "Higher with more defenders bypassed in attacking transition and from the own and middle thirds, more ball wins in the own third, fewer defenders bypassed in the opponent's transitions and more opponent touches in settled possession.",
+     [
+      [
+       "Defenders bypassed in attacking transition",
+       ""
+      ],
+      [
+       "Defenders bypassed from the middle third",
+       ""
+      ],
+      [
+       "Defenders bypassed from the first third",
+       ""
+      ],
+      [
+       "Opponents removed by ball wins in the first third",
+       ""
+      ],
+      [
+       "Defenders bypassed by the opponent in attacking transition",
+       "o"
+      ],
+      [
+       "Opponent's share of touches in settled possession (1)",
+       ""
+      ]
+     ]
+    ]
+   ],
+   "method": "Each style is the plain mean of its factors' \"better than\" percentiles among the 16 clubs of the 2026 season, shown here on 0–100: 50 = league average. Factors without a mark rank higher when the value is higher. ▼ = lower value ranks higher. ◆ = measured on the opponent: the less the opponent achieves, the higher. The six styles are independent and do not add up to 100, so a club can rate high on several. (1) An Impect-internal ratio with no published column."
   }
  },
  "contents": "Contents",
- "contentsSub": "33 pages, eight sections"
+ "contentsSub": "34 pages, eight sections"
 };
