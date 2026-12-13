@@ -1,0 +1,442 @@
+{
+ "table": [
+  {
+   "id": "3513",
+   "zh": "成都蓉城",
+   "P": 30,
+   "W": 15,
+   "D": 7,
+   "L": 8,
+   "GF": 53,
+   "GA": 38,
+   "raw": 52,
+   "ded": 0,
+   "pts": 52
+  },
+  {
+   "id": "10047",
+   "zh": "大连英博",
+   "P": 30,
+   "W": 16,
+   "D": 4,
+   "L": 10,
+   "GF": 49,
+   "GA": 44,
+   "raw": 52,
+   "ded": 0,
+   "pts": 52
+  },
+  {
+   "id": "1882",
+   "zh": "北京国安",
+   "P": 30,
+   "W": 15,
+   "D": 10,
+   "L": 5,
+   "GF": 58,
+   "GA": 36,
+   "raw": 55,
+   "ded": 5,
+   "pts": 50
+  },
+  {
+   "id": "1884",
+   "zh": "山东泰山",
+   "P": 30,
+   "W": 16,
+   "D": 5,
+   "L": 9,
+   "GF": 60,
+   "GA": 49,
+   "raw": 53,
+   "ded": 6,
+   "pts": 47
+  },
+  {
+   "id": "1881",
+   "zh": "上海海港",
+   "P": 30,
+   "W": 14,
+   "D": 8,
+   "L": 8,
+   "GF": 56,
+   "GA": 37,
+   "raw": 50,
+   "ded": 5,
+   "pts": 45
+  },
+  {
+   "id": "10046",
+   "zh": "云南玉昆",
+   "P": 30,
+   "W": 12,
+   "D": 7,
+   "L": 11,
+   "GF": 59,
+   "GA": 61,
+   "raw": 43,
+   "ded": 0,
+   "pts": 43
+  },
+  {
+   "id": "1890",
+   "zh": "上海申花",
+   "P": 30,
+   "W": 15,
+   "D": 5,
+   "L": 10,
+   "GF": 67,
+   "GA": 50,
+   "raw": 50,
+   "ded": 10,
+   "pts": 40
+  },
+  {
+   "id": "6278",
+   "zh": "青岛西海岸",
+   "P": 30,
+   "W": 8,
+   "D": 15,
+   "L": 7,
+   "GF": 32,
+   "GA": 42,
+   "raw": 39,
+   "ded": 0,
+   "pts": 39
+  },
+  {
+   "id": "2938",
+   "zh": "浙江队",
+   "P": 30,
+   "W": 12,
+   "D": 6,
+   "L": 12,
+   "GF": 55,
+   "GA": 54,
+   "raw": 42,
+   "ded": 5,
+   "pts": 37
+  },
+  {
+   "id": "15235",
+   "zh": "重庆铜梁龙",
+   "P": 30,
+   "W": 8,
+   "D": 12,
+   "L": 10,
+   "GF": 31,
+   "GA": 35,
+   "raw": 36,
+   "ded": 0,
+   "pts": 36
+  },
+  {
+   "id": "6279",
+   "zh": "深圳新鹏城",
+   "P": 30,
+   "W": 9,
+   "D": 6,
+   "L": 15,
+   "GF": 41,
+   "GA": 53,
+   "raw": 33,
+   "ded": 0,
+   "pts": 33
+  },
+  {
+   "id": "1889",
+   "zh": "天津津门虎",
+   "P": 30,
+   "W": 11,
+   "D": 8,
+   "L": 11,
+   "GF": 40,
+   "GA": 38,
+   "raw": 41,
+   "ded": 10,
+   "pts": 31
+  },
+  {
+   "id": "15234",
+   "zh": "辽宁铁人",
+   "P": 30,
+   "W": 8,
+   "D": 5,
+   "L": 17,
+   "GF": 42,
+   "GA": 58,
+   "raw": 29,
+   "ded": 0,
+   "pts": 29
+  },
+  {
+   "id": "1885",
+   "zh": "河南队",
+   "P": 30,
+   "W": 8,
+   "D": 10,
+   "L": 12,
+   "GF": 38,
+   "GA": 46,
+   "raw": 34,
+   "ded": 6,
+   "pts": 28
+  },
+  {
+   "id": "3514",
+   "zh": "武汉三镇",
+   "P": 30,
+   "W": 5,
+   "D": 12,
+   "L": 13,
+   "GF": 45,
+   "GA": 57,
+   "raw": 27,
+   "ded": 5,
+   "pts": 22
+  },
+  {
+   "id": "5056",
+   "zh": "青岛海牛",
+   "P": 30,
+   "W": 6,
+   "D": 4,
+   "L": 20,
+   "GF": 36,
+   "GA": 64,
+   "raw": 22,
+   "ded": 7,
+   "pts": 15
+  }
+ ],
+ "scorers": [
+  {
+   "name": "Oscar Taty Maritu",
+   "club": "云南玉昆",
+   "goals": 23,
+   "pens": 2
+  },
+  {
+   "name": "Jhonder Cádiz",
+   "club": "武汉三镇",
+   "goals": 22,
+   "pens": 8
+  },
+  {
+   "name": "Cryzan",
+   "club": "山东泰山",
+   "goals": 20,
+   "pens": 4
+  },
+  {
+   "name": "Rafael Ratão",
+   "club": "上海申花",
+   "goals": 20,
+   "pens": 4
+  },
+  {
+   "name": "Felipe Silva",
+   "club": "成都蓉城",
+   "goals": 18,
+   "pens": 3
+  },
+  {
+   "name": "Gustavo",
+   "club": "河南队",
+   "goals": 15,
+   "pens": 1
+  },
+  {
+   "name": "Yuning Zhang",
+   "club": "北京国安",
+   "goals": 15,
+   "pens": 0
+  },
+  {
+   "name": "Cléber",
+   "club": "云南玉昆",
+   "goals": 14,
+   "pens": 1
+  },
+  {
+   "name": "Léo",
+   "club": "上海海港",
+   "goals": 14,
+   "pens": 1
+  },
+  {
+   "name": "Wesley Moraes",
+   "club": "深圳新鹏城",
+   "goals": 14,
+   "pens": 3
+  },
+  {
+   "name": "Alexandru Mitriță",
+   "club": "浙江队",
+   "goals": 13,
+   "pens": 3
+  },
+  {
+   "name": "Alberto Quiles",
+   "club": "天津津门虎",
+   "goals": 12,
+   "pens": 0
+  },
+  {
+   "name": "Frank Acheampong",
+   "club": "大连英博",
+   "goals": 12,
+   "pens": 1
+  },
+  {
+   "name": "Jeffinho",
+   "club": "辽宁铁人",
+   "goals": 12,
+   "pens": 1
+  },
+  {
+   "name": "Fabio Abreu",
+   "club": "北京国安",
+   "goals": 11,
+   "pens": 2
+  },
+  {
+   "name": "Guy Mbenza",
+   "club": "辽宁铁人",
+   "goals": 11,
+   "pens": 1
+  },
+  {
+   "name": "Bruno Nazário",
+   "club": "河南队",
+   "goals": 10,
+   "pens": 2
+  },
+  {
+   "name": "Marko Tolic",
+   "club": "浙江队",
+   "goals": 10,
+   "pens": 3
+  },
+  {
+   "name": "Nicolae Stanciu",
+   "club": "大连英博",
+   "goals": 10,
+   "pens": 2
+  },
+  {
+   "name": "Valeri Qazaishvili",
+   "club": "山东泰山",
+   "goals": 10,
+   "pens": 1
+  },
+  {
+   "name": "Wellington Silva",
+   "club": "成都蓉城",
+   "goals": 10,
+   "pens": 1
+  }
+ ],
+ "assists": [
+  {
+   "name": "Alexandru Mitriță",
+   "club": "浙江队",
+   "ast": 15
+  },
+  {
+   "name": "Alexandru Ioniță",
+   "club": "云南玉昆",
+   "ast": 13
+  },
+  {
+   "name": "Tianyi Gao",
+   "club": "上海申花",
+   "ast": 10
+  },
+  {
+   "name": "Valeri Qazaishvili",
+   "club": "山东泰山",
+   "ast": 10
+  },
+  {
+   "name": "Xadas",
+   "club": "天津津门虎",
+   "ast": 10
+  },
+  {
+   "name": "Oscar Taty Maritu",
+   "club": "云南玉昆",
+   "ast": 9
+  },
+  {
+   "name": "Cryzan",
+   "club": "山东泰山",
+   "ast": 8
+  },
+  {
+   "name": "Serginho",
+   "club": "北京国安",
+   "ast": 8
+  },
+  {
+   "name": "Alexandru Cîmpanu",
+   "club": "重庆铜梁龙",
+   "ast": 7
+  },
+  {
+   "name": "Fabio Abreu",
+   "club": "北京国安",
+   "ast": 7
+  },
+  {
+   "name": "Yudong Wang",
+   "club": "浙江队",
+   "ast": 7
+  },
+  {
+   "name": "Yuning Zhang",
+   "club": "北京国安",
+   "ast": 7
+  },
+  {
+   "name": "Aziz Yakubu",
+   "club": "青岛西海岸",
+   "ast": 6
+  },
+  {
+   "name": "Bruno Nazário",
+   "club": "河南队",
+   "ast": 6
+  },
+  {
+   "name": "Gustavo Sauer",
+   "club": "武汉三镇",
+   "ast": 6
+  },
+  {
+   "name": "Jhonder Cádiz",
+   "club": "武汉三镇",
+   "ast": 6
+  },
+  {
+   "name": "João Carlos Teixeira",
+   "club": "上海申花",
+   "ast": 6
+  },
+  {
+   "name": "Marko Tolic",
+   "club": "浙江队",
+   "ast": 6
+  },
+  {
+   "name": "Wellington Silva",
+   "club": "成都蓉城",
+   "ast": 6
+  },
+  {
+   "name": "Wilson Manafá",
+   "club": "上海申花",
+   "ast": 6
+  }
+ ]
+}
