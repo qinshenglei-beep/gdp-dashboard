@@ -9,7 +9,7 @@ mids=list(p.matchId)
 fm = load("match_formations", where={"iterationId": IT, "squadId": SQ})
 fm["t"]=fm.gameTime.str.slice(0,5)
 out["formations"]=fm[["matchId","t","formation"]].values.tolist()
-mc = load("match_coaches", where={"matchId": mids, "squadId": SQ}, columns=["matchId","coachId","coachName"]).merge(p[["matchId","date"]],on="matchId")
+mc = load("match_coaches", where={"matchId": mids, "squadId": SQ}, columns=["matchId","coachId"]).merge(p[["matchId","date"]],on="matchId")
 out["coaches"]=mc.groupby(["coachId"]).date.agg(["min","max","count"]).astype(str).reset_index().values.tolist()
 Z=["FBR","CB","FBL","DM","WR","WL","CM","AM","IBWR","IBWL","IB"]
 cb=[f"BYPASSED_OPPONENTS_TO_PACKING_ZONE_{z}" for z in Z]; cw=[f"BALL_WIN_REMOVED_OPPONENTS_IN_PACKING_ZONE_{z}" for z in Z]; cl=[f"BALL_LOSS_REMOVED_TEAMMATES_FROM_PACKING_ZONE_{z}" for z in Z]
