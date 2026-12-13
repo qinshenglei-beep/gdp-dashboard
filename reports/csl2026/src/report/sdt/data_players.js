@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Shandong Taishan, CSL 2026.
+window.PD = {
+state: [["Leading",0.403,2.23,1.81,0.419],["Level",0.305,1.52,1.42,0.532],["Trailing",0.292,1.22,1.06,0.584]],
+goals_bins_for: [12,10,8,7,9,14],
+goals_bins_against: [8,7,9,3,9,13],
+half1: [0.79,0.73,30,24], half2: [1.13,0.90,30,25],
+subs_per_match: 4.6, first_sub_avg: 47.1, sub_avg: 65.6,
+players: [[5125,"Valeri Qazaishvili","LEFT_WINGER",2507,30,28,10,10,11.47,8.18],[31637,"Yang Liu","LEFT_WINGBACK_DEFENDER",2322,27,27,2,4,2.22,4.03],[202983,"Guilherme Madruga","DEFENSE_MIDFIELD",2288,28,27,5,0,3.78,2.56],[39286,"Cryzan","RIGHT_WINGER",1924,24,22,20,8,12.64,8.54],[66626,"Zeca","CENTER_FORWARD",1884,23,23,9,5,10.87,5.25],[31895,"Zhengyu Huang","DEFENSE_MIDFIELD",1820,28,21,0,0,1.63,0.6],[177487,"Wenneng Xie","RIGHT_WINGBACK_DEFENDER",1809,26,23,5,3,3.02,4.92],[16666,"Dalei Wang","GOALKEEPER",1800,20,20,0,0,0,0.03],[6949,"Pedro Álvaro","CENTRAL_DEFENDER",1796,22,21,0,0,0.88,0.41],[16602,"Zhunyi Gao","CENTRAL_DEFENDER",1720,22,21,0,0,0,0.23],[52126,"Pu Chen","LEFT_WINGBACK_DEFENDER",1394,24,16,1,4,3.31,2.21],[202103,"Xiao Peng","CENTRAL_DEFENDER",1388,26,13,0,0,0.43,0.41],[177454,"Mewlan Mijit","RIGHT_WINGBACK_DEFENDER",865,13,11,2,3,0.55,1.09],[50277,"Yuanyi Li","DEFENSE_MIDFIELD",810,16,9,0,3,0.55,2.21],[177512,"Zeshi Chen","CENTRAL_MIDFIELD",741,18,7,1,0,0.84,1.19],[276089,"Raphaël Merkies","CENTER_FORWARD",725,20,3,4,0,2.92,0.94],[201533,"Jinyong Yu","GOALKEEPER",720,8,8,0,0,0,0.01],[321984,"Imran Memet","DEFENSE_MIDFIELD",562,17,6,1,0,0.05,0.52],[50356,"Tong Wang","RIGHT_WINGBACK_DEFENDER",504,16,6,0,0,0.68,0.66],[31980,"Zheng Zheng","CENTRAL_DEFENDER",501,12,6,0,0,0.3,0.07]],
+key: [
+ ["Cryzan","OM",14.9,47,100,100,59,93,91,20,8,0],
+ ["Valeri Qazaishvili","OM",20.6,47,91,91,33,80,98,10,10,0],
+ ["Zeca","CENTER_FORWARD",20.9,21,65,60,95,100,40,9,5,0],
+ ["Guilherme Madruga","CM",24.3,49,81,83,29,75,88,5,0,0],
+ ["Zhengyu Huang","CM",13.8,49,29,40,42,58,62,0,0,0],
+ ["Yuanyi Li","CM",8.2,49,73,73,33,69,71,0,3,0],
+ ["Yang Liu","LEFT_WINGBACK_DEFENDER",20.1,18,71,88,18,100,65,2,4,0],
+ ["Wenneng Xie","RIGHT_WINGBACK_DEFENDER",13.6,20,95,100,37,74,100,5,3,0],
+ ["Pu Chen","LEFT_WINGBACK_DEFENDER",7.7,19,61,72,6,83,78,1,4,1],
+ ["Pedro Álvaro","CENTRAL_DEFENDER",19.8,52,55,25,71,39,45,0,0,0],
+ ["Zhunyi Gao","CENTRAL_DEFENDER",17.6,52,41,45,35,75,4,0,0,0],
+ ["Xiao Peng","CENTRAL_DEFENDER",15.2,52,14,35,16,43,78,0,0,0]
+],
+xi: [
+ {pos:"GK",name:"Dalei Wang",starts:20,x:50,y:94},
+ {pos:"CB",name:"Zhunyi Gao",starts:21,x:26,y:73},
+ {pos:"CB",name:"Pedro Álvaro",starts:21,x:50,y:75},
+ {pos:"CB",name:"Xiao Peng",starts:13,x:74,y:73},
+ {pos:"LWB",name:"Yang Liu",starts:27,x:12,y:58},
+ {pos:"RWB",name:"Wenneng Xie",starts:23,x:88,y:58},
+ {pos:"DM",name:"Guilherme Madruga",starts:27,x:36,y:55},
+ {pos:"DM",name:"Zhengyu Huang",starts:21,x:64,y:55},
+ {pos:"AM",name:"Valeri Qazaishvili",starts:28,x:28,y:33},
+ {pos:"AM",name:"Cryzan",starts:22,x:72,y:33},
+ {pos:"ST",name:"Zeca",starts:23,x:50,y:13}
+],
+losses: [["Cryzan",534,257,27],["Yang Liu",516,258,22],["Valeri Qazaishvili",401,209,21],["Wenneng Xie",327,132,18],["Zeca",321,217,9],["Guilherme Madruga",319,176,21],["Pu Chen",263,122,8],["Zhunyi Gao",227,114,12],["Zhengyu Huang",224,112,10],["Pedro Álvaro",219,133,15]],
+loss_tot: [4769,2351,227],
+crit: [
+ {name:"Cryzan",pos:"RIGHT_WINGER",n:27,pc:0.706,g:[[2,0,1],[4,6,3],[5,4,2]]},
+ {name:"Yang Liu",pos:"LEFT_WINGBACK_DEFENDER",n:22,pc:0.784,g:[[8,0,0],[7,0,0],[6,1,0]]},
+ {name:"Valeri Qazaishvili",pos:"LEFT_WINGER",n:21,pc:0.829,g:[[0,0,0],[4,1,0],[6,10,0]]},
+ {name:"Guilherme Madruga",pos:"DEFENSE_MIDFIELD",n:21,pc:0.853,g:[[0,2,1],[3,5,2],[3,5,0]]},
+ {name:"Wenneng Xie",pos:"RIGHT_WINGBACK_DEFENDER",n:18,pc:0.707,g:[[0,0,1],[0,0,11],[0,3,3]]}
+],
+pressers: [["Valeri Qazaishvili",461,16.6,68],["Zeca",460,22.0,55],["Cryzan",404,18.9,73],["Guilherme Madruga",386,15.2,65],["Wenneng Xie",332,16.5,49],["Yang Liu",323,12.5,68],["Zhengyu Huang",320,15.8,61],["Raphaël Merkies",246,30.5,37],["Pu Chen",234,15.1,42]],
+press_tot: [4651,791],
+sp_att: {CORNER:[129,7,49,6.13],FREE_KICK:[344,3,41,3.46],THROW_IN:[566,1,21,3.26]},
+sp_def: {CORNER:[156,9,57,5.43],FREE_KICK:[449,4,42,3.87],THROW_IN:[579,2,22,1.29]},
+fc_att: 0.441, fc_def: 0.602,
+sp_rank: [5,7,12.84,10.6,11,15,9,12],
+ctype_att: [["CORNER_NEAR_POST",55,1.34],["CORNER_FAR_POST",21,2.04],["CORNER_OPEN_PLAY",20,0.42],["CORNER_CENTRAL",18,0.52],["CORNER_VARIANT",7,1.21],["CORNER_OTHER",8,0.09]],
+ctype_def: [["CORNER_CENTRAL",46,1.69],["CORNER_NEAR_POST",38,1.34],["CORNER_FAR_POST",36,1.44],["CORNER_OPEN_PLAY",20,0.13],["CORNER_VARIANT",11,0.3],["CORNER_OTHER",5,0.0]],
+takers: [["Cryzan",104,3.23],["Yuanyi Li",55,2.97]],
+corner_fc_won: 39,
+receivers: [["Valeri Qazaishvili",8,4,0.22,2],["Yang Liu",6,5,0.71,1],["Cryzan",4,5,1.08,1],["Pedro Álvaro",4,3,0.13,0],["Zeca",4,3,1.26,1]]
+};

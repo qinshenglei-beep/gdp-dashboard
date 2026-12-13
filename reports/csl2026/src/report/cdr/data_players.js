@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Chengdu Rongcheng, CSL 2026.
+window.PD = {
+state: [["Leading",0.286,1.61,0.89,0.492],["Level",0.497,1.32,0.76,0.561],["Trailing",0.218,1.86,1.43,0.595]],
+goals_bins_for: [4,6,11,5,5,22],
+goals_bins_against: [4,5,2,7,10,10],
+half1: [0.72,0.41,21,11], half2: [0.99,0.65,32,27],
+subs_per_match: 4.3, first_sub_avg: 57.1, sub_avg: 73.2,
+players: [[50336,"Dianzuo Liu","GOALKEEPER",2700,30,30,0,0,0.06,0.34],[115519,"Hetao Hu","LEFT_WINGBACK_DEFENDER",2593,30,30,1,1,1.27,4.29],[11317,"Wellington Silva","RIGHT_WINGER",2509,30,29,10,6,6.71,10.51],[38119,"Egor Sorokin","CENTRAL_DEFENDER",2479,29,27,4,0,2.04,1.35],[38540,"Ming-Yang Yang","DEFENSE_MIDFIELD",2322,28,28,1,0,1.27,1.73],[115462,"Rômulo","ATTACKING_MIDFIELD",2191,30,24,1,5,4.06,7.68],[50346,"Shihao Wei","LEFT_WINGER",2160,25,25,9,4,9.43,5.33],[115510,"Yiran He","RIGHT_WINGBACK_DEFENDER",2075,30,25,2,1,1.14,2.4],[50448,"Pengfei Han","CENTRAL_DEFENDER",2066,26,23,0,1,1.37,0.7],[115509,"Felipe Silva","CENTER_FORWARD",1596,22,17,18,3,12.42,4.52],[66571,"Matheus Jussa","DEFENSE_MIDFIELD",1562,21,20,1,2,0.74,0.63],[50533,"Lisheng Liao","DEFENSE_MIDFIELD",1090,21,11,1,1,0.65,0.56],[50333,"Ziming Wang","CENTER_FORWARD",1034,23,12,0,3,3.47,1.64],[113870,"Behram Abduweli","CENTER_FORWARD",1005,27,11,4,0,5.27,1.39],[51381,"Yang Li","CENTRAL_DEFENDER",655,18,8,0,0,0.26,0.05],[82996,"Dongsheng Wang","RIGHT_WINGBACK_DEFENDER",622,18,6,0,2,0.07,0.76],[177478,"Rongxiang Liao","RIGHT_WINGER",264,13,0,1,0,0.4,0.87],[50267,"Chao Gan","DEFENSE_MIDFIELD",225,10,1,0,0,0.11,0.1],[50399,"Yanfeng Dong","CENTRAL_DEFENDER",208,8,2,0,0,0.01,0.01],[115470,"Mutallep Iminqari","DEFENSE_MIDFIELD",162,8,0,0,1,0.3,0.13]],
+key: [
+ ["Felipe Silva","CENTER_FORWARD",17.5,21,100,100,100,60,85,18,3,0],
+ ["Wellington Silva","OM",26.1,47,67,67,24,74,17,10,6,0],
+ ["Shihao Wei","OM",22.8,47,70,72,43,63,85,9,4,0],
+ ["Rômulo","OM",19.6,47,72,70,65,100,65,1,5,0],
+ ["Ming-Yang Yang","CM",25.8,49,46,35,77,40,56,1,0,0],
+ ["Matheus Jussa","CM",17.4,49,27,42,40,38,27,1,2,0],
+ ["Lisheng Liao","CM",12.1,49,40,21,88,12,25,1,1,0],
+ ["Hetao Hu","LEFT_WINGBACK_DEFENDER",25.8,18,65,65,59,65,94,1,1,0],
+ ["Yiran He","RIGHT_WINGBACK_DEFENDER",20.5,20,74,63,84,53,74,2,1,0],
+ ["Egor Sorokin","CENTRAL_DEFENDER",27.3,52,80,98,59,82,96,4,0,0],
+ ["Pengfei Han","CENTRAL_DEFENDER",23.0,52,49,61,51,76,65,0,1,0],
+ ["Behram Abduweli","CENTER_FORWARD",6.9,22,19,19,67,0,52,4,0,1]
+],
+xi: [
+ {pos:"GK",name:"Dianzuo Liu",starts:30,x:50,y:93},
+ {pos:"RB",name:"Yiran He",starts:25,x:86,y:72},
+ {pos:"CB",name:"Pengfei Han",starts:23,x:64,y:77},
+ {pos:"CB",name:"Egor Sorokin",starts:27,x:36,y:77},
+ {pos:"LB",name:"Hetao Hu",starts:30,x:14,y:72},
+ {pos:"DM",name:"Matheus Jussa",starts:20,x:36,y:56},
+ {pos:"DM",name:"Ming-Yang Yang",starts:28,x:64,y:56},
+ {pos:"RW",name:"Wellington Silva",starts:29,x:84,y:33},
+ {pos:"AM",name:"Rômulo",starts:24,x:50,y:38},
+ {pos:"LW",name:"Shihao Wei",starts:25,x:16,y:33},
+ {pos:"ST",name:"Felipe Silva",starts:17,x:50,y:13}
+],
+losses: [["Hetao Hu",507,242,37],["Rômulo",492,154,22],["Shihao Wei",482,174,19],["Wellington Silva",456,182,24],["Egor Sorokin",391,206,25],["Yiran He",347,179,18],["Ming-Yang Yang",278,125,27],["Pengfei Han",270,153,12],["Felipe Silva",251,198,15],["Dianzuo Liu",219,30,14]],
+loss_tot: [4738,2221,284],
+crit: [
+ {name:"Hetao Hu",pos:"LEFT_WINGBACK_DEFENDER",n:37,pc:0.749,g:[[8,1,0],[17,2,0],[8,1,0]]},
+ {name:"Ming-Yang Yang",pos:"DEFENSE_MIDFIELD",n:27,pc:0.875,g:[[1,0,2],[1,8,6],[2,2,5]]},
+ {name:"Egor Sorokin",pos:"CENTRAL_DEFENDER",n:25,pc:0.844,g:[[7,4,0],[4,3,0],[2,4,1]]},
+ {name:"Wellington Silva",pos:"RIGHT_WINGER",n:24,pc:0.74,g:[[0,0,1],[0,1,6],[2,2,12]]},
+ {name:"Rômulo",pos:"ATTACKING_MIDFIELD",n:22,pc:0.762,g:[[0,0,0],[2,3,5],[2,6,4]]}
+],
+pressers: [["Ming-Yang Yang",399,15.5,66],["Hetao Hu",392,13.6,87],["Rômulo",326,13.4,49],["Yiran He",310,13.4,66],["Felipe Silva",305,17.2,32],["Wellington Silva",292,10.5,64],["Egor Sorokin",271,9.8,35],["Behram Abduweli",269,24.1,45],["Shihao Wei",244,10.2,45]],
+press_tot: [3880,665],
+sp_att: {CORNER:[184,8,65,8.04],FREE_KICK:[378,2,43,4.25],THROW_IN:[623,4,38,2.42]},
+sp_def: {CORNER:[129,4,46,3.60],FREE_KICK:[407,3,30,2.63],THROW_IN:[530,1,15,1.43]},
+fc_att: 0.394, fc_def: 0.584,
+sp_rank: [2,1,14.71,7.65,14,8,5,3],
+ctype_att: [["CORNER_NEAR_POST",54,1.29],["CORNER_FAR_POST",45,2.17],["CORNER_OPEN_PLAY",39,1.88],["CORNER_CENTRAL",28,0.97],["CORNER_VARIANT",14,0.99],["CORNER_OTHER",4,0.0]],
+ctype_def: [["CORNER_NEAR_POST",56,0.98],["CORNER_CENTRAL",31,1.25],["CORNER_FAR_POST",19,0.35],["CORNER_OPEN_PLAY",15,0.32],["CORNER_VARIANT",5,0.06],["CORNER_OTHER",3,0.0]],
+takers: [["Rômulo",207,7.41],["Shihao Wei",75,1.93]],
+corner_fc_won: 48,
+receivers: [["Egor Sorokin",10,10,1.44,2],["Felipe Silva",7,5,0.56,0],["Pengfei Han",7,6,0.47,0],["Rômulo",6,3,0.14,0],["Shihao Wei",5,4,1.25,1]]
+};

@@ -1,0 +1,10 @@
+global.window={};require('vm').runInThisContext(require('fs').readFileSync(process.argv[2]+'/data_team.js','utf8'));
+const TD=window.TD, SQ=+process.argv[3];
+const inv=new Set(TD.inverted);
+const rk=(vals,v,lo)=>vals.filter(x=>lo? x<v : x>v).length+1;
+TD.mcols.forEach((c,j)=>{ if(!j)return; const vals=TD.m.map(r=>r[j]); const v=TD.m.find(r=>r[0]==SQ)[j]; console.log(c.padEnd(40), v, 'rank', rk(vals,v,inv.has(c)||c=='PPDA'));});
+const t=TD.totals; const me=t.find(r=>r[0]==SQ);
+[['GF',2,0],['GA',3,1],['xG',4,0],['xGA',5,1],['psxGA',6,1],['shots',7,0],['shotsA',8,1]].forEach(([n,j,lo])=>console.log(n,me[j],(me[j]/30).toFixed(2),'rank',rk(t.map(r=>r[j]),me[j],lo)));
+const S=['POSS','HM','UP','DA','SF','CA']; const st=TD.style.find(r=>r[0]==SQ);
+S.forEach((s,j)=>console.log(s,Math.round(st[j+1]*100),'rank',rk(TD.style.map(r=>r[j+1]),st[j+1],0)));
+console.log('table pos', TD.table.findIndex(r=>r[0]==SQ)+1, TD.table.find(r=>r[0]==SQ));

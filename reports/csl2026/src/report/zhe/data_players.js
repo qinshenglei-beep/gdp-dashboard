@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Zhejiang, CSL 2026.
+window.PD = {
+state: [["Leading",0.286,1.85,1.49,0.422],["Level",0.393,1.09,1.38,0.498],["Trailing",0.321,1.73,1.49,0.591]],
+goals_bins_for: [8,6,11,9,7,14],
+goals_bins_against: [8,9,7,8,9,13],
+half1: [0.76,0.71,25,24], half2: [0.95,0.93,30,30],
+subs_per_match: 4.4, first_sub_avg: 55.6, sub_avg: 69.9,
+players: [[113822,"Jin-seob Park","DEFENSE_MIDFIELD",2356,27,27,2,0,1.84,1.82],[177496,"Yudong Wang","CENTER_FORWARD",2291,29,27,9,7,10.2,4.15],[45657,"Lucas Possignolo","CENTRAL_DEFENDER",2199,25,24,0,1,1.22,0.31],[14943,"Alexandru Mitriță","LEFT_WINGER",2186,25,25,13,15,9.87,10.73],[50414,"Guowen Sun","LEFT_WINGBACK_DEFENDER",2165,28,26,0,0,1.14,1.38],[82991,"Bo Zhao","GOALKEEPER",2160,24,24,0,0,0,0.03],[115464,"Haofan Liu","CENTRAL_DEFENDER",2078,25,24,0,1,0.37,1.17],[37543,"Marko Tolic","ATTACKING_MIDFIELD",2028,29,25,10,6,8.3,7.98],[63280,"Lei Tong","RIGHT_WINGBACK_DEFENDER",1484,24,18,0,0,0.34,1.43],[82988,"Jin Cheng","DEFENSE_MIDFIELD",1374,23,16,2,4,1.51,2.12],[177483,"Junchi Xu","RIGHT_WINGBACK_DEFENDER",1364,25,13,0,1,0.1,1.7],[277040,"Aihui Zhang","CENTRAL_DEFENDER",1332,18,15,1,0,0.3,0.07],[50299,"Qianglong Tao","RIGHT_WINGER",1190,28,13,6,1,5.76,2.77],[67520,"Saúl Guarirapa","CENTER_FORWARD",771,11,9,2,0,2.59,0.68],[50531,"Wei Wu","DEFENSE_MIDFIELD",681,15,8,0,0,0.19,1.23],[57598,"Jiaqi Zhang","DEFENSE_MIDFIELD",642,12,8,0,0,0.93,0.7],[17223,"Alexander N'Doumbou","DEFENSE_MIDFIELD",579,19,4,0,0,0.09,0.43],[50443,"Chunyu Dong","GOALKEEPER",540,6,6,0,0,0,0.01],[50518,"Di Gao","CENTER_FORWARD",513,15,6,3,0,2.89,0.23],[79465,"Hao Fang","RIGHT_WINGER",471,16,4,1,0,1.33,0.77]],
+key: [
+ ["Alexandru Mitriță","OM",21.6,47,98,98,2,98,4,13,15,0],
+ ["Marko Tolic","OM",18.4,47,85,89,48,85,63,10,6,0],
+ ["Yudong Wang","OM",16.3,47,46,52,13,35,87,9,7,0],
+ ["Qianglong Tao","OM",10.6,47,35,37,61,7,83,6,1,0],
+ ["Jin-seob Park","CM",23.6,49,10,25,19,27,73,2,0,0],
+ ["Jin Cheng","CM",14.0,49,88,92,10,90,65,2,4,0],
+ ["Guowen Sun","LEFT_WINGBACK_DEFENDER",23.7,18,12,35,0,47,88,0,0,0],
+ ["Lei Tong","RIGHT_WINGBACK_DEFENDER",14.7,20,21,42,11,47,63,0,0,0],
+ ["Junchi Xu","RIGHT_WINGBACK_DEFENDER",13.0,20,32,58,0,84,53,0,1,0],
+ ["Lucas Possignolo","CENTRAL_DEFENDER",24.1,52,8,49,2,59,86,0,1,0],
+ ["Haofan Liu","CENTRAL_DEFENDER",23.1,52,20,76,6,94,67,0,1,0],
+ ["Aihui Zhang","CENTRAL_DEFENDER",13.9,52,43,65,29,49,71,1,0,0]
+],
+xi: [
+ {pos:"GK",name:"Bo Zhao",starts:24,x:50,y:93},
+ {pos:"RB",name:"Lei Tong",starts:18,x:86,y:72},
+ {pos:"CB",name:"Haofan Liu",starts:24,x:64,y:77},
+ {pos:"CB",name:"Lucas Possignolo",starts:24,x:36,y:77},
+ {pos:"LB",name:"Guowen Sun",starts:26,x:14,y:72},
+ {pos:"DM",name:"Jin-seob Park",starts:27,x:36,y:56},
+ {pos:"DM",name:"Jin Cheng",starts:16,x:64,y:56},
+ {pos:"RW",name:"Qianglong Tao",starts:13,x:84,y:33},
+ {pos:"AM",name:"Marko Tolic",starts:25,x:50,y:38},
+ {pos:"LW",name:"Alexandru Mitriță",starts:25,x:16,y:33},
+ {pos:"ST",name:"Yudong Wang",starts:27,x:50,y:13}
+],
+losses: [["Alexandru Mitriță",520,194,27],["Marko Tolic",414,196,27],["Yudong Wang",385,209,14],["Guowen Sun",328,166,12],["Lei Tong",296,130,12],["Jin-seob Park",274,153,19],["Lucas Possignolo",270,181,14],["Haofan Liu",264,125,19],["Junchi Xu",247,100,4],["Qianglong Tao",190,96,11]],
+loss_tot: [4431,2170,217],
+crit: [
+ {name:"Alexandru Mitriță",pos:"LEFT_WINGER",n:27,pc:0.662,g:[[0,1,0],[6,3,0],[13,2,2]]},
+ {name:"Marko Tolic",pos:"ATTACKING_MIDFIELD",n:27,pc:0.72,g:[[1,0,2],[7,5,3],[6,1,2]]},
+ {name:"Jin-seob Park",pos:"DEFENSE_MIDFIELD",n:19,pc:0.88,g:[[3,1,0],[6,4,1],[0,3,1]]},
+ {name:"Haofan Liu",pos:"CENTRAL_DEFENDER",n:19,pc:0.867,g:[[0,3,7],[2,3,3],[0,1,0]]},
+ {name:"Lucas Possignolo",pos:"CENTRAL_DEFENDER",n:14,pc:0.892,g:[[7,2,0],[1,1,0],[0,3,0]]}
+],
+pressers: [["Yudong Wang",432,17.0,78],["Marko Tolic",395,17.5,52],["Guowen Sun",369,15.3,70],["Jin-seob Park",356,13.6,49],["Alexandru Mitriță",308,12.7,55],["Jin Cheng",279,18.3,49],["Qianglong Tao",268,20.3,60],["Junchi Xu",266,17.5,61],["Lucas Possignolo",264,10.8,41]],
+press_tot: [4608,798],
+sp_att: {CORNER:[162,7,62,5.88],FREE_KICK:[423,7,45,4.48],THROW_IN:[557,0,18,1.16]},
+sp_def: {CORNER:[149,4,51,4.09],FREE_KICK:[444,2,34,2.15],THROW_IN:[535,0,36,1.80]},
+fc_att: 0.513, fc_def: 0.643,
+sp_rank: [8,2,11.51,8.04,14,6,5,1],
+ctype_att: [["CORNER_NEAR_POST",50,1.31],["CORNER_CENTRAL",37,1.33],["CORNER_FAR_POST",24,1.06],["CORNER_OPEN_PLAY",23,0.79],["CORNER_VARIANT",20,0.59],["CORNER_OTHER",8,0.0]],
+ctype_def: [["CORNER_NEAR_POST",62,1.13],["CORNER_CENTRAL",35,1.56],["CORNER_FAR_POST",29,0.58],["CORNER_OPEN_PLAY",13,0.35],["CORNER_VARIANT",7,0.18],["CORNER_OTHER",3,0.0]],
+takers: [["Alexandru Mitriță",178,5.95],["Marko Tolic",89,2.52]],
+corner_fc_won: 64,
+receivers: [["Lucas Possignolo",9,6,0.45,0],["Jin-seob Park",9,4,0.65,0],["Guowen Sun",6,3,0.15,0],["Yudong Wang",6,5,0.38,0],["Jin Cheng",5,1,0.04,0]]
+};

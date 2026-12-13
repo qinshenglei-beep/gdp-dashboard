@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Wuhan Three Towns, CSL 2026.
+window.PD = {
+state: [["Leading",0.24,1.34,1.67,0.417],["Level",0.428,1.13,1.46,0.457],["Trailing",0.332,1.47,1.56,0.547]],
+goals_bins_for: [5,5,9,6,11,9],
+goals_bins_against: [11,5,8,8,8,17],
+half1: [0.58,0.69,19,24], half2: [0.87,1.05,26,33],
+subs_per_match: 4.47, first_sub_avg: 55.6, sub_avg: 71.7,
+players: [[45130,"Jhonder Cádiz","CENTER_FORWARD",2566,30,28,22,6,21.92,3.79],[51786,"Adriano Firmino","DEFENSE_MIDFIELD",2444,28,28,0,2,1.92,3.3],[33585,"Gustavo Sauer","ATTACKING_MIDFIELD",2202,26,26,8,6,5.69,8.4],[50452,"Tian Ming","RIGHT_WINGBACK_DEFENDER",2079,26,24,0,1,0.52,2.36],[32233,"Guan He","CENTRAL_DEFENDER",2062,27,27,1,1,0.66,0.5],[168386,"Kilian Bevis","LEFT_WINGER",1955,25,22,7,5,5.34,5.4],[50520,"Jingqi Fang","GOALKEEPER",1890,21,21,0,0,0,0.14],[224284,"Jizheng Xiong","DEFENSE_MIDFIELD",1259,23,15,1,0,1.96,1.45],[66394,"Chengjian Liao","DEFENSE_MIDFIELD",1220,21,16,0,0,0.61,0.36],[135634,"Mbouri Yamkam","CENTRAL_DEFENDER",1149,13,13,0,0,0.48,0.11],[66411,"Haofeng Xu","LEFT_WINGBACK_DEFENDER",1116,14,14,0,1,0.03,0.7],[16754,"Ang Li","CENTRAL_DEFENDER",1104,13,12,1,0,0.49,0.11],[52107,"Zhechao Chen","LEFT_WINGBACK_DEFENDER",1092,20,11,1,0,0.25,0.51],[16642,"Jinxian Wang","RIGHT_WINGER",1052,25,12,2,0,1.26,1.03],[44488,"Antoine Leautey","RIGHT_WINGER",825,12,8,2,3,0.59,2.48],[93806,"Jiayu Guo","GOALKEEPER",810,9,9,0,0,0,0.04],[16543,"Xiaobin Zhang","DEFENSE_MIDFIELD",750,12,10,0,0,0.04,0.24],[277776,"Kang Wang","RIGHT_WINGBACK_DEFENDER",743,13,9,0,1,0.31,0.83],[50485,"Kaimu Zheng","CENTRAL_DEFENDER",662,13,5,0,0,0.52,0.17],[177434,"Haoqian Zheng","RIGHT_WINGER",583,13,9,0,1,0.34,0.58]],
+key: [
+ ["Jhonder Cádiz","CENTER_FORWARD",28.3,21,90,95,5,65,70,22,6,0],
+ ["Gustavo Sauer","OM",10.3,47,76,76,72,65,43,8,6,0],
+ ["Kilian Bevis","OM",19.6,47,43,46,35,37,9,7,5,0],
+ ["Jinxian Wang","OM",10.9,47,7,7,26,15,20,2,0,0],
+ ["Adriano Firmino","CM",25.0,49,42,65,17,73,75,0,2,0],
+ ["Chengjian Liao","CM",13.6,49,4,2,50,6,8,0,0,0],
+ ["Tian Ming","RIGHT_WINGBACK_DEFENDER",22.4,20,0,16,5,21,11,0,1,0],
+ ["Haofeng Xu","LEFT_WINGBACK_DEFENDER",11.8,18,24,29,24,12,82,0,1,0],
+ ["Zhechao Chen","LEFT_WINGBACK_DEFENDER",11.2,18,29,6,82,0,6,1,0,0],
+ ["Guan He","CENTRAL_DEFENDER",22.9,52,22,37,20,27,49,1,1,0],
+ ["Mbouri Yamkam","CENTRAL_DEFENDER",12.8,52,76,12,94,29,51,0,0,0],
+ ["Ang Li","CENTRAL_DEFENDER",12.3,52,16,71,4,45,90,1,0,0]
+],
+xi: [
+ {pos:"GK",name:"Jingqi Fang",starts:21,x:50,y:92},
+ {pos:"RB",name:"Tian Ming",starts:24,x:86,y:72},
+ {pos:"CB",name:"Guan He",starts:27,x:64,y:78},
+ {pos:"CB",name:"Mbouri Yamkam",starts:13,x:36,y:78},
+ {pos:"LB",name:"Haofeng Xu",starts:14,x:14,y:72},
+ {pos:"CM",name:"Chengjian Liao",starts:16,x:63,y:55},
+ {pos:"CM",name:"Adriano Firmino",starts:25,x:37,y:55},
+ {pos:"RM",name:"Antoine Leautey",starts:8,x:86,y:38},
+ {pos:"LM",name:"Kilian Bevis",starts:20,x:14,y:38},
+ {pos:"ST",name:"Gustavo Sauer",starts:8,x:66,y:14},
+ {pos:"ST",name:"Jhonder Cádiz",starts:27,x:34,y:14}
+],
+losses: [["Jhonder Cádiz",430,304,15],["Kilian Bevis",405,186,20],["Gustavo Sauer",399,147,17],["Tian Ming",376,166,15],["Adriano Firmino",326,162,15],["Jizheng Xiong",217,109,15],["Guan He",214,108,12],["Jingqi Fang",207,40,7],["Zhechao Chen",207,97,1],["Haofeng Xu",201,111,13]],
+loss_tot: [4595,2268,206],
+crit: [
+ {name:"Kilian Bevis",pos:"LEFT_WINGER",n:20,pc:0.718,g:[[3,2,0],[5,0,1],[8,1,0]]},
+ {name:"Gustavo Sauer",pos:"ATTACKING_MIDFIELD",n:17,pc:0.753,g:[[0,1,0],[1,4,3],[1,2,5]]},
+ {name:"Adriano Firmino",pos:"DEFENSE_MIDFIELD",n:15,pc:0.869,g:[[0,2,0],[2,3,3],[2,1,2]]},
+ {name:"Jizheng Xiong",pos:"DEFENSE_MIDFIELD",n:15,pc:0.81,g:[[0,4,3],[1,1,1],[2,2,1]]},
+ {name:"Tian Ming",pos:"RIGHT_WINGBACK_DEFENDER",n:15,pc:0.732,g:[[0,0,4],[0,0,6],[0,3,2]]}
+],
+pressers: [["Jhonder Cádiz",459,16.1,39],["Gustavo Sauer",419,17.1,73],["Adriano Firmino",403,14.8,54],["Tian Ming",386,16.7,91],["Kilian Bevis",333,15.3,61],["Jizheng Xiong",243,17.4,39],["Haofeng Xu",196,15.8,34],["Jinxian Wang",189,16.2,23],["Guan He",188,8.2,22]],
+press_tot: [4466,744],
+sp_att: {CORNER:[140,7,69,7.43],FREE_KICK:[397,2,38,2.16],THROW_IN:[571,3,21,1.4]},
+sp_def: {CORNER:[161,10,64,7.25],FREE_KICK:[379,3,42,3.47],THROW_IN:[545,2,17,2.35]},
+fc_att: 0.383, fc_def: 0.615,
+sp_rank: [10,12,10.99,13.07,12,15,7,12],
+ctype_att: [["CORNER_NEAR_POST",58,2.06],["CORNER_CENTRAL",51,3.85],["CORNER_FAR_POST",17,0.37],["CORNER_OPEN_PLAY",7,0.05],["CORNER_VARIANT",4,0.03],["CORNER_OTHER",3,0.0]],
+ctype_def: [["CORNER_NEAR_POST",55,1.92],["CORNER_CENTRAL",39,0.69],["CORNER_FAR_POST",37,2.1],["CORNER_OPEN_PLAY",20,0.55],["CORNER_VARIANT",7,1.11],["CORNER_OTHER",3,0.0]],
+takers: [["Gustavo Sauer",169,7.28],["Kilian Bevis",47,0.74]],
+corner_fc_won: 51,
+receivers: [["Jhonder Cádiz",25,29,2.89,5],["Jinxian Wang",4,4,0.34,0],["Ang Li",4,2,0.33,1],["Mbouri Yamkam",4,2,0.19,0]]
+};

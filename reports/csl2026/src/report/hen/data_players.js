@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Henan, CSL 2026.
+window.PD = {
+state: [["Leading",0.28,1.25,1.39,0.423],["Level",0.494,1.21,0.71,0.54],["Trailing",0.227,0.91,1.52,0.611]],
+goals_bins_for: [4,10,8,7,3,6],
+goals_bins_against: [0,4,7,14,13,8],
+half1: [0.68,0.47,22,11], half2: [0.61,0.74,16,35],
+subs_per_match: 4.17, first_sub_avg: 57.7, sub_avg: 74.3,
+players: [[44119,"Iago Maidana","CENTRAL_DEFENDER",2610,29,29,2,1,1.97,0.98],[50382,"Shangyuan Wang","DEFENSE_MIDFIELD",2456,29,29,1,4,0.99,5.86],[15409,"Lucas Maia","CENTRAL_DEFENDER",2415,28,27,3,0,2.45,1.25],[11165,"Gustavo","CENTER_FORWARD",2382,28,26,15,5,14.54,5.24],[11357,"Bruno Nazário","ATTACKING_MIDFIELD",2305,27,27,10,6,6.31,7.87],[50348,"Yihao Zhong","LEFT_WINGER",2067,29,26,3,5,3.79,2.75],[51258,"Yeljan Shinar","RIGHT_WINGBACK_DEFENDER",2023,25,25,0,1,0.46,1.31],[50370,"Guoming Wang","GOALKEEPER",1980,22,22,0,0,0,0.15],[51696,"Ruifeng Huang","LEFT_WINGBACK_DEFENDER",1968,24,23,0,1,0.44,0.6],[50343,"Chao He","DEFENSE_MIDFIELD",1658,25,23,0,0,0.25,0.95],[171776,"Maranhão","RIGHT_WINGER",1166,14,13,0,2,2.21,1.89],[79418,"Ablahan Haliq","DEFENSE_MIDFIELD",882,18,9,0,1,0.8,1.03],[115429,"Abdurasul Abudulam","LEFT_WINGER",818,22,6,0,0,0.55,0.44],[118566,"Oliver Gerbig","CENTRAL_DEFENDER",730,19,6,0,0,0.03,0.21],[6475,"Jordi Mboula","LEFT_WINGER",673,11,8,1,0,2.33,1.57],[66978,"Chenglong Shi","GOALKEEPER",630,7,7,0,0,0,0],[115514,"Yixin Liu","LEFT_WINGBACK_DEFENDER",620,16,6,0,0,0,0.26],[82173,"Nebijan Muhmet","LEFT_WINGBACK_DEFENDER",547,15,4,0,1,0.29,0.49],[50537,"Dalun Zheng","RIGHT_WINGER",426,14,5,0,0,0.43,0.37],[115491,"Yilin Yang","RIGHT_WINGER",379,12,3,0,0,0.26,0.45]],
+key: [
+ ["Gustavo","CENTER_FORWARD",26.5,21,80,80,90,70,100,15,5,0],
+ ["Bruno Nazário","OM",20.5,47,74,74,63,72,93,10,6,0],
+ ["Yihao Zhong","OM",21.7,47,13,11,91,28,37,3,5,0],
+ ["Maranhão","OM",11.9,47,4,2,74,52,61,0,2,0],
+ ["Jordi Mboula","OM",7.2,48,2,2,64,13,68,1,0,1],
+ ["Shangyuan Wang","CM",25.0,49,85,79,44,100,23,1,4,0],
+ ["Chao He","CM",18.4,49,69,38,100,54,44,0,0,0],
+ ["Ablahan Haliq","CM",9.1,49,21,4,98,4,6,0,1,0],
+ ["Yeljan Shinar","RIGHT_WINGBACK_DEFENDER",22.3,20,37,21,74,11,42,0,1,0],
+ ["Ruifeng Huang","LEFT_WINGBACK_DEFENDER",18.2,18,41,18,94,35,18,0,1,0],
+ ["Iago Maidana","CENTRAL_DEFENDER",29.0,52,75,88,61,86,98,2,1,0],
+ ["Lucas Maia","CENTRAL_DEFENDER",26.5,52,100,84,100,84,76,3,0,0]
+],
+xi: [
+ {pos:"GK",name:"Guoming Wang",starts:22,x:50,y:89},
+ {pos:"RB",name:"Yeljan Shinar",starts:25,x:86,y:68},
+ {pos:"CB",name:"Iago Maidana",starts:29,x:64,y:74},
+ {pos:"CB",name:"Lucas Maia",starts:27,x:36,y:74},
+ {pos:"LB",name:"Ruifeng Huang",starts:20,x:14,y:68},
+ {pos:"DM",name:"Shangyuan Wang",starts:27,x:36,y:53},
+ {pos:"DM",name:"Chao He",starts:23,x:64,y:53},
+ {pos:"RW",name:"Maranhão",starts:9,x:84,y:31},
+ {pos:"AM",name:"Bruno Nazário",starts:21,x:50,y:35},
+ {pos:"LW",name:"Yihao Zhong",starts:16,x:16,y:31},
+ {pos:"ST",name:"Gustavo",starts:22,x:50,y:12}
+],
+losses: [["Bruno Nazário",546,212,21],["Shangyuan Wang",412,119,29],["Yeljan Shinar",400,142,15],["Gustavo",388,287,13],["Ruifeng Huang",377,164,11],["Lucas Maia",365,209,15],["Iago Maidana",355,192,23],["Yihao Zhong",300,143,18],["Maranhão",203,96,6],["Chao He",187,105,14]],
+loss_tot: [4661,2160,234],
+crit: [
+ {name:"Shangyuan Wang",pos:"DEFENSE_MIDFIELD",n:29,pc:0.841,g:[[1,3,1],[4,7,4],[4,2,3]]},
+ {name:"Iago Maidana",pos:"CENTRAL_DEFENDER",n:23,pc:0.845,g:[[0,4,7],[1,2,7],[0,1,1]]},
+ {name:"Bruno Nazário",pos:"ATTACKING_MIDFIELD",n:21,pc:0.741,g:[[0,0,0],[2,8,4],[0,2,5]]},
+ {name:"Yihao Zhong",pos:"LEFT_WINGER",n:18,pc:0.742,g:[[1,1,0],[5,1,3],[3,2,2]]},
+ {name:"Yeljan Shinar",pos:"RIGHT_WINGBACK_DEFENDER",n:15,pc:0.721,g:[[0,0,2],[0,0,8],[0,0,5]]}
+],
+pressers: [["Bruno Nazário",456,17.8,58],["Gustavo",451,17.0,53],["Yihao Zhong",342,14.9,66],["Yeljan Shinar",339,15.1,61],["Chao He",303,16.4,56],["Lucas Maia",270,10.1,38],["Ruifeng Huang",270,12.3,66],["Shangyuan Wang",249,9.1,44],["Ablahan Haliq",245,25.0,32]],
+press_tot: [4145,692],
+sp_att: {CORNER:[172,5,50,5.46],FREE_KICK:[427,4,48,5.5],THROW_IN:[645,6,30,3.65]},
+sp_def: {CORNER:[127,7,39,4.19],FREE_KICK:[409,4,42,4.79],THROW_IN:[566,4,21,2.06]},
+fc_att: 0.428, fc_def: 0.575,
+sp_rank: [3,8,14.61,11.04,15,15,2,12],
+ctype_att: [["CORNER_NEAR_POST",65,2.68],["CORNER_FAR_POST",43,1.19],["CORNER_CENTRAL",40,0.94],["CORNER_OPEN_PLAY",15,0.08],["CORNER_OTHER",7,0.0],["CORNER_VARIANT",2,0.0]],
+ctype_def: [["CORNER_NEAR_POST",47,0.6],["CORNER_CENTRAL",34,0.97],["CORNER_FAR_POST",19,0.76],["CORNER_OPEN_PLAY",16,0.21],["CORNER_VARIANT",7,0.91],["CORNER_OTHER",4,0.0]],
+takers: [["Bruno Nazário",187,4.52],["Shangyuan Wang",185,5.36]],
+corner_fc_won: 55,
+receivers: [["Gustavo",13,9,1.7,1],["Lucas Maia",13,10,1.48,2],["Iago Maidana",12,7,0.52,1],["Bruno Nazário",7,5,0.48,0]]
+};

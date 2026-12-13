@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Shenzhen Peng City, CSL 2026.
+window.PD = {
+state: [["Leading",0.204,1.37,1.16,0.373],["Level",0.483,0.86,1.14,0.455],["Trailing",0.314,1.39,1.68,0.513]],
+goals_bins_for: [5,4,7,5,7,13],
+goals_bins_against: [4,9,11,6,4,19],
+half1: [0.44,0.7,16,24], half2: [0.84,0.79,25,29],
+subs_per_match: 4.2, first_sub_avg: 51.3, sub_avg: 70.9,
+players: [[5434,"Wesley Moraes","CENTER_FORWARD",2433,28,27,14,5,11.53,5.16],[177448,"Peng Peng","GOALKEEPER",2160,24,24,0,0,0.0,0.1],[22238,"Tim Chow","DEFENSE_MIDFIELD",2103,29,23,4,1,4.08,2.19],[3821,"Eden Karzev","DEFENSE_MIDFIELD",2043,26,24,4,1,3.55,1.6],[248128,"Zhijian Xuan","LEFT_WINGBACK_DEFENDER",1953,24,21,0,1,0.31,1.52],[88416,"Deabeas Owusu-Sekyere","RIGHT_WINGER",1752,24,21,2,4,4.02,4.54],[66406,"Yiming Yang","CENTRAL_DEFENDER",1652,23,18,1,1,0.27,0.43],[22997,"Ruibao Hu","CENTRAL_DEFENDER",1344,16,15,1,0,0.19,0.36],[38830,"Wai-Tsun Dai","ATTACKING_MIDFIELD",1313,24,18,3,3,3.42,3.09],[30145,"Albion Ademi","LEFT_WINGER",1274,19,17,3,3,3.09,3.21],[16787,"Zhipeng Jiang","LEFT_WINGBACK_DEFENDER",1270,20,15,2,1,0.99,2.11],[30770,"Junsheng Yao","DEFENSE_MIDFIELD",1230,25,14,1,0,0.54,2.18],[149464,"Gabriel Xavier","CENTRAL_DEFENDER",1181,14,14,1,0,1.44,0.44],[50428,"Miao Tang","RIGHT_WINGBACK_DEFENDER",1023,12,11,0,1,0.2,1.25],[248227,"Huanming Shen","CENTRAL_DEFENDER",978,17,14,0,0,0.11,0.05],[16543,"Xiaobin Zhang","DEFENSE_MIDFIELD",680,13,6,0,0,0.52,0.18],[5614,"Filip Benkovic","CENTRAL_DEFENDER",679,9,9,2,0,0.66,0.07],[50575,"Yufeng Zhang","DEFENSE_MIDFIELD",662,11,7,0,0,0.2,0.25],[333461,"Long Li","LEFT_WINGBACK_DEFENDER",571,14,4,0,0,0.0,0.26],[57539,"Rui Yu","CENTRAL_DEFENDER",569,13,7,0,0,0.48,0.22]],
+key: [
+ ["Wesley Moraes","CENTER_FORWARD",26.3,21,85,85,65,90,75,14,5,0],
+ ["Eden Karzev","CM",19.4,49,71,67,58,44,50,4,1,0],
+ ["Deabeas Owusu-Sekyere","OM",18.7,47,20,22,50,48,50,2,4,0],
+ ["Tim Chow","CM",18.3,49,77,50,94,19,92,4,1,0],
+ ["Zhijian Xuan","LEFT_WINGBACK_DEFENDER",15.6,18,0,0,29,6,71,0,1,0],
+ ["Ruibao Hu","CENTRAL_DEFENDER",14.9,52,12,31,14,8,47,1,0,0],
+ ["Yiming Yang","CENTRAL_DEFENDER",14.6,52,33,27,33,41,24,1,1,0],
+ ["Gabriel Xavier","CENTRAL_DEFENDER",13.1,52,29,55,27,35,80,1,0,0],
+ ["Albion Ademi","OM",13.1,47,54,54,54,57,70,3,3,0],
+ ["Junsheng Yao","CM",12.7,49,31,62,4,81,29,1,0,0],
+ ["Miao Tang","RIGHT_WINGBACK_DEFENDER",11.4,20,53,68,26,89,0,0,1,0],
+ ["Wai-Tsun Dai","OM",11.2,47,15,15,78,43,30,3,3,0]
+],
+xi: [
+ {pos:"GK",name:"Peng Peng",starts:19,x:50,y:91},
+ {pos:"RB",name:"Miao Tang",starts:10,x:88,y:66},
+ {pos:"CB",name:"Gabriel Xavier",starts:9,x:65,y:75},
+ {pos:"CB",name:"Huanming Shen",starts:10,x:35,y:75},
+ {pos:"LB",name:"Zhijian Xuan",starts:10,x:12,y:66},
+ {pos:"DM",name:"Eden Karzev",starts:15,x:50,y:56},
+ {pos:"CM",name:"Tim Chow",starts:17,x:74,y:42},
+ {pos:"CM",name:"Junsheng Yao",starts:8,x:26,y:42},
+ {pos:"RW",name:"Deabeas Owusu-Sekyere",starts:14,x:82,y:22},
+ {pos:"LW",name:"Albion Ademi",starts:13,x:18,y:22},
+ {pos:"ST",name:"Wesley Moraes",starts:18,x:50,y:10}
+],
+losses: [["Wesley Moraes",380,269,12],["Deabeas Owusu-Sekyere",330,205,7],["Eden Karzev",302,136,16],["Tim Chow",294,166,8],["Zhipeng Jiang",294,96,11],["Zhijian Xuan",293,132,9],["Peng Peng",252,48,11],["Wai-Tsun Dai",250,114,6],["Yiming Yang",240,141,12],["Albion Ademi",233,109,5]],
+loss_tot: [4589,2242,184],
+crit: [
+ {name:"Eden Karzev",pos:"DEFENSE_MIDFIELD",n:16,pc:0.818,g:[[1,1,0],[3,4,2],[2,1,2]]},
+ {name:"Junsheng Yao",pos:"DEFENSE_MIDFIELD",n:13,pc:0.834,g:[[1,0,1],[3,5,2],[0,0,1]]},
+ {name:"Wesley Moraes",pos:"CENTER_FORWARD",n:12,pc:0.623,g:[[0,1,0],[1,3,1],[4,1,1]]},
+ {name:"Yiming Yang",pos:"CENTRAL_DEFENDER",n:12,pc:0.792,g:[[1,1,4],[0,1,5],[0,0,0]]},
+ {name:"Zhipeng Jiang",pos:"LEFT_WINGBACK_DEFENDER",n:11,pc:0.698,g:[[0,1,0],[2,2,1],[1,2,2]]}
+],
+pressers: [["Tim Chow",485,20.8,66],["Deabeas Owusu-Sekyere",383,19.7,53],["Wesley Moraes",373,13.8,50],["Eden Karzev",326,14.4,43],["Zhijian Xuan",307,14.1,72],["Wai-Tsun Dai",258,17.7,45],["Yiming Yang",235,12.8,35],["Junsheng Yao",197,14.4,35],["Albion Ademi",192,13.6,22]],
+press_tot: [4271,707],
+sp_att: {CORNER:[146,6,49,4.79],FREE_KICK:[416,3,36,3.88],THROW_IN:[587,3,37,3.62]},
+sp_def: {CORNER:[177,9,67,8.88],FREE_KICK:[414,2,43,2.83],THROW_IN:[634,2,20,1.44]},
+fc_att: 0.392, fc_def: 0.585,
+sp_rank: [7,14,12.29,13.15,12,13,7,11],
+ctype_att: [["CORNER_NEAR_POST",63,1.49],["CORNER_FAR_POST",38,1.53],["CORNER_CENTRAL",34,1.17],["CORNER_OTHER",6,0.0],["CORNER_OPEN_PLAY",5,0.02]],
+ctype_def: [["CORNER_NEAR_POST",63,2.33],["CORNER_CENTRAL",39,2.21],["CORNER_FAR_POST",32,0.47],["CORNER_OPEN_PLAY",27,1.57],["CORNER_OTHER",8,0.0],["CORNER_VARIANT",8,0.91]],
+takers: [["Junsheng Yao",85,3.04],["Zhipeng Jiang",85,1.48]],
+corner_fc_won: 42,
+receivers: [["Gabriel Xavier",7,7,0.85,0],["Yiming Yang",5,1,0.07,0],["Tim Chow",5,1,0.05,0],["Filip Benkovic",4,3,0.46,2]]
+};

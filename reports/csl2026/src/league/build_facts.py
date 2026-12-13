@@ -1,0 +1,176 @@
+# Build league data (data_league.js) and a facts file (facts.json) from raw Impect pulls only.
+# Every number shown in the league report comes from here; asserts guard cross-source consistency.
+import json, re, collections, os
+B = os.path.dirname(os.path.abspath(__file__))
+S = os.path.dirname(B)
+R = lambda f: json.load(open(f'{B}/raw/{f}.json'))
+L1, L2, L3, L4, L5, L6 = R('L1_team'), R('L2_team'), R('L3_flow'), R('L4_players'), R('L5_ptot'), R('L6_matches')
+FP = json.load(open(f'{S}/tjt_work/lg_fp.json'))
+REDS = json.load(open(f'{S}/tjt_work/lg_reds.json'))
+SNAP = json.load(open(f'{S}/tjt_work/lg_snap_1213.json'))
+tdsrc = open(f'{S}/report/data_team.js', encoding='utf8').read()
+
+def jsobj(name):
+    m = re.search(name + r':\s*(\{.*?\}|\[\[.*?\]\]),\n', tdsrc, re.S)
+    return json.loads(re.sub(r'(\d+):', r'"\1":', m.group(1)) if m.group(1).startswith('{') else m.group(1))
+TABLE = jsobj('table')            # final table incl. deductions: id,name,P,pts,GF,GA
+RAWPTS = {int(k): v for k, v in jsobj('raw_points').items()}
+CREST = {int(k): v for k, v in jsobj('crest').items()}
+STYLE = jsobj('style')
+IDS = [r[0] for r in TABLE]
+NAME = {r[0]: r[1] for r in TABLE}
+EN_S = {1881:"Port",1882:"Guoan",1884:"Taishan",1885:"Henan",1889:"Tianjin",1890:"Shenhua",2938:"Zhejiang",3513:"Chengdu",3514:"Wuhan",5056:"Hainiu",6278:"West Coast",6279:"Shenzhen",10046:"Yunnan",10047:"Dalian",15234:"Liaoning",15235:"Chongqing"}
+ZH = {1881:"上海海港",1882:"北京国安",1884:"山东泰山",1885:"河南队",1889:"天津津门虎",1890:"上海申花",2938:"浙江队",3513:"成都蓉城",3514:"武汉三镇",5056:"青岛海牛",6278:"青岛西海岸",6279:"深圳新鹏城",10046:"云南玉昆",10047:"大连英博",15234:"辽宁铁人",15235:"重庆铜梁龙"}
+ZS = {1881:"海港",1882:"国安",1884:"泰山",1885:"河南",1889:"天津",1890:"申花",2938:"浙江",3513:"成都",3514:"武汉",5056:"海牛",6278:"西海岸",6279:"深圳",10046:"云南",10047:"大连",15234:"辽宁",15235:"重庆"}
+chk = []
+def check(name, ok):
+    chk.append([name, bool(ok)])
+    if not ok: print('CHECK FAILED:', name)
+
+# ---------- results-derived table ----------
+M = L6['matches']  # id, date, matchday idx, home, away, hg, ag, score
+check('240 matches', len(M) == 240)
+T = {i: dict(P=0, W=0, D=0, L=0, GF=0, GA=0, pts=0, ph=0, pa=0, gfh=0, gah=0, gfa=0, gaa=0) for i in IDS}
+for m in M:
+    h, a, hg, ag = m[3], m[4], int(m[5]), int(m[6])
+    for t, gf, ga, home in ((h, hg, ag, 1), (a, ag, hg, 0)):
+        r = T[t]; r['P'] += 1; r['GF'] += gf; r['GA'] += ga
+        p = 3 if gf > ga else 1 if gf == ga else 0
+        r['W' if p == 3 else 'D' if p == 1 else 'L'] += 1; r['pts'] += p
+        if home: r['ph'] += p; r['gfh'] += gf; r['gah'] += ga
+        else: r['pa'] += p; r['gfa'] += gf; r['gaa'] += ga
+TC = L1['T_cols']; T1 = {int(r[0]): dict(zip(TC, r)) for r in L1['T']}
+for i in IDS:
+    r, s = T[i], T1[i]
+    check(f'L1 vs results {i}', (r['W'], r['D'], r['L'], r['GF'], r['GA'], r['pts'], r['ph'], r['pa']) == (s['W'], s['D'], s['L'], s['GF'], s['GA'], s['pts_raw'], s['pts_home'], s['pts_away']))
+    check(f'raw points vs data_team {i}', r['pts'] == RAWPTS[i])
+    tr = next(x for x in TABLE if x[0] == i)
+    check(f'final table GF/GA {i}', (tr[4], tr[5]) == (r['GF'], r['GA']))
+sim = {r[0]: r for r in L6['sim']}
+for i in IDS:
+    check(f'sim pts {i}', sim[i][2] == next(x[3] for x in TABLE if x[0] == i))
+check('Dalian listed 1st', TABLE[0][0] == 10047 and TABLE[1][0] == 3513)
+DED = {i: T[i]['pts'] - next(x[3] for x in TABLE if x[0] == i) for i in IDS}
+# head to head Dalian v Chengdu
+h2h = [m for m in M if {m[3], m[4]} == {10047, 3513}]
+h2h_rows = [[m[0], m[1], m[3], m[4], int(m[5]), int(m[6])] for m in sorted(h2h, key=lambda x: x[1])]
+dal_h2h_pts = sum(3 if ((m[3] == 10047 and m[5] > m[6]) or (m[4] == 10047 and m[6] > m[5])) else 1 if m[5] == m[6] else 0 for m in h2h)
+check('Dalian beat Chengdu twice', dal_h2h_pts == 6)
+
+# ---------- league totals ----------
+lg = L1['league']
+hw = sum(1 for m in M if m[5] > m[6]); dr = sum(1 for m in M if m[5] == m[6]); aw = 240 - hw - dr
+goals = sum(int(m[5]) + int(m[6]) for m in M); hgoals = sum(int(m[5]) for m in M)
+check('league W/D/L', (hw, dr, aw) == (lg['home_W'], lg['D'], lg['away_W']))
+check('league goals', goals == lg['goals'] == L3['n_goals'] == sum(L3['lg_bins']))
+sc = collections.Counter(f"{int(m[5])}-{int(m[6])}" for m in M)
+btts = sum(1 for m in M if m[5] > 0 and m[6] > 0); o25 = sum(1 for m in M if m[5] + m[6] > 2); nil = sum(1 for m in M if m[5] + m[6] == 0)
+check('btts/o25/0-0', (btts, o25, nil) == (lg['btts'], lg['o25'], lg['cs0']))
+first_date, last_date = min(m[1] for m in M), max(m[1] for m in M)
+
+# ---------- team metrics ----------
+SU = {int(r[0]): dict(zip(L2['su_cols'], r)) for r in L2['su']}
+SC = {int(r[0]): dict(zip(L2['sc_cols'], r)) for r in L2['sc']}
+SP = {int(r[0]): dict(zip(L2['sp_cols'], r)) for r in L2['sp']}
+PH = {int(r[0]): dict(zip(L1['phase_cols'], r[1:])) for r in L1['phase']}
+FL = L3['team']
+for i in IDS:
+    check(f'shot xG L1=L2 {i}', abs(T1[i]['SHOT_XG'] / 30 - SU[i]['SHOT_XG']) < 0.002)
+    check(f'shots_chk {i}', abs(FL[str(i)]['shots_chk'] - T1[i]['SHOT_XG']) < 0.01)
+    check(f'GF = goals + opp own goals {i}', T[i]['GF'] == T1[i]['GOALS'] + T1[i]['A_OWNGOALS'])
+    check(f'goal bins for {i}', sum(FL[str(i)]['for']) == T[i]['GF'])
+    check(f'goal bins against {i}', sum(FL[str(i)]['against']) == T[i]['GA'])
+    check(f'style matches snapshot {i}', [round(x, 4) for x in next(s for s in STYLE if s[0] == i)[1:]] == [round(x, 4) for x in next(s for s in SNAP['style'] if int(s[0]) == i)[1:]])
+
+def team_row(i):
+    s, u, c, p, ph, f = T1[i], SU[i], SC[i], SP[i], PH[i], FL[str(i)]
+    reds = round((u['RED_CARD'] + u['SECOND_YELLOW_CARD']) * 30)
+    return dict(
+        id=i, P=T[i]['P'], W=T[i]['W'], D=T[i]['D'], L=T[i]['L'], GF=T[i]['GF'], GA=T[i]['GA'], raw=T[i]['pts'], ded=DED[i], pts=T[i]['pts'] - DED[i],
+        ph=T[i]['ph'], pa=T[i]['pa'], gfh=T[i]['gfh'], gah=T[i]['gah'], gfa=T[i]['gfa'], gaa=T[i]['gaa'], p1=s['pts_h1'], p2=s['pts_h2'],
+        xpts=s['xPts'], xg=s['SHOT_XG'], xga=s['A_SHOT_XG'], pxg=s['PACKING_XG'], pxga=s['A_PACKING_XG'], sh=s['SHOT_AT_GOAL_NUMBER'], sha=s['A_SHOT_AT_GOAL_NUMBER'],
+        og_for=s['A_OWNGOALS'],
+        xg_ph={k: s['SHOT_XG_AT_PHASE_' + k] for k in ('IN_POSSESSION', 'ATTACKING_TRANSITION', 'SET_PIECE', 'SECOND_BALL')},
+        xga_ph={k: s['A_SHOT_XG_AT_PHASE_' + k] for k in ('IN_POSSESSION', 'ATTACKING_TRANSITION', 'SET_PIECE', 'SECOND_BALL')},
+        g_ph={k: s['GOALS_AT_PHASE_' + k] for k in ('IN_POSSESSION', 'ATTACKING_TRANSITION', 'SET_PIECE', 'SECOND_BALL')},
+        ga_ph={k: s['A_GOALS_AT_PHASE_' + k] for k in ('IN_POSSESSION', 'ATTACKING_TRANSITION', 'SET_PIECE', 'SECOND_BALL')},
+        pen=[s['GOALS_BY_ACTION_PENALTY_KICK'], s['SHOT_XG_BY_ACTION_PENALTY_KICK'], s['A_GOALS_BY_ACTION_PENALTY_KICK'], s['A_SHOT_XG_BY_ACTION_PENALTY_KICK']],
+        hdr=[s['GOALS_BY_ACTION_HEADER'], s['SHOT_XG_BY_ACTION_HEADER'], s['A_GOALS_BY_ACTION_HEADER'], s['A_SHOT_XG_BY_ACTION_HEADER']],
+        lrs=[s['GOALS_BY_ACTION_LONG_RANGE_SHOT'], s['SHOT_XG_BY_ACTION_LONG_RANGE_SHOT'], s['A_GOALS_BY_ACTION_LONG_RANGE_SHOT'], s['A_SHOT_XG_BY_ACTION_LONG_RANGE_SHOT']],
+        su={k: u[k] for k in L2['su_cols'][3:]}, sc={k: c[k] for k in L2['sc_cols'][2:]}, sp={k: p[k] for k in L2['sp_cols'][1:]},
+        phase=ph, form=L1['form'][str(i)], flow=f, reds=reds,
+        style=next(x for x in STYLE if x[0] == i)[1:],
+    )
+TEAMS = {i: team_row(i) for i in IDS}
+red_list = collections.Counter(r[1] for r in REDS['rows'])
+for i in IDS:
+    check(f'red cards KPI vs event list {i}', TEAMS[i]['reds'] == red_list.get(i, 0))
+check('43 dismissals', len(REDS['rows']) == 43)
+
+# ---------- players ----------
+names = {}
+for sq, rows in FP['players'].items():
+    for r in rows: names[(int(sq), r[0])] = r
+P5 = {(r[0], r[1]): dict(zip(L5['cols'], r)) for r in L5['rows']}
+def fpv(sq, pid): return names.get((sq, pid), [None, None, 0, 0, 0, 0, 0])
+for sq, v in FP['summary_gf_fp_shotgoals_owngoalsCommitted'].items():
+    sq = int(sq)
+    check(f'fp summary GF {sq}', v[0] == T[sq]['GF'])
+    check(f'fp sum {sq}', sum(r[3] for r in FP['players'][str(sq)]) == v[1])
+    check(f'goals sum {sq}', abs(sum(x['GOALS'] for k, x in P5.items() if k[0] == sq) - v[2]) < 1e-6)
+    check(f'shot goals = GF - opp OG {sq}', v[2] == T1[sq]['GOALS'])
+POSAB = ['GK', 'CB', 'RB', 'LB', 'DM', 'CM', 'AM', 'RW', 'LW', 'ST']
+def poslab(sq, pid, only=None):
+    sh = P5[(sq, pid)]['shares']
+    items = sorted(((k, v) for k, v in sh.items() if (only is None or k in only) and v >= 0.95), key=lambda x: -x[1])
+    return [[k, round(v, 1)] for k, v in items[:3]]
+lists = {}
+for g in ['overall', 'CB', 'FB', 'CM', 'OM', 'ST', 'GK']:
+    cols = L4[g + '_cols']; rows = [dict(zip(cols, r)) for r in L4[g]]
+    n = {'overall': 20, 'CB': 20, 'FB': 20, 'CM': 20, 'OM': 20, 'ST': 10, 'GK': len(rows)}[g]
+    only = {'CB': {'CB'}, 'FB': {'RB', 'LB'}, 'CM': {'DM', 'CM'}, 'OM': {'AM', 'RW', 'LW'}, 'ST': {'ST'}, 'GK': {'GK'}}.get(g)
+    out = []
+    for r in rows[:n]:
+        sq, pid = int(r['squadId']), int(r['playerId'])
+        p5 = P5[(sq, pid)]
+        grp_share = sum(v for k, v in p5['shares'].items() if only is None or k in only)
+        if g != 'overall': check(f'{g} share L4~L5 {pid}', abs(grp_share - (r.get('share_ps') or r['share'])) < 0.06)
+        else: check(f'overall share {pid}', abs(p5['share'] - r['share']) < 0.06)
+        f = fpv(sq, pid)
+        d = dict(rk=r['rank'], sq=sq, id=pid, name=r['playerName'], share=round(r.get('share_ps') or r['share'], 1), tot=round(p5['share'], 1),
+                 pos=poslab(sq, pid, None), goals=int(p5['GOALS']), pens=int(p5['GOALS_BY_ACTION_PENALTY_KICK']), fp=int(f[3]),
+                 xg=round(p5['SHOT_XG'], 2), xa=round(p5['EXPECTED_GOAL_ASSISTS'], 2))
+        for c in cols[7:]:
+            if c != 'share_ps': d[c] = r[c]
+        out.append(d)
+    # rank check: sorted by score desc
+    key = 'GK_PREVENTED_GOALS_TOTAL_POSTSHOT_XG' if g == 'GK' else 'IMPECT_SCORE_PACKING'
+    check(f'{g} sorted', all(rows[k][key] >= rows[k + 1][key] for k in range(len(rows) - 1)))
+    check(f'{g} min share >= 8', all((r.get('share_ps') or r['share']) >= 8 - 1e-6 for r in rows))
+    lists[g] = dict(pool=L4['pool_' + g], rows=out)
+# scorers & final-pass assists (all players, per club entry)
+allp = [dict(sq=k[0], id=k[1], name=names[k][1] if k in names else None, goals=int(v['GOALS']), pens=int(v['GOALS_BY_ACTION_PENALTY_KICK']), xg=round(v['SHOT_XG'], 2),
+             fp=int(fpv(*k)[3]), xa=round(v['EXPECTED_GOAL_ASSISTS'], 2), share=round(v['share'], 1)) for k, v in P5.items()]
+for p in allp:
+    if p['goals'] or p['fp']: check(f'name present {p["id"]}', p['name'])
+def top(key, n=20):
+    s = sorted([p for p in allp if p[key] > 0], key=lambda p: (-p[key], p['name']))
+    cut = s[n - 1][key]
+    return [p for p in s if p[key] >= cut]
+scorers, assisters = top('goals'), top('fp')
+for p in scorers[:12]: check(f'scorer KPI == event goals {p["id"]}', p['goals'] == int(fpv(p['sq'], p['id'])[5]))
+
+# ---------- assemble ----------
+LD = dict(ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
+          league=dict(n=240, hw=hw, dr=dr, aw=aw, goals=goals, hgoals=hgoals, agoals=goals - hgoals, sc=sc.most_common(10), btts=btts, o25=o25, nil=nil,
+                      bins=L3['lg_bins'], stop=L3['lg_stop'], first=L3['first_goal'], forms=L1['form_league'], n_start=L1['n_start_rows'],
+                      corner_types=L2['corner_types'], lg_sp=L2['lg_sp'], first_date=first_date, last_date=last_date,
+                      pens=[sum(TEAMS[i]['pen'][0] for i in IDS), round(sum(TEAMS[i]['pen'][1] for i in IDS), 2)],
+                      hdr=[sum(TEAMS[i]['hdr'][0] for i in IDS), round(sum(TEAMS[i]['hdr'][1] for i in IDS), 2)],
+                      lrs=[sum(TEAMS[i]['lrs'][0] for i in IDS), round(sum(TEAMS[i]['lrs'][1] for i in IDS), 2)],
+                      og=sum(TEAMS[i]['og_for'] for i in IDS), reds=len(REDS['rows']), xg=round(sum(TEAMS[i]['xg'] for i in IDS), 2),
+                      shots=sum(TEAMS[i]['sh'] for i in IDS)),
+          lists=lists, scorers=scorers, assisters=assisters, sim_date=L6['sim_date'][:10], checks_failed=[c for c in chk if not c[1]], n_checks=len(chk))
+open(f'{B}/data_league.js', 'w', encoding='utf8').write('// Generated by build_facts.py from raw Impect pulls (iteration 1915). Do not edit by hand.\nwindow.LD = ' + json.dumps(LD, ensure_ascii=False) + ';\n')
+json.dump(LD, open(f'{B}/facts.json', 'w'), ensure_ascii=False, indent=0)
+print('checks', len(chk), 'failed', sum(1 for c in chk if not c[1]))

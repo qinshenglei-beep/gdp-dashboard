@@ -1,0 +1,17 @@
+CALL1 summary: so_sum [352,33.08,32.65,35] (own shot goals 35 + 1 own goal = 36); so_ph T[136,12.39,17] P[71,7.44,9] B[39,5.05,6] S[106,8.2,3]
+sx_sum [433,61.48,67.21,64]; sx_ph T[158,22.94,29] P[89,13.63,17] B[64,11.42,9] S[122,13.49,9]
+lo_meta [76,{T:42,P:19,S:8,B:7},{C:43,L:20,R:13},{Yaw Yeboah:12,Malcom Edjouma:10,Yonghao Jin:9}]
+lx_meta [109,{T:58,P:35,S:11,B:5},{C:82,L:17,R:10},{Deabeas Owusu-Sekyere:6,Alexandru Mitriță:5,Jeffinho:4}]
+byp_own {"FBR":4.56,"CB":2.14,"FBL":6.53,"DM":35.4,"WR":33.33,"WL":43.07,"CM":48.05,"AM":54.47,"IBWR":4.22,"IBWL":4.95,"IB":8.23}
+byp_opp {"FBR":7.0,"CB":3.45,"FBL":7.72,"DM":50.24,"WR":32.75,"WL":36.82,"CM":57.6,"AM":85.04,"IBWR":6.29,"IBWL":5.93,"IB":16.86}
+win_own {"FBR":3.69,"CB":6.45,"FBL":3.13,"DM":41.59,"WR":16.9,"WL":17.63,"CM":41.87,"AM":23.92,"IBWR":0.86,"IBWL":1.22,"IB":3.87}
+loss_own {"FBR":7.6,"CB":17.58,"FBL":9.94,"DM":20.76,"WR":7.39,"WL":8.58,"CM":12.85,"AM":5.68,"IBWR":0.33,"IBWL":0.16,"IB":0.21}
+byp_rank {"FBR":14,"CB":15,"FBL":11,"DM":16,"WR":4,"WL":2,"CM":12,"AM":16,"IBWR":11,"IBWL":10,"IB":15}
+shooters Edjouma 59/5.31/6, Yeboah 54/4.79/8, Strandberg 33/4.62/5, Yonghao Jin 41/3.5/4, El Messaoudi 27/3.49/2, Wenjie Song 15/2.71/3
+gb_for [6,4,5,5,7,9] gb_against [8,10,9,13,11,13]
+state Leading .18 1.13 1.86 .399; Level .39 .9 1.48 .427; Trailing .43 .99 2.12 .48
+half1 [0.46,0.81,15,27] half2 [0.64,1.24,21,37]
+subs [4.67,53.6,69.1] sub_pos DM28 CF26 CB22 RB15; sub_players Cheuk-Pan Ngan 13, Wenjie Song 13, Xinyu Liu 11, Junshuai Liu 10
+red 253473 Qiao Wang 90+1; 253505 Yaw Yeboah 58:50; 253555 Suda Li 84:34; 253587 Zixian Wei 73:33; 253607 Yangyang Jin 66:26
+formations in-game: 404 76' 5-4-1; 406 73' 4-4-2; 414 74' 5-4-1; 429 HT 4-4-2 (90' 4-2-3-1); 497 88' 4-4-2; 523 HT 4-2-3-1, 80' 4-4-2; 628 77' 5-4-1
+coach 2357

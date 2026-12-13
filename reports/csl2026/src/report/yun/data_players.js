@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Yunnan Yukun, CSL 2026.
+window.PD = {
+state: [["Leading",0.333,1.42,1.57,0.458],["Level",0.377,1.06,1.5,0.485],["Trailing",0.29,1.74,1.79,0.581]],
+goals_bins_for: [8,7,13,6,11,14],
+goals_bins_against: [6,8,14,12,6,15],
+half1: [0.68,0.76,28,28], half2: [0.88,1.05,31,33],
+subs_per_match: 4.43, first_sub_avg: 55.9, sub_avg: 72.5,
+players: [[66405,"Oscar Taty Maritu","LEFT_WINGER",2633,30,30,23,9,16.32,7.13],[52374,"Andrei Burcă","CENTRAL_DEFENDER",2430,27,27,1,0,1.08,0.75],[9257,"Alexandru Ioniță","RIGHT_WINGER",2378,30,29,5,13,5.5,8.92],[66579,"Cléber","CENTER_FORWARD",2130,29,23,14,5,10.14,3.73],[50778,"Caio Vinicius","CENTRAL_MIDFIELD",2006,25,22,5,3,2.52,1.83],[50342,"Xin Xu","DEFENSE_MIDFIELD",1771,24,22,1,1,0.38,1.86],[50444,"Zhifeng Wang","GOALKEEPER",1710,19,19,0,0,0,0.11],[79689,"Zihao Yang","LEFT_WINGBACK_DEFENDER",1617,23,19,0,2,0,1.78],[50436,"Chugui Ye","CENTRAL_MIDFIELD",1387,25,17,0,3,0.91,2.19],[4110,"John Hou Saeter","CENTER_FORWARD",1201,21,14,1,3,3.5,2.5],[50558,"Zichang Huang","LEFT_WINGBACK_DEFENDER",1151,25,11,2,1,1.13,1.81],[248091,"Chenliang Zhang","CENTRAL_DEFENDER",1112,22,12,0,2,0.4,0.32],[50304,"Ke Shi","CENTRAL_DEFENDER",1101,16,12,0,1,0,0.31],[31753,"Wang-Kit Tsui","RIGHT_WINGBACK_DEFENDER",1095,14,13,0,0,0.19,0.63],[338903,"Bunyamin Abdusalam","RIGHT_WINGER",1068,21,12,5,4,2.28,3.02],[50283,"Yaxiong Bao","GOALKEEPER",900,10,10,0,0,0,0.02],[50421,"Teng Yi","CENTRAL_DEFENDER",852,16,10,1,1,0.77,0.18],[16652,"Hanwen Deng","RIGHT_WINGBACK_DEFENDER",842,13,11,1,0,0.57,1.07],[31166,"Yuhao Zhao","DEFENSE_MIDFIELD",595,17,6,0,0,0.27,0.18],[50428,"Miao Tang","RIGHT_WINGBACK_DEFENDER",463,13,3,0,0,0.14,0.37]],
+key: [
+ ["Cléber","CENTER_FORWARD",23.3,21,50,50,70,40,30,14,5,0],
+ ["Oscar Taty Maritu","OM",27.7,47,93,96,0,11,100,23,9,0],
+ ["Alexandru Ioniță","OM",16.3,47,89,87,96,87,39,5,13,0],
+ ["Bunyamin Abdusalam","OM",11.8,47,61,65,4,70,0,5,4,0],
+ ["Caio Vinicius","CM",22.1,49,79,77,35,56,90,5,3,0],
+ ["Xin Xu","CM",19.5,49,23,46,27,33,48,1,1,0],
+ ["Chugui Ye","CM",14.0,49,12,33,15,42,54,0,3,0],
+ ["Zihao Yang","LEFT_WINGBACK_DEFENDER",17.2,18,35,41,53,18,59,0,2,0],
+ ["Hanwen Deng","RIGHT_WINGBACK_DEFENDER",9.4,20,63,74,58,68,47,1,0,0],
+ ["Andrei Burcă","CENTRAL_DEFENDER",27.0,52,24,78,18,90,37,1,0,0],
+ ["Ke Shi","CENTRAL_DEFENDER",12.2,52,45,69,31,78,22,0,1,0],
+ ["Teng Yi","CENTRAL_DEFENDER",9.1,52,88,92,67,67,100,1,1,0]
+],
+xi: [
+ {pos:"GK",name:"Zhifeng Wang",starts:19,x:50,y:89},
+ {pos:"RB",name:"Hanwen Deng",starts:11,x:86,y:68},
+ {pos:"CB",name:"Ke Shi",starts:12,x:64,y:74},
+ {pos:"CB",name:"Andrei Burcă",starts:27,x:36,y:74},
+ {pos:"LB",name:"Zihao Yang",starts:19,x:14,y:68},
+ {pos:"DM",name:"Xin Xu",starts:22,x:50,y:55},
+ {pos:"CM",name:"Chugui Ye",starts:17,x:69,y:42},
+ {pos:"CM",name:"Caio Vinicius",starts:22,x:31,y:42},
+ {pos:"RW",name:"Alexandru Ioniță",starts:29,x:84,y:21},
+ {pos:"LW",name:"Oscar Taty Maritu",starts:30,x:16,y:21},
+ {pos:"ST",name:"Cléber",starts:23,x:50,y:12}
+],
+losses: [["Alexandru Ioniță",527,181,25],["Oscar Taty Maritu",388,226,14],["Andrei Burcă",378,190,34],["Caio Vinicius",333,199,30],["Cléber",296,205,15],["Xin Xu",256,95,25],["Zihao Yang",254,111,16],["Chugui Ye",232,100,19],["Zichang Huang",217,84,14],["Bunyamin Abdusalam",206,85,9]],
+loss_tot: [4483,2080,301],
+crit: [
+ {name:"Andrei Burcă",pos:"CENTRAL_DEFENDER",n:34,pc:0.865,g:[[6,9,2],[7,6,1],[0,2,1]]},
+ {name:"Caio Vinicius",pos:"CENTRAL_MIDFIELD",n:30,pc:0.813,g:[[3,3,0],[7,7,2],[1,5,2]]},
+ {name:"Alexandru Ioniță",pos:"RIGHT_WINGER",n:25,pc:0.707,g:[[0,0,1],[2,6,3],[2,6,5]]},
+ {name:"Xin Xu",pos:"DEFENSE_MIDFIELD",n:25,pc:0.814,g:[[0,4,2],[6,8,1],[3,1,0]]},
+ {name:"Chugui Ye",pos:"CENTRAL_MIDFIELD",n:19,pc:0.806,g:[[4,2,1],[5,2,2],[0,1,2]]}
+],
+pressers: [["Cléber",453,19.1,52],["Caio Vinicius",347,15.6,68],["Alexandru Ioniță",343,13.0,52],["Oscar Taty Maritu",306,10.5,36],["Andrei Burcă",236,8.7,40],["Chugui Ye",229,14.9,39],["Bunyamin Abdusalam",225,19.0,45],["Zihao Yang",215,12.0,42],["Xin Xu",174,8.8,35]],
+press_tot: [3652,621],
+sp_att: {CORNER:[147,7,64,5.18],FREE_KICK:[446,4,34,3.14],THROW_IN:[634,4,23,2.91]},
+sp_def: {CORNER:[162,4,40,3.6],FREE_KICK:[361,4,41,4.04],THROW_IN:[597,3,23,2.24]},
+fc_att: 0.471, fc_def: 0.638,
+sp_rank: [9,5,11.23,9.87,15,11,2,7],
+ctype_att: [["CORNER_CENTRAL",53,1.62],["CORNER_FAR_POST",44,1.97],["CORNER_NEAR_POST",29,0.91],["CORNER_VARIANT",12,0.29],["CORNER_OPEN_PLAY",8,0.03],["CORNER_OTHER",1,0.0]],
+ctype_def: [["CORNER_FAR_POST",45,0.63],["CORNER_NEAR_POST",45,0.54],["CORNER_CENTRAL",28,0.64],["CORNER_OPEN_PLAY",26,0.64],["CORNER_VARIANT",17,0.25],["CORNER_OTHER",1,0.0]],
+takers: [["Alexandru Ioniță",142,5.38],["Andrei Burcă",100,0.2]],
+corner_fc_won: 67,
+receivers: [["Oscar Taty Maritu",21,15,1.57,2],["Andrei Burcă",14,12,1.24,3],["Cléber",13,10,0.75,0],["Caio Vinicius",4,4,0.27,1]]
+};

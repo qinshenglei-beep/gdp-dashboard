@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Liaoning Tieren, CSL 2026.
+window.PD = {
+state: [["Leading",0.191,1.45,1.14,0.465],["Level",0.369,0.94,1.22,0.461],["Trailing",0.44,1.29,1.92,0.587]],
+goals_bins_for: [5,5,3,5,8,16],
+goals_bins_against: [10,9,11,10,7,11],
+half1: [0.54,0.77,13,30], half2: [0.79,0.91,29,28],
+subs_per_match: 4.37, first_sub_avg: 49.6, sub_avg: 67.6,
+players: [[55408,"Takahiro Kunimoto","CENTRAL_MIDFIELD",2389,29,28,6,5,6.09,5.7],[115275,"Jeffinho","LEFT_WINGER",2361,28,27,12,2,9.02,7.18],[50240,"Mincheng Yuan","CENTRAL_DEFENDER",2305,27,26,0,1,0.46,0.29],[50422,"Tixiang Li","DEFENSE_MIDFIELD",2229,30,28,0,2,0.39,1.86],[184072,"Ange Kouamé","RIGHT_WINGER",2200,30,23,5,3,6.43,5.15],[50715,"Felipe","CENTRAL_DEFENDER",2077,25,24,0,0,0.55,1.15],[31782,"Yan Zhang","GOALKEEPER",1800,20,20,0,0,0.0,0.08],[66524,"Guy Mbenza","CENTER_FORWARD",1773,25,22,11,1,10.95,3.04],[50313,"Binbin Chen","LEFT_WINGBACK_DEFENDER",1724,29,18,2,4,0.39,3.31],[50235,"Dilmurat Mawlanniyaz","RIGHT_WINGBACK_DEFENDER",1494,24,19,0,0,0.47,1.28],[6521,"Dinghao Yan","CENTRAL_MIDFIELD",1354,26,17,1,2,1.85,3.2],[103244,"Haoran Li","LEFT_WINGBACK_DEFENDER",1260,25,16,1,0,0.08,1.98],[51309,"Ximing Pan","CENTRAL_DEFENDER",1170,21,12,0,1,0.11,0.32],[30876,"Pavle Vagic","CENTRAL_DEFENDER",915,12,10,0,0,0.12,0.12],[342191,"Hongfu Zhang","CENTRAL_DEFENDER",866,12,9,1,0,0.67,0.06],[50350,"Rongze Han","GOALKEEPER",810,9,9,0,0,0.0,0.01],[50475,"Jiarun Gao","RIGHT_WINGBACK_DEFENDER",709,18,6,0,1,0.18,0.21],[66403,"Yifeng Zang","CENTRAL_MIDFIELD",672,17,4,1,2,0.41,0.53],[334779,"De'ao Tian","DEFENSE_MIDFIELD",372,13,4,0,1,0.25,0.27],[50546,"Yinong Tian","DEFENSE_MIDFIELD",371,12,3,0,0,0.03,0.12]],
+key: [
+ ["Tixiang Li","CM",24.8,49,50,48,73,52,15,0,2,0],
+ ["Mincheng Yuan","CENTRAL_DEFENDER",24.6,52,37,20,45,16,75,0,1,0],
+ ["Guy Mbenza","CENTER_FORWARD",19.4,21,25,25,40,50,50,11,1,0],
+ ["Jeffinho","OM",19.0,47,87,80,98,91,76,12,2,0],
+ ["Ange Kouamé","OM",16.9,47,24,28,15,24,96,5,3,0],
+ ["Dilmurat Mawlanniyaz","RIGHT_WINGBACK_DEFENDER",16.6,20,16,5,63,5,37,0,0,0],
+ ["Binbin Chen","LEFT_WINGBACK_DEFENDER",14.7,18,100,100,76,88,41,2,4,0],
+ ["Takahiro Kunimoto","CM",14.0,49,94,98,6,71,100,6,5,0],
+ ["Felipe","CENTRAL_DEFENDER",12.8,52,98,100,76,100,16,0,0,0],
+ ["Ximing Pan","CENTRAL_DEFENDER",10.5,52,39,0,65,0,10,0,1,0],
+ ["Dinghao Yan","CM",10.5,49,54,71,21,62,60,1,2,0],
+ ["Haoran Li","LEFT_WINGBACK_DEFENDER",10.4,18,59,59,41,76,12,1,0,0]
+],
+xi: [
+ {pos:"GK",name:"Yan Zhang",starts:20,x:50,y:92},
+ {pos:"RB",name:"Dilmurat Mawlanniyaz",starts:19,x:86,y:72},
+ {pos:"CB",name:"Mincheng Yuan",starts:24,x:64,y:78},
+ {pos:"CB",name:"Felipe",starts:12,x:36,y:78},
+ {pos:"LB",name:"Binbin Chen",starts:14,x:14,y:72},
+ {pos:"DM",name:"Tixiang Li",starts:28,x:50,y:61},
+ {pos:"CM",name:"Takahiro Kunimoto",starts:13,x:69,y:47},
+ {pos:"CM",name:"Dinghao Yan",starts:15,x:31,y:47},
+ {pos:"RW",name:"Ange Kouamé",starts:13,x:85,y:24},
+ {pos:"LW",name:"Jeffinho",starts:18,x:15,y:24},
+ {pos:"ST",name:"Guy Mbenza",starts:22,x:50,y:13}
+],
+losses: [["Jeffinho",569,287,33],["Takahiro Kunimoto",482,152,19],["Binbin Chen",443,173,9],["Ange Kouamé",356,227,21],["Dilmurat Mawlanniyaz",351,138,11],["Tixiang Li",295,126,27],["Haoran Li",289,123,18],["Mincheng Yuan",274,155,12],["Felipe",251,117,27],["Guy Mbenza",230,159,3]],
+loss_tot: [4859,2146,260],
+crit: [
+ {name:"Jeffinho",pos:"LEFT_WINGER",n:33,pc:0.687,g:[[2,0,1],[11,2,0],[10,5,2]]},
+ {name:"Tixiang Li",pos:"DEFENSE_MIDFIELD",n:27,pc:0.827,g:[[3,3,2],[4,9,3],[2,1,0]]},
+ {name:"Felipe",pos:"CENTRAL_DEFENDER",n:27,pc:0.891,g:[[2,3,0],[14,4,1],[2,1,0]]},
+ {name:"Ange Kouamé",pos:"RIGHT_WINGER",n:21,pc:0.708,g:[[0,0,0],[1,4,8],[3,3,2]]},
+ {name:"Takahiro Kunimoto",pos:"CENTRAL_MIDFIELD",n:19,pc:0.79,g:[[0,0,1],[1,5,2],[2,4,4]]}
+],
+pressers: [["Jeffinho",544,20.7,88],["Ange Kouamé",429,17.5,70],["Guy Mbenza",369,18.7,38],["Takahiro Kunimoto",349,13.1,48],["Tixiang Li",333,13.4,71],["Binbin Chen",272,14.2,52],["Mincheng Yuan",270,10.5,42],["Dilmurat Mawlanniyaz",264,15.9,63],["Felipe",241,10.4,47]],
+press_tot: [4271,723],
+sp_att: {CORNER:[126,3,23,2.98],FREE_KICK:[413,1,38,3.78],THROW_IN:[640,1,25,1.31]},
+sp_def: {CORNER:[145,7,51,7.5],FREE_KICK:[424,7,58,4.45],THROW_IN:[547,6,17,3.67]},
+fc_att: 0.335, fc_def: 0.481,
+sp_rank: [15,16,8.07,15.63,5,20,15,16],
+ctype_att: [["CORNER_NEAR_POST",46,0.14],["CORNER_CENTRAL",34,0.65],["CORNER_FAR_POST",20,0.2],["CORNER_VARIANT",12,0.8],["CORNER_OPEN_PLAY",11,0.15],["CORNER_OTHER",3,0.77]],
+ctype_def: [["CORNER_NEAR_POST",47,1.68],["CORNER_CENTRAL",36,1.86],["CORNER_FAR_POST",30,2.62],["CORNER_VARIANT",17,0.16],["CORNER_OPEN_PLAY",8,0.04],["CORNER_OTHER",4,0.0]],
+takers: [["Takahiro Kunimoto",139,3.09],["Felipe",66,0.16]],
+corner_fc_won: 34,
+receivers: [["Tixiang Li",7,1,0.23,0],["Mincheng Yuan",4,1,0.02,0],["Ange Kouamé",3,3,0.27,0],["Dinghao Yan",3,1,0.05,0]]
+};

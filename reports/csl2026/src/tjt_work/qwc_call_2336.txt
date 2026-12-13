@@ -1,0 +1,7 @@
+cd /tmp/claude-0/-home-user-gdp-dashboard/0f6cbd63-e617-595d-99be-ce0a12423e8b/scratchpad/tjt_work && python3 -c "
+import json;d=json.load(open('qwc_ev.json'))
+for k in d:
+  t=d[k].split('|'); print(k,len(t))
+  if k in('so','sx'):
+    print(' xg',sum(int(x.split(',')[2]) for x in t)/100,'goals',sum(int(x.split(',')[3][0]) for x in t))
+"

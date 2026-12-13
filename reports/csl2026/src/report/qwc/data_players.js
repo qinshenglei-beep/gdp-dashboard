@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Qingdao West Coast, CSL 2026.
+window.PD = {
+state: [["Leading",0.26,1.02,1.32,0.366],["Level",0.538,0.95,0.92,0.451],["Trailing",0.202,1.16,1.88,0.513]],
+goals_bins_for: [3,6,6,3,6,8],
+goals_bins_against: [5,4,5,5,6,17],
+half1: [0.51,0.47,15,14], half2: [0.62,0.89,17,28],
+subs_per_match: 3.97, first_sub_avg: 58.0, sub_avg: 74.8,
+players: [[45726,"Davidson","LEFT_WINGER",2690,30,30,9,4,8.27,7.49],[83476,"Aziz Yakubu","CENTER_FORWARD",2526,30,29,7,6,8.82,5.75],[207701,"Hao Li","GOALKEEPER",2430,27,27,0,0,0,0.05],[21286,"Samir Memisevic","CENTRAL_DEFENDER",2383,27,26,3,0,1.74,1.81],[100976,"Nélson da Luz","RIGHT_WINGER",2313,28,25,7,5,7.44,2.83],[335145,"Gengrui Wang","LEFT_WINGBACK_DEFENDER",2097,25,24,0,0,0.24,1.05],[82983,"Yu Dong","RIGHT_WINGBACK_DEFENDER",1745,22,21,0,2,0.21,1.16],[50341,"Xiuwei Zhang","DEFENSE_MIDFIELD",1643,23,20,0,0,1.08,0.59],[50274,"Peng Wang","CENTRAL_DEFENDER",1584,22,16,0,0,0.45,0.62],[16471,"Chengdong Zhang","DEFENSE_MIDFIELD",1532,23,17,0,0,0.1,0.41],[50256,"Xinli Peng","ATTACKING_MIDFIELD",1477,21,17,3,2,1.92,1.58],[149461,"Rezende","CENTRAL_DEFENDER",1406,17,17,0,0,0.66,0.36],[249122,"Jingchao Meng","DEFENSE_MIDFIELD",949,24,10,0,0,0.28,0.48],[331662,"Zhanpeng Yang","ATTACKING_MIDFIELD",853,22,10,2,0,1.15,1.35],[80114,"Longhai He","RIGHT_WINGBACK_DEFENDER",760,18,7,0,1,0.16,0.52],[8869,"Bruno Viana","CENTRAL_DEFENDER",693,8,8,0,0,0.16,0.11],[206775,"Haoyu Song","RIGHT_WINGBACK_DEFENDER",409,8,4,0,0,0,0.07],[177439,"Xiaolong Liu","RIGHT_WINGER",381,7,6,1,0,0.38,0.17],[331661,"Barak Braunshtain","ATTACKING_MIDFIELD",281,5,4,0,0,0.21,0.19],[50337,"Shibo Liu","GOALKEEPER",270,3,3,0,0,0,0.01]],
+key: [
+ ["Aziz Yakubu","CENTER_FORWARD",28.0,21,10,10,30,15,10,7,6,0],
+ ["Davidson","OM",27.4,47,48,35,85,67,33,9,4,0],
+ ["Nélson da Luz","OM",25.2,47,37,33,76,41,13,7,5,0],
+ ["Xiuwei Zhang","CM",17.4,49,25,10,85,25,40,0,0,0],
+ ["Chengdong Zhang","CM",17.0,49,17,8,69,23,10,0,0,0],
+ ["Xinli Peng","CM",8.0,49,67,52,75,50,85,3,2,0],
+ ["Jingchao Meng","CM",9.2,49,8,15,48,10,58,0,0,0],
+ ["Yu Dong","RIGHT_WINGBACK_DEFENDER",19.4,20,47,53,32,63,21,0,2,0],
+ ["Gengrui Wang","LEFT_WINGBACK_DEFENDER",22.5,18,6,12,12,41,0,0,0,0],
+ ["Samir Memisevic","CENTRAL_DEFENDER",24.8,52,59,94,41,96,63,3,0,0],
+ ["Peng Wang","CENTRAL_DEFENDER",17.1,52,6,10,10,24,43,0,0,0],
+ ["Rezende","CENTRAL_DEFENDER",9.9,52,86,24,96,51,39,0,0,0]
+],
+xi: [
+ {pos:"GK",name:"Hao Li",starts:27,x:50,y:89},
+ {pos:"RB",name:"Yu Dong",starts:21,x:86,y:68},
+ {pos:"CB",name:"Samir Memisevic",starts:26,x:64,y:74},
+ {pos:"CB",name:"Peng Wang",starts:16,x:36,y:74},
+ {pos:"LB",name:"Gengrui Wang",starts:24,x:14,y:68},
+ {pos:"DM",name:"Chengdong Zhang",starts:17,x:36,y:53},
+ {pos:"DM",name:"Xiuwei Zhang",starts:20,x:64,y:53},
+ {pos:"RW",name:"Nélson da Luz",starts:25,x:84,y:31},
+ {pos:"AM",name:"Xinli Peng",starts:17,x:50,y:35},
+ {pos:"LW",name:"Davidson",starts:30,x:16,y:31},
+ {pos:"ST",name:"Aziz Yakubu",starts:29,x:50,y:12}
+],
+losses: [["Davidson",653,330,18],["Gengrui Wang",424,189,12],["Nélson da Luz",415,232,9],["Samir Memisevic",401,200,16],["Yu Dong",346,134,10],["Aziz Yakubu",320,206,10],["Hao Li",267,52,10],["Rezende",217,121,20],["Xinli Peng",215,98,4],["Xiuwei Zhang",199,114,15]],
+loss_tot: [4758,2321,173],
+crit: [
+ {name:"Rezende",pos:"CENTRAL_DEFENDER",n:20,pc:0.848,g:[[5,5,1],[3,3,2],[1,0,0]]},
+ {name:"Davidson",pos:"LEFT_WINGER",n:18,pc:0.697,g:[[1,0,0],[8,1,2],[5,1,0]]},
+ {name:"Samir Memisevic",pos:"CENTRAL_DEFENDER",n:16,pc:0.808,g:[[0,3,4],[1,3,1],[0,2,2]]},
+ {name:"Xiuwei Zhang",pos:"DEFENSE_MIDFIELD",n:15,pc:0.814,g:[[0,4,0],[1,1,5],[1,2,1]]},
+ {name:"Chengdong Zhang",pos:"DEFENSE_MIDFIELD",n:14,pc:0.824,g:[[1,2,1],[2,3,2],[2,1,0]]}
+],
+pressers: [["Davidson",704,23.6,117],["Aziz Yakubu",549,19.6,72],["Nélson da Luz",509,19.8,86],["Gengrui Wang",395,17.0,77],["Xiuwei Zhang",296,16.2,56],["Yu Dong",295,15.2,58],["Xinli Peng",284,17.3,41],["Zhanpeng Yang",250,26.4,34],["Samir Memisevic",247,9.3,57]],
+press_tot: [4902,845],
+sp_att: {CORNER:[132,3,49,4.37],FREE_KICK:[452,4,40,2.74],THROW_IN:[580,1,23,1.29]},
+sp_def: {CORNER:[152,9,66,6.61],FREE_KICK:[435,6,40,4.89],THROW_IN:[654,1,27,1.04]},
+fc_att: 0.41, fc_def: 0.578,
+sp_rank: [13,10,8.41,12.55,8,16,14,15],
+ctype_att: [["CORNER_NEAR_POST",46,0.59],["CORNER_CENTRAL",32,1.26],["CORNER_FAR_POST",28,0.65],["CORNER_OPEN_PLAY",14,0.17],["CORNER_VARIANT",9,0.04],["CORNER_OTHER",3,0.0]],
+ctype_def: [["CORNER_NEAR_POST",55,2.05],["CORNER_CENTRAL",38,2.04],["CORNER_FAR_POST",31,0.96],["CORNER_OPEN_PLAY",16,0.12],["CORNER_VARIANT",8,0.18],["CORNER_OTHER",4,0.0]],
+takers: [["Davidson",120,3.33],["Samir Memisevic",74,0.7]],
+corner_fc_won: 43,
+receivers: [["Samir Memisevic",14,11,1.45,0],["Aziz Yakubu",5,2,0.24,0],["Davidson",4,2,0.99,1],["Xinli Peng",4,1,0.04,0]]
+};

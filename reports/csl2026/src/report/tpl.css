@@ -1,0 +1,64 @@
+
+:root{
+  color-scheme: light;
+  --font: var(--fontset, "Bai Jamjuree", sans-serif);
+  --page:#fafafa; --l1:#ffffff; --heading:#18181b; --body:#27272a; --subtle:#52525b; --caption:#71717a;
+  --inverse:#27272a; --brand:#10b981; --brand-strong:#065f46; --brand-subtle:#ecfdf5;
+  --stroke:#e4e4e7; --stroke-subtle:#f4f4f5;
+  --ok:#4d7c0f; --ok-s:#f7fee7; --warn:#b45309; --warn-s:#fffbeb; --bad:#b91c1c; --bad-s:#fef2f2; --danger:#dc2626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#3f3f46}
+body{font-family:var(--font);color:var(--body);font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--page);page-break-after:always;break-after:page}
+.page.dark{background:#27272a;color:#fff}
+@page{size:1920px 1080px;margin:0}
+.hdr{position:absolute;left:0;top:0;right:0;height:76px;background:var(--inverse);display:flex;align-items:center;justify-content:space-between;padding:0 60px}
+.hdr .crumb{color:#e4e4e7;font-size:20px;letter-spacing:.2px}
+.logo svg{display:block}
+.ptitle{position:absolute;left:60px;top:100px;font-size:48px;line-height:60px;font-weight:600;color:var(--heading);margin:0}
+.psub{position:absolute;left:60px;top:166px;font-size:21px;color:var(--caption);margin:0}
+.body{position:absolute;left:60px;right:60px;top:214px;bottom:62px}
+.ftr{position:absolute;left:60px;right:60px;bottom:22px;display:flex;justify-content:space-between;color:var(--caption);font-size:16px}
+.card{background:var(--l1);border:1px solid var(--stroke);border-radius:12px;position:absolute;overflow:hidden}
+.card h3{margin:0;font-size:25px;font-weight:600;color:var(--heading)}
+.pad{padding:26px 30px}
+.note{font-size:20px;line-height:34px;color:var(--body)}
+.cap{font-size:15px;color:var(--caption)}
+.tag{display:inline-block;font-size:17px;font-weight:500;border-radius:999px;padding:5px 12px;margin-right:12px;vertical-align:2px}
+.tag.s{background:var(--ok-s);color:var(--ok)} .tag.w{background:var(--bad-s);color:var(--bad)} .tag.c{background:var(--brand-subtle);color:var(--brand-strong)} .tag.x{background:var(--warn-s);color:var(--warn)}
+.ins{position:absolute;bottom:0;height:166px;border:1px solid var(--stroke);border-radius:12px;background:var(--l1);padding:20px 26px 0 30px;overflow:hidden}
+.ins:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:7px;background:var(--brand-strong);border-radius:0 2px 2px 0}
+.ins.bad:before{background:var(--danger)} .ins.warn:before{background:#c2410c} .ins.good:before{background:#4d7c0f}
+.ins .t{font-size:24px;font-weight:600;color:var(--heading);display:flex;align-items:center}
+.ins p{margin:14px 0 0;font-size:19.5px;line-height:32px}
+.pattern{position:absolute;left:0;right:0;bottom:0;height:180px;background:#27272a;border:3px solid var(--brand);border-radius:12px;padding:22px 34px;color:#fff}
+.pattern .k{color:#6ee7b7;font-weight:700;font-size:22px;letter-spacing:.5px}
+.pattern p{margin:10px 0 0;font-size:20px;line-height:34px;color:#f4f4f5}
+table{border-collapse:collapse}
+.tbl{width:100%;font-size:19px}
+.tbl th{font-weight:500;color:var(--caption);text-align:left;font-size:17px;padding:8px 12px;border-bottom:1px solid var(--stroke)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--stroke-subtle)}
+.tbl td.n,.tbl th.n{text-align:right}
+.hl{background:var(--brand-subtle)}
+.tbl.c td{padding:5px 12px;line-height:24px} .tbl.c th{padding:4px 12px}
+svg text{font-family:var(--font)}
+.divnum{position:absolute;left:82px;top:300px;font-size:250px;line-height:250px;font-weight:700;color:var(--brand);transform:skewX(-12deg);letter-spacing:-8px;font-family:"Bai Jamjuree",sans-serif}
+.divtitle{position:absolute;left:420px;top:330px;font-size:92px;font-weight:700;color:#fff;margin:0}
+.divsec{position:absolute;left:423px;top:460px;font-size:28px;color:#a1a1aa}
+.divrule{position:absolute;left:80px;right:80px;top:560px;height:4px;background:#3f3f46}
+.divlist{position:absolute;left:88px;right:80px;top:596px}
+.divlist div{display:flex;justify-content:space-between;align-items:center;font-size:30px;color:#f4f4f5;height:56px}
+.divlist div span:first-child:before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--brand);margin-right:24px;vertical-align:4px}
+.divlist div span:last-child{color:#d4d4d8}
+.dlogo{position:absolute;left:80px;top:68px}
+.dcrumb{position:absolute;right:60px;top:80px;color:#d4d4d8;font-size:22px}
+.dpage{position:absolute;right:60px;bottom:22px;color:#a1a1aa;font-size:16px}
+.crest{object-fit:contain}
+.bul{margin:0;padding:0;list-style:none}
+.bul li{position:relative;padding-left:28px;font-size:20.5px;line-height:36px;margin-bottom:22px;color:var(--body)}
+.bul li:before{content:"";position:absolute;left:2px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--brand-strong)}
+.bul.red li:before{background:var(--danger)}
+.colbar{position:absolute;left:0;top:18px;bottom:18px;width:8px;border-radius:0 2px 2px 0}
+
+.tbl.c td{padding:5px 12px;line-height:24px} .tbl.c th{padding:4px 12px}

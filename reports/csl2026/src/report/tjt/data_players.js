@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Tianjin Jinmen Tiger, CSL 2026.
+window.PD = {
+state: [["Leading",0.232,0.89,1.19,0.319],["Level",0.547,0.79,1.12,0.416],["Trailing",0.221,1.55,1.12,0.574]],
+goals_bins_for: [5,2,6,4,5,18],
+goals_bins_against: [1,4,7,8,5,13],
+half1: [0.34,0.45,13,12], half2: [0.76,0.82,27,26],
+subs_per_match: 4.63, first_sub_avg: 52.5, sub_avg: 66.8,
+players: [[15803,"Xadas","ATTACKING_MIDFIELD",2620,30,30,9,10,5.53,7.34],[40258,"Alberto Quiles","CENTER_FORWARD",2611,30,30,12,4,8.52,6.36],[177501,"Bingliang Yan","GOALKEEPER",2384,27,27,0,0,0,0.18],[40848,"Aitor Córdoba","CENTRAL_DEFENDER",2220,25,25,2,1,1.85,0.9],[30521,"Dun Ba","RIGHT_WINGBACK_DEFENDER",2058,29,25,0,2,0.93,2.99],[110170,"Ming-Him Sun","LEFT_WINGBACK_DEFENDER",1797,25,20,1,2,0.94,1.26],[50412,"Jiahui Huang","CENTRAL_DEFENDER",1738,27,24,1,1,0.39,0.34],[50481,"Fan Yang","CENTRAL_DEFENDER",1668,22,19,0,1,0,0.56],[66517,"Xianjun Wang","CENTRAL_DEFENDER",1609,25,18,1,0,0.66,1.05],[52088,"Guilherme Schettine","CENTER_FORWARD",1514,24,17,7,2,6.62,2.03],[50292,"Qiuming Wang","DEFENSE_MIDFIELD",1417,30,18,0,0,1.64,0.56],[50494,"Weijun Xie","CENTRAL_DEFENDER",1347,23,14,0,0,0.32,1.45],[8436,"Jaume Grau","DEFENSE_MIDFIELD",1235,15,15,0,0,0.45,0.58],[62342,"Cristian Salvador","DEFENSE_MIDFIELD",1150,14,13,1,0,1.04,0.41],[50473,"Zhenghao Wang","CENTRAL_DEFENDER",970,19,12,0,2,0.48,0.91],[50367,"Xinghan Wu","LEFT_WINGBACK_DEFENDER",872,20,8,1,0,0.26,0.38],[113876,"Zhexuan Chen","DEFENSE_MIDFIELD",751,20,7,0,0,0.03,0.19],[177441,"Shengpan Ji","CENTER_FORWARD",699,26,3,4,2,2.15,0.71],[50541,"Yuxi Qi","GOALKEEPER",316,4,3,0,0,0,0.01],[50484,"Hao Guo","DEFENSE_MIDFIELD",297,10,2,0,0,0.08,0.06]],
+key: [
+ ["Alberto Quiles","CENTER_FORWARD",22.0,21,40,40,35,95,5,12,4,0],
+ ["Guilherme Schettine","CENTER_FORWARD",16.8,21,20,20,55,10,35,7,2,0],
+ ["Xadas","OM",15.0,47,50,41,89,59,7,9,10,0],
+ ["Jaume Grau","CM",13.3,49,19,17,62,35,21,0,0,0],
+ ["Cristian Salvador","CM",12.8,49,56,29,92,48,0,1,0,0],
+ ["Qiuming Wang","CM",11.0,49,0,0,31,8,2,0,0,0],
+ ["Ming-Him Sun","LEFT_WINGBACK_DEFENDER",19.8,18,53,47,71,24,35,1,2,0],
+ ["Dun Ba","RIGHT_WINGBACK_DEFENDER",19.7,20,42,37,47,42,58,0,2,0],
+ ["Aitor Córdoba","CENTRAL_DEFENDER",24.7,52,65,39,80,4,94,2,1,0],
+ ["Fan Yang","CENTRAL_DEFENDER",17.5,52,4,18,8,14,41,0,1,0],
+ ["Xianjun Wang","CENTRAL_DEFENDER",17.1,52,51,51,55,57,20,1,0,0],
+ ["Weijun Xie","CENTRAL_DEFENDER",12.9,52,18,4,24,2,29,0,0,0]
+],
+xi: [
+ {pos:"GK",name:"Bingliang Yan",starts:27,x:50,y:89},
+ {pos:"RWB",name:"Dun Ba",starts:25,x:89,y:55},
+ {pos:"CB",name:"Fan Yang",starts:19,x:72,y:71},
+ {pos:"CB",name:"Aitor Córdoba",starts:25,x:50,y:74},
+ {pos:"CB",name:"Xianjun Wang",starts:18,x:28,y:71},
+ {pos:"LWB",name:"Ming-Him Sun",starts:20,x:11,y:55},
+ {pos:"CM",name:"Qiuming Wang",starts:18,x:69,y:47},
+ {pos:"CM",name:"Jaume Grau",starts:15,x:31,y:47},
+ {pos:"AM",name:"Xadas",starts:30,x:50,y:32},
+ {pos:"ST",name:"Alberto Quiles",starts:30,x:64,y:13},
+ {pos:"ST",name:"Guilherme Schettine",starts:17,x:36,y:13}
+],
+losses: [["Xadas",509,177,22],["Alberto Quiles",410,242,23],["Ming-Him Sun",410,210,13],["Dun Ba",397,182,17],["Aitor Córdoba",346,182,13],["Bingliang Yan",317,36,7],["Fan Yang",294,124,17],["Xianjun Wang",285,145,14],["Jiahui Huang",251,120,13],["Guilherme Schettine",235,155,5]],
+loss_tot: [4978,2356,207],
+crit: [
+ {name:"Alberto Quiles",pos:"CENTER_FORWARD",n:23,pc:0.65,g:[[0,1,0],[0,2,8],[0,3,9]]},
+ {name:"Xadas",pos:"ATTACKING_MIDFIELD",n:22,pc:0.753,g:[[5,0,1],[3,4,1],[4,0,4]]},
+ {name:"Dun Ba",pos:"RIGHT_WINGBACK_DEFENDER",n:17,pc:0.711,g:[[1,0,6],[0,1,4],[1,2,2]]},
+ {name:"Fan Yang",pos:"CENTRAL_DEFENDER",n:17,pc:0.761,g:[[2,4,2],[2,3,3],[1,0,0]]},
+ {name:"Xianjun Wang",pos:"CENTRAL_DEFENDER",n:14,pc:0.722,g:[[6,2,0],[5,0,0],[1,0,0]]}
+],
+pressers: [["Alberto Quiles",485,16.7,66],["Dun Ba",390,17.1,67],["Xadas",382,13.1,75],["Guilherme Schettine",328,19.5,38],["Ming-Him Sun",306,15.3,57],["Jiahui Huang",260,13.5,51],["Qiuming Wang",245,15.6,32],["Aitor Córdoba",234,9.5,32],["Jaume Grau",218,15.9,33]],
+press_tot: [4348,714],
+sp_att: {CORNER:[130,5,43,5.93],FREE_KICK:[364,6,27,2.28],THROW_IN:[608,0,18,0.82]},
+sp_def: {CORNER:[163,6,61,7.02],FREE_KICK:[330,2,24,1.21],THROW_IN:[703,3,36,2.09]},
+fc_att: 0.438, fc_def: 0.613,
+sp_rank: [12,7,9.03,10.32,11,11,9,7],
+ctype_att: [["CORNER_NEAR_POST",52,0.6],["CORNER_CENTRAL",23,0.77],["CORNER_OPEN_PLAY",19,0.21],["CORNER_FAR_POST",17,1.4],["CORNER_VARIANT",13,0.19],["CORNER_OTHER",6,1.54]],
+ctype_def: [["CORNER_NEAR_POST",74,2.8],["CORNER_CENTRAL",43,1.91],["CORNER_FAR_POST",18,0.32],["CORNER_VARIANT",14,0.15],["CORNER_OPEN_PLAY",11,0.12],["CORNER_OTHER",3,0.0]],
+takers: [["Xadas",179,6.14],["Dun Ba",58,1.29]],
+corner_fc_won: 38,
+receivers: [["Alberto Quiles",5,4,0.45,0],["Guilherme Schettine",5,3,0.54,1],["Jaume Grau",4,3,0.16,0],["Hao Guo",3,2,0.11,0],["Aitor Córdoba",3,3,0.22,0]]
+};

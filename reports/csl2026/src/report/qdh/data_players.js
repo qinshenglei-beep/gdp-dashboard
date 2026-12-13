@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Qingdao Hainiu, CSL 2026.
+window.PD = {
+state: [["Leading",0.18,1.13,1.86,0.399],["Level",0.39,0.9,1.48,0.427],["Trailing",0.43,0.99,2.12,0.48]],
+goals_bins_for: [6,4,5,5,7,9],
+goals_bins_against: [8,10,9,13,11,13],
+half1: [0.46,0.81,15,27], half2: [0.64,1.24,21,37],
+subs_per_match: 4.67, first_sub_avg: 53.6, sub_avg: 69.1,
+players: [[50563,"Pengfei Mu","GOALKEEPER",2700,30,30,0,0,0,0.07],[207330,"Suda Li","LEFT_WINGBACK_DEFENDER",2196,29,26,0,0,0.49,2.55],[129816,"Yonghao Jin","LEFT_WINGER",2089,28,25,4,2,3.5,2.65],[44858,"Malcom Edjouma","DEFENSE_MIDFIELD",2046,24,24,6,2,5.31,1.97],[17232,"Yaw Yeboah","RIGHT_WINGER",2011,23,23,8,3,4.79,5.09],[50284,"Yangyang Jin","CENTRAL_DEFENDER",2003,25,24,0,0,0.26,0.13],[5586,"Carlos Strandberg","CENTER_FORWARD",1809,25,21,5,1,4.62,1.7],[116953,"Nemanja Andjelkovic","CENTRAL_DEFENDER",1674,21,21,1,0,0.43,0.3],[50310,"Chuangyi Lin","ATTACKING_MIDFIELD",1636,26,23,2,4,1.87,2.48],[50291,"Senwen Luo","DEFENSE_MIDFIELD",1621,26,20,1,2,0.41,0.8],[332797,"Zixian Wei","RIGHT_WINGBACK_DEFENDER",1387,19,17,0,0,0.14,0.73],[8606,"Ahmed El Messaoudi","LEFT_WINGER",1052,14,12,2,2,3.49,2.21],[50355,"Long Song","CENTRAL_DEFENDER",968,18,10,0,1,0.16,0.31],[52943,"Wenjie Song","CENTER_FORWARD",890,21,8,3,4,2.71,2.83],[32064,"Junshuai Liu","CENTRAL_DEFENDER",863,17,7,0,0,0.23,0.15],[30085,"Hailong Li","RIGHT_WINGBACK_DEFENDER",835,16,9,0,0,0,0.3],[66402,"Xinyu Liu","CENTER_FORWARD",581,15,4,0,0,1.64,0.5],[82145,"Cheuk-Pan Ngan","DEFENSE_MIDFIELD",501,16,3,1,0,0.56,0.59],[82987,"Zheng'ao Sun","CENTRAL_DEFENDER",475,12,4,0,0,0.08,0.02],[206780,"Qiao Wang","RIGHT_WINGBACK_DEFENDER",453,11,4,0,0,0,0.29]],
+key: [
+ ["Carlos Strandberg","CENTER_FORWARD",19.6,21,0,0,10,0,0,5,1,0],
+ ["Yaw Yeboah","OM",22.3,47,57,57,39,61,15,8,3,0],
+ ["Yonghao Jin","OM",22.9,47,11,13,11,30,11,4,2,0],
+ ["Ahmed El Messaoudi","OM",8.9,47,26,26,41,39,41,2,2,0],
+ ["Chuangyi Lin","OM",8.3,47,9,9,17,4,26,2,4,0],
+ ["Malcom Edjouma","CM",22.7,49,52,75,2,60,83,6,2,0],
+ ["Senwen Luo","CM",18.0,49,6,23,8,17,33,1,2,0],
+ ["Zixian Wei","RIGHT_WINGBACK_DEFENDER",14.5,20,5,0,42,0,16,0,0,0],
+ ["Suda Li","LEFT_WINGBACK_DEFENDER",24.4,18,18,24,6,29,29,0,0,0],
+ ["Yangyang Jin","CENTRAL_DEFENDER",22.3,52,53,29,63,53,57,0,0,0],
+ ["Nemanja Andjelkovic","CENTRAL_DEFENDER",18.4,52,27,22,37,12,14,1,0,0],
+ ["Junshuai Liu","CENTRAL_DEFENDER",9.3,52,2,2,12,6,61,0,0,0]
+],
+xi: [
+ {pos:"GK",name:"Pengfei Mu",starts:30,x:50,y:89},
+ {pos:"RB",name:"Zixian Wei",starts:16,x:86,y:68},
+ {pos:"CB",name:"Yangyang Jin",starts:24,x:64,y:74},
+ {pos:"CB",name:"Nemanja Andjelkovic",starts:20,x:36,y:74},
+ {pos:"LB",name:"Suda Li",starts:26,x:14,y:68},
+ {pos:"DM",name:"Malcom Edjouma",starts:24,x:36,y:53},
+ {pos:"DM",name:"Senwen Luo",starts:20,x:64,y:53},
+ {pos:"RW",name:"Yaw Yeboah",starts:23,x:84,y:31},
+ {pos:"AM",name:"Chuangyi Lin",starts:10,x:50,y:35},
+ {pos:"LW",name:"Yonghao Jin",starts:23,x:16,y:31},
+ {pos:"ST",name:"Carlos Strandberg",starts:21,x:50,y:12}
+],
+losses: [["Suda Li",528,237,29],["Yaw Yeboah",482,185,26],["Malcom Edjouma",462,239,38],["Yonghao Jin",346,149,14],["Zixian Wei",292,121,18],["Yangyang Jin",279,171,13],["Pengfei Mu",263,48,19],["Chuangyi Lin",259,108,13],["Nemanja Andjelkovic",244,134,5],["Senwen Luo",221,75,27]],
+loss_tot: [4894,2311,269],
+crit: [
+ {name:"Malcom Edjouma",pos:"DEFENSE_MIDFIELD",n:38,pc:0.732,g:[[2,1,0],[7,10,6],[4,4,4]]},
+ {name:"Suda Li",pos:"LEFT_WINGBACK_DEFENDER",n:29,pc:0.679,g:[[10,3,0],[9,0,0],[5,2,0]]},
+ {name:"Senwen Luo",pos:"DEFENSE_MIDFIELD",n:27,pc:0.841,g:[[2,6,0],[4,6,3],[1,1,4]]},
+ {name:"Yaw Yeboah",pos:"RIGHT_WINGER",n:26,pc:0.6,g:[[0,1,2],[2,1,5],[3,5,7]]},
+ {name:"Pengfei Mu",pos:"GOALKEEPER",n:19,pc:0.653,g:[[1,15,3],[0,0,0],[0,0,0]]}
+],
+pressers: [["Suda Li",430,17.6,97],["Yaw Yeboah",383,17.1,58],["Malcom Edjouma",372,16.4,60],["Yonghao Jin",333,14.3,55],["Carlos Strandberg",333,16.6,20],["Chuangyi Lin",293,16.1,46],["Yangyang Jin",279,12.5,48],["Zixian Wei",265,17.2,46],["Ahmed El Messaoudi",234,20.0,28]],
+press_tot: [4569,717],
+sp_att: {CORNER:[130,2,41,3.61],FREE_KICK:[391,2,44,3.37],THROW_IN:[642,0,21,1.22]},
+sp_def: {CORNER:[152,4,52,6.66],FREE_KICK:[400,4,34,3.2],THROW_IN:[661,1,36,3.63]},
+fc_att: 0.362, fc_def: 0.568,
+sp_rank: [14,15,8.2,13.49,4,9,16,6],
+ctype_att: [["CORNER_NEAR_POST",55,0.84],["CORNER_OPEN_PLAY",39,0.67],["CORNER_CENTRAL",18,1.3],["CORNER_FAR_POST",15,0.11],["CORNER_VARIANT",3,0.04]],
+ctype_def: [["CORNER_NEAR_POST",47,1.37],["CORNER_CENTRAL",40,2.32],["CORNER_FAR_POST",29,0.98],["CORNER_VARIANT",16,0.54],["CORNER_OPEN_PLAY",15,0.34],["CORNER_OTHER",4,0.0]],
+takers: [["Yaw Yeboah",95,2.76],["Chuangyi Lin",70,1.48]],
+corner_fc_won: 28,
+receivers: [["Malcom Edjouma",6,7,1.0,0],["Nemanja Andjelkovic",4,1,0.07,0],["Long Song",3,4,0.22,0],["Xinyu Liu",3,3,0.26,0]]
+};

@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Chongqing Tongliang Long, CSL 2026.
+window.PD = {
+state: [["Leading",0.211,0.82,1.32,0.418],["Level",0.549,0.67,0.96,0.476],["Trailing",0.24,1.04,0.97,0.528]],
+goals_bins_for: [3,7,3,7,5,6],
+goals_bins_against: [2,5,8,5,7,8],
+half1: [0.41,0.5,13,15], half2: [0.47,0.65,18,20],
+subs_per_match: 4.77, first_sub_avg: 48.5, sub_avg: 65.8,
+players: [[333894,"Haoyang Yao","GOALKEEPER",2610,29,29,0,0,0.0,0.07],[11221,"Lucão","CENTRAL_DEFENDER",2509,29,28,1,0,1.38,0.63],[113882,"Yingkai Zhang","CENTRAL_DEFENDER",2067,28,23,0,1,0.5,0.56],[16349,"Michael Ngadeu","CENTRAL_DEFENDER",2041,25,24,3,0,0.64,0.22],[1982,"Ibrahim Amadou","DEFENSE_MIDFIELD",1914,24,23,0,1,0.66,0.93],[78777,"Alexandru Cîmpanu","RIGHT_WINGER",1904,28,22,7,7,4.2,4.65],[82175,"Xiaoqiang He","LEFT_WINGBACK_DEFENDER",1889,25,23,0,1,0.23,1.71],[333897,"Zhixiong Zhang","DEFENSE_MIDFIELD",1882,28,21,2,3,0.99,1.86],[3534,"Landry Dimata","CENTER_FORWARD",1867,27,22,8,2,5.25,3.1],[333895,"Yuwang Xiang","ATTACKING_MIDFIELD",1613,27,19,3,1,5.17,1.58],[333896,"Mingshi Liu","RIGHT_WINGBACK_DEFENDER",1537,26,14,0,0,0.12,0.76],[82172,"Qilong Ruan","RIGHT_WINGBACK_DEFENDER",1069,22,14,1,0,0.37,0.62],[333893,"Zhenquan Li","DEFENSE_MIDFIELD",1041,14,13,0,1,0.57,1.48],[115444,"Yuezheng Du","CENTER_FORWARD",908,28,6,2,0,2.67,1.08],[66519,"Chunxin Chen","ATTACKING_MIDFIELD",858,19,12,3,1,1.62,0.4],[333900,"Ruijie Yue","CENTRAL_DEFENDER",845,12,10,0,0,0.0,0.04],[115427,"Suowei Wei","RIGHT_WINGBACK_DEFENDER",764,19,6,0,0,0.05,0.36],[333944,"Yongqiang Wu","LEFT_WINGER",658,16,6,1,0,0.76,0.44],[333892,"Yu-Hei Ng","LEFT_WINGER",460,17,0,0,1,0.64,0.74],[50424,"Pengxiang Jin","CENTRAL_DEFENDER",416,8,5,0,0,0.0,0.03]],
+key: [
+ ["Lucão","CENTRAL_DEFENDER",27.9,52,63,90,53,98,59,1,0,0],
+ ["Michael Ngadeu","CENTRAL_DEFENDER",22.7,52,92,82,82,73,27,3,0,0],
+ ["Ibrahim Amadou","CM",21.3,49,62,54,67,67,52,0,1,0],
+ ["Landry Dimata","CENTER_FORWARD",20.7,21,30,30,20,5,80,8,2,0],
+ ["Xiaoqiang He","LEFT_WINGBACK_DEFENDER",20.6,18,47,53,65,59,76,0,1,0],
+ ["Alexandru Cîmpanu","OM",20.3,47,78,83,20,83,54,7,7,0],
+ ["Zhixiong Zhang","CM",18.5,49,65,58,56,31,81,2,3,0],
+ ["Yingkai Zhang","CENTRAL_DEFENDER",18.1,52,94,80,88,92,8,0,1,0],
+ ["Mingshi Liu","RIGHT_WINGBACK_DEFENDER",17.1,20,26,26,16,58,32,0,0,0],
+ ["Yuwang Xiang","OM",12.6,47,0,0,46,0,74,3,1,0],
+ ["Zhenquan Li","CM",10.2,49,60,56,65,65,69,0,1,0],
+ ["Ruijie Yue","CENTRAL_DEFENDER",9.3,52,47,41,49,71,12,0,0,0]
+],
+xi: [
+ {pos:"GK",name:"Haoyang Yao",starts:29,x:50,y:91},
+ {pos:"RWB",name:"Mingshi Liu",starts:14,x:89,y:56},
+ {pos:"CB",name:"Lucão",starts:17,x:71,y:73},
+ {pos:"CB",name:"Michael Ngadeu",starts:23,x:50,y:71},
+ {pos:"CB",name:"Yingkai Zhang",starts:19,x:29,y:73},
+ {pos:"LWB",name:"Xiaoqiang He",starts:23,x:11,y:56},
+ {pos:"DM",name:"Ibrahim Amadou",starts:14,x:62,y:47},
+ {pos:"DM",name:"Zhenquan Li",starts:9,x:38,y:47},
+ {pos:"RW",name:"Alexandru Cîmpanu",starts:12,x:82,y:29},
+ {pos:"LW",name:"Yuwang Xiang",starts:8,x:18,y:29},
+ {pos:"ST",name:"Landry Dimata",starts:19,x:50,y:13}
+],
+losses: [["Alexandru Cîmpanu",467,168,20],["Lucão",401,203,21],["Yingkai Zhang",401,184,10],["Ibrahim Amadou",302,147,22],["Xiaoqiang He",288,135,10],["Zhixiong Zhang",283,142,11],["Haoyang Yao",262,43,8],["Mingshi Liu",247,104,4],["Michael Ngadeu",233,125,18],["Yuwang Xiang",215,135,12]],
+loss_tot: [4496,2151,201],
+crit: [
+ {name:"Ibrahim Amadou",pos:"DEFENSE_MIDFIELD",n:22,pc:0.852,g:[[0,2,1],[2,8,6],[1,0,2]]},
+ {name:"Lucão",pos:"CENTRAL_DEFENDER",n:21,pc:0.861,g:[[0,7,7],[0,1,6],[0,0,0]]},
+ {name:"Alexandru Cîmpanu",pos:"RIGHT_WINGER",n:20,pc:0.718,g:[[0,0,2],[0,0,9],[1,3,5]]},
+ {name:"Michael Ngadeu",pos:"CENTRAL_DEFENDER",n:18,pc:0.906,g:[[2,7,0],[3,3,2],[1,0,0]]},
+ {name:"Qilong Ruan",pos:"RIGHT_WINGBACK_DEFENDER",n:12,pc:0.797,g:[[0,1,3],[0,3,4],[0,0,1]]}
+],
+pressers: [["Landry Dimata",440,21.2,46],["Zhixiong Zhang",398,19.0,54],["Yuwang Xiang",343,19.1,53],["Alexandru Cîmpanu",341,16.1,63],["Ibrahim Amadou",301,14.2,55],["Mingshi Liu",278,16.3,56],["Yingkai Zhang",277,12.1,64],["Xiaoqiang He",276,13.1,51],["Lucão",249,8.9,43]],
+press_tot: [4518,763],
+sp_att: {CORNER:[130,8,38,5.28],FREE_KICK:[406,1,30,1.73],THROW_IN:[550,2,13,0.9]},
+sp_def: {CORNER:[182,5,54,5.44],FREE_KICK:[382,3,40,2.89],THROW_IN:[606,0,12,0.49]},
+fc_att: 0.297, fc_def: 0.56,
+sp_rank: [16,3,7.91,8.82,11,8,9,3],
+ctype_att: [["CORNER_NEAR_POST",53,1.5],["CORNER_FAR_POST",38,1.48],["CORNER_CENTRAL",18,0.43],["CORNER_VARIANT",15,0.37],["CORNER_OPEN_PLAY",3,0.44],["CORNER_OTHER",3,0.0]],
+ctype_def: [["CORNER_NEAR_POST",84,1.27],["CORNER_CENTRAL",35,0.77],["CORNER_FAR_POST",33,2.08],["CORNER_OPEN_PLAY",16,0.34],["CORNER_VARIANT",10,0.17],["CORNER_OTHER",4,0.0]],
+takers: [["Alexandru Cîmpanu",127,4.09],["Zhixiong Zhang",79,1.81]],
+corner_fc_won: 34,
+receivers: [["Michael Ngadeu",6,4,0.47,2],["Ibrahim Amadou",5,3,0.21,0],["Zhixiong Zhang",5,2,0.16,0],["Lucão",3,2,0.24,1]]
+};

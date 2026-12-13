@@ -8,5 +8,6 @@ Data: Impect • cut-off 8 Nov 2026 • prepared 13 Dec 2026.
 | `league/` | 联赛技战术总结报告，中英文 PDF + 可编辑 PPTX（33 页） |
 | `por she gua sdt cdr zhe tjt dal yun hen qwc qdh wh lia cq sz` | 16 支球队赛季报告，中英文 PDF + PPTX（26 页）；`lia/` 另含韩文版 |
 | `crosscheck/impect_reference.json` | 与懂球帝对比用的 Impect 积分榜、射手榜、助攻榜 |
+| `src/` | 生成脚本与原始数据，见 `src/README.md` |
 
 口径：助攻 = 进球前的最后一传；红牌含两黄变一红；积分榜已计入联赛扣分（大连第一、成都第二，同积 52 分）；排名按显示数值计算，相同即并列。

@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Dalian Yingbo, CSL 2026.
+window.PD = {
+state: [["Leading",0.325,1.22,1.18,0.389],["Level",0.404,1.12,1.05,0.465],["Trailing",0.271,1.34,1.53,0.602]],
+goals_bins_for: [8,6,4,11,7,13],
+goals_bins_against: [6,7,10,6,6,9],
+half1: [0.65,0.65,18,23], half2: [0.72,0.74,31,21],
+subs_per_match: 4.0, first_sub_avg: 49.2, sub_avg: 67.1,
+players: [[67438,"Isnik Alimi","DEFENSE_MIDFIELD",2356,27,27,2,1,3.7,4.0],[3181,"Frank Acheampong","LEFT_WINGER",2340,30,30,12,4,8.77,4.3],[115456,"Zhuoyi Lü","RIGHT_WINGBACK_DEFENDER",2338,29,27,2,2,0.59,1.42],[264,"Nicolae Stanciu","ATTACKING_MIDFIELD",2269,27,27,10,5,6.78,5.8],[92710,"Mamadou Traoré","CENTRAL_DEFENDER",2200,26,25,2,1,1.08,0.4],[82155,"Jintao Liao","DEFENSE_MIDFIELD",2114,28,27,2,1,1.19,2.11],[247857,"Weijie Mao","LEFT_WINGBACK_DEFENDER",1885,23,22,2,3,0.9,2.21],[66408,"Weiguo Liu","GOALKEEPER",1710,19,19,0,0,0,0.02],[50503,"Jinhao Bi","CENTRAL_DEFENDER",1556,22,16,0,2,0.8,1.8],[120162,"Cephas Malele","CENTER_FORWARD",1545,18,18,8,4,6.19,3.94],[248503,"Mingrui Yang","LEFT_WINGER",1480,28,16,2,2,1.9,1.66],[50561,"Jing Luo","RIGHT_WINGER",1399,28,17,4,3,2.44,2.65],[50540,"Zihao Huang","GOALKEEPER",990,11,11,0,0,0,0.03],[66520,"Yue Song","CENTRAL_DEFENDER",982,13,10,0,0,0.12,0.11],[50347,"Boxuan Feng","LEFT_WINGBACK_DEFENDER",637,13,6,0,1,0.05,0.25],[247856,"Pengyu Zhu","ATTACKING_MIDFIELD",581,14,4,0,0,0.73,0.98],[16754,"Ang Li","CENTRAL_DEFENDER",577,11,8,0,0,0.92,0.21],[50308,"Huachen Zhang","DEFENSE_MIDFIELD",525,16,3,0,1,0.32,0.49],[15827,"Pedro Delgado","RIGHT_WINGER",502,8,6,1,1,0.92,0.66],[50331,"Peng Lü","DEFENSE_MIDFIELD",456,14,4,0,0,0,0.09]],
+key: [
+ ["Cephas Malele","CENTER_FORWARD",17.2,21,35,35,45,25,45,8,4,0],
+ ["Nicolae Stanciu","OM",20.0,47,80,85,67,89,35,10,5,0],
+ ["Frank Acheampong","OM",14.5,47,52,61,22,13,52,12,4,0],
+ ["Jing Luo","OM",15.5,47,28,20,93,17,28,4,3,0],
+ ["Mingrui Yang","OM",16.1,47,2,4,28,9,24,2,2,0],
+ ["Isnik Alimi","CM",25.6,49,83,69,71,79,46,2,1,0],
+ ["Jintao Liao","CM",23.4,49,38,31,60,29,42,2,1,0],
+ ["Weijie Mao","LEFT_WINGBACK_DEFENDER",20.8,18,94,71,100,53,24,2,3,0],
+ ["Zhuoyi Lü","RIGHT_WINGBACK_DEFENDER",24.8,20,58,47,68,32,5,2,2,0],
+ ["Mamadou Traoré","CENTRAL_DEFENDER",24.4,52,61,67,69,47,53,2,1,0],
+ ["Jinhao Bi","CENTRAL_DEFENDER",16.6,52,73,59,78,65,55,0,2,0],
+ ["Yue Song","CENTRAL_DEFENDER",10.9,52,25,57,25,80,18,0,0,0]
+],
+xi: [
+ {pos:"GK",name:"Weiguo Liu",starts:19,x:50,y:89},
+ {pos:"RB",name:"Zhuoyi Lü",starts:27,x:86,y:68},
+ {pos:"CB",name:"Jinhao Bi",starts:16,x:64,y:74},
+ {pos:"CB",name:"Mamadou Traoré",starts:25,x:36,y:74},
+ {pos:"LB",name:"Weijie Mao",starts:22,x:14,y:68},
+ {pos:"DM",name:"Isnik Alimi",starts:27,x:36,y:53},
+ {pos:"DM",name:"Jintao Liao",starts:27,x:64,y:53},
+ {pos:"RW",name:"Jing Luo",starts:17,x:84,y:31},
+ {pos:"AM",name:"Nicolae Stanciu",starts:27,x:50,y:35},
+ {pos:"LW",name:"Frank Acheampong",starts:30,x:16,y:31},
+ {pos:"ST",name:"Cephas Malele",starts:18,x:50,y:12}
+],
+losses: [["Zhuoyi Lü",566,246,22],["Nicolae Stanciu",545,156,32],["Isnik Alimi",496,215,31],["Weijie Mao",391,187,16],["Frank Acheampong",374,231,7],["Mamadou Traoré",340,196,14],["Jintao Liao",321,164,29],["Cephas Malele",269,193,7],["Jing Luo",242,98,10],["Mingrui Yang",229,118,4]],
+loss_tot: [5120,2431,237],
+crit: [
+ {name:"Nicolae Stanciu",pos:"ATTACKING_MIDFIELD",n:32,pc:0.663,g:[[0,1,1],[4,4,3],[7,9,3]]},
+ {name:"Isnik Alimi",pos:"DEFENSE_MIDFIELD",n:31,pc:0.78,g:[[5,1,1],[4,3,3],[6,4,4]]},
+ {name:"Jintao Liao",pos:"DEFENSE_MIDFIELD",n:29,pc:0.776,g:[[2,5,4],[2,7,4],[2,1,2]]},
+ {name:"Zhuoyi Lü",pos:"RIGHT_WINGBACK_DEFENDER",n:22,pc:0.658,g:[[0,1,7],[0,1,8],[0,1,4]]},
+ {name:"Weijie Mao",pos:"LEFT_WINGBACK_DEFENDER",n:16,pc:0.764,g:[[3,2,0],[6,1,0],[4,0,0]]}
+],
+pressers: [["Isnik Alimi",441,16.8,84],["Zhuoyi Lü",430,16.6,102],["Frank Acheampong",380,14.6,62],["Weijie Mao",379,18.1,104],["Nicolae Stanciu",375,14.9,51],["Jintao Liao",335,14.3,54],["Cephas Malele",332,19.3,42],["Mingrui Yang",278,16.9,54],["Mamadou Traoré",214,8.8,44]],
+press_tot: [4474,841],
+sp_att: {CORNER:[166,7,61,7.07],FREE_KICK:[438,4,57,3.84],THROW_IN:[638,0,25,1.46]},
+sp_def: {CORNER:[147,7,50,7.39],FREE_KICK:[461,2,34,3.44],THROW_IN:[661,3,20,2.25]},
+fc_att: 0.453, fc_def: 0.65,
+sp_rank: [6,13,12.37,13.07,11,12,9,10],
+ctype_att: [["CORNER_NEAR_POST",60,2.71],["CORNER_CENTRAL",44,2.0],["CORNER_FAR_POST",28,0.48],["CORNER_VARIANT",24,0.37],["CORNER_OPEN_PLAY",6,0.21],["CORNER_OTHER",4,0.06]],
+ctype_def: [["CORNER_NEAR_POST",59,1.85],["CORNER_CENTRAL",37,1.5],["CORNER_FAR_POST",34,2.07],["CORNER_OPEN_PLAY",12,0.07],["CORNER_VARIANT",4,0.18],["CORNER_OTHER",1,0.0]],
+takers: [["Nicolae Stanciu",232,5.28],["Mamadou Traoré",57,0.18]],
+corner_fc_won: 70,
+receivers: [["Mamadou Traoré",11,9,0.76,1],["Weijie Mao",11,5,0.12,0],["Cephas Malele",10,7,1.03,2],["Isnik Alimi",9,5,0.51,0],["Frank Acheampong",9,3,0.36,0]]
+};

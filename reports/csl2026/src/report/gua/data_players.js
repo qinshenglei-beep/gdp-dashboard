@@ -1,0 +1,56 @@
+// Impect player / game-state / set-piece data, Beijing Guoan, CSL 2026.
+window.PD = {
+state: [["Leading",0.321,1.90,1.21,0.534],["Level",0.576,1.56,0.69,0.629],["Trailing",0.104,2.08,1.40,0.674]],
+goals_bins_for: [3,8,8,11,14,14],
+goals_bins_against: [1,2,7,5,8,13],
+half1: [0.81,0.38,19,10], half2: [1.11,0.66,39,26],
+subs_per_match: 4.1, first_sub_avg: 53.3, sub_avg: 68.1,
+players: [[103301,"Gui Ramos","CENTRAL_DEFENDER",2440,28,28,3,0,2.43,1.19],[50319,"Sen Hou","GOALKEEPER",2428,27,27,0,0,0,0.04],[49948,"Boubacar Konté","DEFENSE_MIDFIELD",2334,26,26,0,1,0.71,2.94],[16774,"Yuning Zhang","CENTER_FORWARD",2266,29,28,15,7,12.95,5.25],[11072,"Serginho","DEFENSE_MIDFIELD",2180,27,24,6,8,5.81,6.58],[79468,"Yang Bai","LEFT_WINGBACK_DEFENDER",2112,27,25,0,1,0.29,1.74],[52077,"Fabio Abreu","CENTER_FORWARD",1817,23,22,11,7,14.51,4.86],[50327,"Gang Wang","CENTRAL_DEFENDER",1657,24,20,0,2,0.87,1.53],[50698,"Dawhan","DEFENSE_MIDFIELD",1642,19,19,4,1,2.43,3.35],[30205,"Yongjing Cao","RIGHT_WINGER",1448,27,14,3,4,3.24,4.28],[16570,"Xizhe Zhang","LEFT_WINGER",1352,27,13,7,3,4.25,4.53],[8312,"Liangming Lin","LEFT_WINGER",1281,21,15,5,1,5.87,2.98],[177447,"Tze-Nam Yue","RIGHT_WINGBACK_DEFENDER",1234,21,16,1,2,0.72,2.5],[50560,"Abduhamit Abdugheni","CENTRAL_DEFENDER",1074,17,11,0,0,0.1,0.29],[332807,"Jiefu Deng","LEFT_WINGBACK_DEFENDER",940,22,11,1,0,0.59,1.13],[47472,"Béni Nkololo","RIGHT_WINGER",671,9,8,0,2,1.0,1.86],[50326,"Lei Li","LEFT_WINGBACK_DEFENDER",587,16,4,0,1,0.04,0.84],[50349,"Liyu Yang","RIGHT_WINGER",472,10,5,0,0,1.22,0.48],[1868,"Uros Spajic","CENTRAL_DEFENDER",426,6,5,0,0,0.41,0.96],[103777,"Feifan Jia","RIGHT_WINGBACK_DEFENDER",280,10,2,0,1,0.03,0.31]],
+key: [
+ ["Yuning Zhang","CENTER_FORWARD",24.6,21,95,90,85,85,90,15,7,0],
+ ["Fabio Abreu","CENTER_FORWARD",20.2,21,60,65,15,55,60,11,7,0],
+ ["Xizhe Zhang","OM",7.6,48,100,100,98,100,72,7,3,1],
+ ["Yongjing Cao","OM",11.2,47,65,48,100,76,46,3,4,0],
+ ["Liangming Lin","OM",11.1,47,33,24,80,26,57,5,1,0],
+ ["Serginho","CM",12.4,49,100,96,90,94,96,6,8,0],
+ ["Dawhan","CM",14.2,49,98,94,81,83,94,4,1,0],
+ ["Boubacar Konté","CM",24.9,49,44,27,79,46,31,0,1,0],
+ ["Yang Bai","LEFT_WINGBACK_DEFENDER",14.9,18,88,76,88,94,53,0,1,0],
+ ["Tze-Nam Yue","RIGHT_WINGBACK_DEFENDER",13.7,20,84,84,79,79,89,1,2,0],
+ ["Gui Ramos","CENTRAL_DEFENDER",27.1,52,96,75,98,69,73,3,0,0],
+ ["Gang Wang","CENTRAL_DEFENDER",9.7,52,82,47,90,61,2,0,2,0]
+],
+xi: [
+ {pos:"GK",name:"Sen Hou",starts:27,x:50,y:92},
+ {pos:"RB",name:"Tze-Nam Yue",starts:16,x:86,y:72},
+ {pos:"CB",name:"Gang Wang",starts:20,x:64,y:78},
+ {pos:"CB",name:"Gui Ramos",starts:28,x:36,y:78},
+ {pos:"LB",name:"Yang Bai",starts:25,x:14,y:72},
+ {pos:"CM",name:"Dawhan",starts:19,x:63,y:55},
+ {pos:"CM",name:"Boubacar Konté",starts:26,x:37,y:55},
+ {pos:"RM",name:"Serginho",starts:24,x:86,y:38},
+ {pos:"LM",name:"Liangming Lin",starts:15,x:14,y:38},
+ {pos:"ST",name:"Fabio Abreu",starts:22,x:66,y:14},
+ {pos:"ST",name:"Yuning Zhang",starts:28,x:34,y:14}
+],
+losses: [["Serginho",472,208,22],["Yuning Zhang",407,271,20],["Gui Ramos",401,221,29],["Yang Bai",358,143,24],["Gang Wang",306,152,17],["Boubacar Konté",274,121,29],["Liangming Lin",256,137,11],["Yongjing Cao",253,109,15],["Xizhe Zhang",248,76,12],["Tze-Nam Yue",236,104,11]],
+loss_tot: [4842,2336,268],
+crit: [
+ {name:"Gui Ramos",pos:"CENTRAL_DEFENDER",n:29,pc:0.891,g:[[4,10,2],[1,8,0],[0,2,2]]},
+ {name:"Boubacar Konté",pos:"DEFENSE_MIDFIELD",n:29,pc:0.905,g:[[1,2,1],[6,8,4],[1,4,2]]},
+ {name:"Yang Bai",pos:"LEFT_WINGBACK_DEFENDER",n:24,pc:0.823,g:[[5,1,1],[5,5,0],[6,1,0]]},
+ {name:"Serginho",pos:"DEFENSE_MIDFIELD",n:22,pc:0.796,g:[[0,0,0],[2,5,4],[1,6,4]]},
+ {name:"Yuning Zhang",pos:"CENTER_FORWARD",n:20,pc:0.622,g:[[1,0,2],[3,2,2],[5,2,3]]}
+],
+pressers: [["Yuning Zhang",471,18.7,53],["Serginho",358,14.8,62],["Fabio Abreu",266,13.2,27],["Boubacar Konté",254,9.8,54],["Yongjing Cao",245,15.2,52],["Gang Wang",236,12.8,55],["Gui Ramos",233,8.6,42],["Liangming Lin",232,16.3,42],["Yang Bai",223,9.5,53]],
+press_tot: [3970,745],
+sp_att: {CORNER:[180,11,69,9.54],FREE_KICK:[430,2,37,5.02],THROW_IN:[600,2,20,1.57]},
+sp_def: {CORNER:[147,3,46,4.43],FREE_KICK:[415,2,34,3.34],THROW_IN:[604,2,23,1.76]},
+fc_att: 0.436, fc_def: 0.673,
+sp_rank: [1,4,16.13,9.53,15,7,2,2],
+ctype_att: [["CORNER_NEAR_POST",73,5.2],["CORNER_CENTRAL",51,1.37],["CORNER_FAR_POST",27,0.3],["CORNER_OPEN_PLAY",17,0.04],["CORNER_VARIANT",5,0.1],["CORNER_OTHER",7,0.0]],
+ctype_def: [["CORNER_NEAR_POST",67,1.78],["CORNER_FAR_POST",24,0.35],["CORNER_CENTRAL",23,1.07],["CORNER_VARIANT",14,0.24],["CORNER_OPEN_PLAY",12,0.0],["CORNER_OTHER",7,0.77]],
+takers: [["Serginho",136,5.21],["Xizhe Zhang",87,5.78]],
+corner_fc_won: 64,
+receivers: [["Gui Ramos",16,14,1.79,2],["Yuning Zhang",10,7,0.67,1],["Dawhan",8,8,1.88,3],["Fabio Abreu",4,3,0.28,0],["Uros Spajic",4,5,1.44,1]]
+};
