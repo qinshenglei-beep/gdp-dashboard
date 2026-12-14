@@ -141,7 +141,7 @@ window.T = {
      14
     ],
     [
-     "Shot xG, post-shot xG and goals",
+     "Non-penalty shot xG, post-shot xG and goals",
      15
     ]
    ]
@@ -310,7 +310,7 @@ window.T = {
     [
      "c",
      "Points v xPts",
-     "Dalian took +9.4 points relative to xPts and Taishan +8.1. Wuhan (-9.5) and Henan (-9.0) were furthest below."
+     "Dalian took +9.4 points relative to xPts and Taishan +8.1. Wuhan (−9.5) and Henan (−9.0) were furthest below."
     ]
    ]
   },
@@ -354,7 +354,7 @@ window.T = {
     [
      "c",
      "Matchdays 16–30",
-     "Guoan took the most points from matchdays 16–30 (35). Largest rise: Port (+16); largest fall: Chengdu (-22)."
+     "Guoan took the most points from matchdays 16–30 (35). Largest rise: Port (+16); largest fall: Chengdu (−22)."
     ]
    ]
   },
@@ -437,7 +437,7 @@ window.T = {
     [
      "c",
      "Own transitions",
-     "Highest share in own attacking transition: Taishan and Liaoning (12.3% each). Lowest: Chongqing (9.8%)."
+     "Highest share in own attacking transition: Liaoning and Taishan (12.3% each). Lowest: Chongqing (9.8%)."
     ],
     [
      "c",
@@ -486,7 +486,7 @@ window.T = {
     [
      "c",
      "Balance",
-     "Net players bypassed per match (own minus conceded) ranged from +78.3 (Guoan) to -73.7 (Hainiu)."
+     "Net players bypassed per match (own minus conceded) ranged from +78.3 (Guoan) to −73.7 (Hainiu)."
     ]
    ]
   },
@@ -729,24 +729,24 @@ window.T = {
    ]
   },
   "finish": {
-   "title": "Shot xG, post-shot xG and goals",
-   "sub": "Season totals • goals exclude own goals (an own goal has no shot) • post-shot xG covers shots on target only and adds where the ball crosses the goal line",
+   "title": "Non-penalty shot xG, post-shot xG and goals",
+   "sub": "Season totals without penalties • goals also exclude own goals (an own goal has no shot) • post-shot xG covers shots on target only and adds where the ball crosses the goal line",
    "crumb": "Attacking",
    "ins": [
     [
      "c",
      "League totals",
-     "2193 shots on target. Shot xG 700.1, post-shot xG 736.3, goals 753 (own goals excluded)."
+     "Without penalties: 2106 shots on target, shot xG 627.5, post-shot xG 662.5, goals 674. Penalties (not in the table): 94 taken, 79 scored, shot xG 72.6, post-shot xG 73.8."
     ],
     [
      "c",
      "Attacking",
-     "Post-shot xG above shot xG by most: Dalian (+8.7); furthest below: Taishan (−3.8). Goals above post-shot xG by most: Taishan (+6.0); furthest below: Guoan (−5.7)."
+     "Post-shot xG above shot xG by most: Dalian (+8.1); furthest below: Taishan (−3.7). Goals above post-shot xG by most: Taishan (+5.3); furthest below: Guoan (−5.7)."
     ],
     [
      "c",
      "Defending",
-     "Opponents' post-shot xG minus goals conceded (goals prevented): highest Guoan (+3.6), lowest Henan (−7.0). Positive for 7 of 16 clubs."
+     "Opponents' post-shot xG minus goals conceded (goals prevented): highest Guoan and Hainiu (+3.9 each), lowest Henan (−6.8). Positive for 7 of 16 clubs. The goalkeeper list (page 35) includes penalties."
     ]
    ]
   },
@@ -915,8 +915,8 @@ window.T = {
      "Compared with the 9 November 2026 data snapshot, a re-pull on 13 December 2026 changed values in one match only (Shandong Taishan 3–1 Chongqing, 16 May); this report uses the re-pulled data."
     ],
     [
-     "Rankings",
-     "Ranks are based on the values as displayed (after rounding); clubs or players with equal displayed values share a rank."
+     "Rounding and ranks",
+     "Each value is rounded once, half up, from Impect's unrounded value. Ranks are based on the values as displayed; clubs or players with equal displayed values share a rank."
     ],
     [
      "Names",

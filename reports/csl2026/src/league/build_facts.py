@@ -1,6 +1,7 @@
 # Build league data (data_league.js) and a facts file (facts.json) from raw Impect pulls only.
 # Every number shown in the league report comes from here; asserts guard cross-source consistency.
 import json, re, collections, os
+from decimal import Decimal, ROUND_HALF_UP
 B = os.path.dirname(os.path.abspath(__file__))
 S = os.path.dirname(B)
 R = lambda f: json.load(open(f'{B}/raw/{f}.json'))
@@ -26,6 +27,46 @@ chk = []
 def check(name, ok):
     chk.append([name, bool(ok)])
     if not ok: print('CHECK FAILED:', name)
+
+# ---------- full-precision overlay (ad-hoc pull L11, iteration 1915) ----------
+# The L1/L2/L4/L5 pulls and the style snapshot stored values rounded (3-4 dp; L5 shares 2 dp). Rounding those again for
+# display can land on an artificial half (stored 0.1055 shown at 1-dp %). L11 re-read the same values unrounded with
+# the same code. Each stored value must equal its full value to within half of its stored unit; then the full value
+# replaces it, so every displayed number is rounded once, half-up, from Impect's own value.
+L11 = R('L11_precision')
+def _close(a, b, unit): return abs(a - b) <= unit / 2 + 1e-9
+def overlay_rows(tag, cols, stored, fcols, full, unit, key=0):
+    assert cols == fcols, tag
+    fm = {r[key]: r for r in full}
+    ok = len(stored) == len(full) and all(
+        (a == b) if isinstance(a, str) else _close(b, a, unit) for r in stored for a, b in zip(r, fm[r[key]]))
+    check(f'L11 full-precision consistent: {tag} ({len(stored)} rows)', ok)
+    return [fm[r[key]] for r in stored]
+L1['T'] = overlay_rows('L1 T', L1['T_cols'], L1['T'], L11['T_cols'], L11['T'], 1e-3)
+L1['phase'] = overlay_rows('L1 phase', L1['phase_cols'], L1['phase'], L11['phase_cols'], L11['phase'], 1e-4)
+L2['su'] = overlay_rows('L2 su', L2['su_cols'], L2['su'], L11['su_cols'], L11['su'], 1e-4)
+L2['sc'] = overlay_rows('L2 sc', L2['sc_cols'], L2['sc'], L11['sc_cols'], L11['sc'], 1e-4)
+L2['corner_types'] = overlay_rows('L2 corner types', None, L2['corner_types'], None, L11['corner_types'], 1e-2)
+SNAP['style'] = overlay_rows('style snapshot', None, SNAP['style'], None, L11['style'], 1e-4)
+for g in ['overall', 'CB', 'FB', 'CM', 'OM', 'ST', 'GK']:
+    k = len(L4[g]); full = L11[g]
+    same = L4[g + '_cols'] == L11[g + '_cols'] and len(full) >= k and all(
+        (a == b) if isinstance(a, str) else _close(b, a, 1e-4)
+        for r, fr in zip(L4[g], full[:k]) for c, a, b in zip(L4[g + '_cols'], r, fr) if c != 'pos')
+    check(f'L11 full-precision consistent: L4 {g} ({k} rows, same order)', same)
+    L4[g] = full          # up to 40 rows, so a tie at a list cut-off can be seen
+fp5 = {(r[0], r[1]): r for r in L11['p5']['rows']}
+ok = L5['cols'] == L11['p5']['cols'] and len(fp5) == len(L5['rows'])
+for r in L5['rows']:
+    f = fp5[(r[0], r[1])]
+    ok = ok and all(_close(b, a, 1e-3) for a, b in zip(r[2:9], f[2:9])) and r[9] == f[9] and set(r[10]) == set(f[10]) \
+        and all(_close(f[10][p], v, 1e-2) for p, v in r[10].items())
+check(f'L11 full-precision consistent: L5 player totals and position shares ({len(fp5)} players)', ok)
+# goals, assists, shots and penalty goals are season counts: L5 recovers them as per-90 x share, so the unrounded value
+# carries float noise (22.9999977). Each must sit within 0.01 of a whole number and is taken as that whole number.
+CNT = [L5['cols'].index(c) for c in ('GOALS', 'ASSISTS', 'SHOT_AT_GOAL_NUMBER', 'GOALS_BY_ACTION_PENALTY_KICK')]
+check('L11 L5 counts are whole numbers within 0.01', all(abs(f[j] - round(f[j])) < 0.01 for f in fp5.values() for j in CNT))
+L5['rows'] = [[round(v) if j in CNT else v for j, v in enumerate(fp5[(r[0], r[1])])] for r in L5['rows']]
 
 # ---------- results-derived table ----------
 M = L6['matches']  # id, date, matchday idx, home, away, hg, ag, score
@@ -99,7 +140,7 @@ def team_row(i):
         lrs=[s['GOALS_BY_ACTION_LONG_RANGE_SHOT'], s['SHOT_XG_BY_ACTION_LONG_RANGE_SHOT'], s['A_GOALS_BY_ACTION_LONG_RANGE_SHOT'], s['A_SHOT_XG_BY_ACTION_LONG_RANGE_SHOT']],
         su={k: u[k] for k in L2['su_cols'][3:]}, sc={k: c[k] for k in L2['sc_cols'][2:]}, sp={k: p[k] for k in L2['sp_cols'][1:]},
         phase=ph, form=L1['form'][str(i)], flow=f, reds=reds,
-        style=next(x for x in STYLE if x[0] == i)[1:],
+        style=next(x for x in SNAP['style'] if int(x[0]) == i)[1:],   # full precision (L11); equals team-report STYLE at 4 dp (checked above)
     )
 TEAMS = {i: team_row(i) for i in IDS}
 red_list = collections.Counter(r[1] for r in REDS['rows'])
@@ -123,13 +164,17 @@ POSAB = ['GK', 'CB', 'RB', 'LB', 'DM', 'CM', 'AM', 'RW', 'LW', 'ST']
 def poslab(sq, pid, only=None):
     sh = P5[(sq, pid)]['shares']
     items = sorted(((k, v) for k, v in sh.items() if (only is None or k in only) and v >= 0.95), key=lambda x: -x[1])
-    return [[k, round(v, 1)] for k, v in items[:3]]
+    return [[k, v] for k, v in items[:3]]   # raw; rounded half-up only when displayed
 lists = {}
 for g in ['overall', 'CB', 'FB', 'CM', 'OM', 'ST', 'GK']:
     cols = L4[g + '_cols']; rows = [dict(zip(cols, r)) for r in L4[g]]
     n = {'overall': 20, 'CB': 20, 'FB': 20, 'CM': 20, 'OM': 20, 'ST': 10, 'GK': len(rows)}[g]
     only = {'CB': {'CB'}, 'FB': {'RB', 'LB'}, 'CM': {'DM', 'CM'}, 'OM': {'AM', 'RW', 'LW'}, 'ST': {'ST'}, 'GK': {'GK'}}.get(g)
     out = []
+    key = 'GK_PREVENTED_GOALS_TOTAL_POSTSHOT_XG' if g == 'GK' else 'IMPECT_SCORE_PACKING'
+    shown2 = lambda v: Decimal(repr(float(v))).quantize(Decimal('0.01'), ROUND_HALF_UP)
+    while n < len(rows) and shown2(rows[n][key]) == shown2(rows[n - 1][key]): n += 1   # a tie at the cut-off is listed too
+    check(f'{g} list cut-off not tied with the next row', n == len(rows) or shown2(rows[n][key]) != shown2(rows[n - 1][key]))
     for r in rows[:n]:
         sq, pid = int(r['squadId']), int(r['playerId'])
         p5 = P5[(sq, pid)]
@@ -137,9 +182,9 @@ for g in ['overall', 'CB', 'FB', 'CM', 'OM', 'ST', 'GK']:
         if g != 'overall': check(f'{g} share L4~L5 {pid}', abs(grp_share - (r.get('share_ps') or r['share'])) < 0.06)
         else: check(f'overall share {pid}', abs(p5['share'] - r['share']) < 0.06)
         f = fpv(sq, pid)
-        d = dict(rk=r['rank'], sq=sq, id=pid, name=r['playerName'], share=round(r.get('share_ps') or r['share'], 1), tot=round(p5['share'], 1),
+        d = dict(rk=r['rank'], sq=sq, id=pid, name=r['playerName'], share=r.get('share_ps') or r['share'], tot=p5['share'],
                  pos=poslab(sq, pid, None), goals=int(p5['GOALS']), pens=int(p5['GOALS_BY_ACTION_PENALTY_KICK']), fp=int(f[3]),
-                 xg=round(p5['SHOT_XG'], 2), xa=round(p5['EXPECTED_GOAL_ASSISTS'], 2))
+                 xg=p5['SHOT_XG'], xa=p5['EXPECTED_GOAL_ASSISTS'])
         for c in cols[7:]:
             if c != 'share_ps': d[c] = r[c]
         out.append(d)
@@ -215,6 +260,34 @@ for i in IDS:
 for a, b in (('g', 'ga'), ('ps', 'psa'), ('sot', 'sota'), ('xg', 'xga')):
     check(f'L9 league balance {a}', abs(sum(TEAMS[i]['fin'][a] for i in IDS) - sum(TEAMS[i]['fin'][b] for i in IDS)) < 0.01)
 FIN = {k: round(sum(TEAMS[i]['fin'][k] for i in IDS), 4) for k in ('g', 'xg', 'ps', 'sot')}
+# ---------- penalties (ad-hoc pull L10: every penalty kick event) -> non-penalty basis for the finishing page ----------
+L10 = R('L10_pens')
+check('L10 iteration 1915', L10['iterationId'] == 1915)
+PK = [dict(zip(L10['cols'], r)) for r in L10['rows']]
+PS10 = {int(r[0]): dict(zip(L10['sums_cols'], r)) for r in L10['sums']}
+check('L10 penalties in regular periods only', all(r['periodId'] in (1, 2) for r in PK))
+check('L10 penalty events unique', len({r['eventId'] for r in PK}) == len(PK))
+check('L10 each penalty has its opponent', all((r['matchId'], r['opponentSquadId']) in byk and byk[(r['matchId'], r['squadId'])]['opponentSquadId'] == r['opponentSquadId'] for r in PK))
+check('L10 result values', all(r['result'] in ('SUCCESS', 'FAIL') for r in PK))
+check('L10 scored penalties have post-shot xG', all(r['POSTSHOT_XG'] is not None for r in PK if r['result'] == 'SUCCESS'))
+def pk(i, side):
+    rr = [r for r in PK if r['squadId' if side == 'for' else 'opponentSquadId'] == i]
+    return dict(n=len(rr), g=sum(1 for r in rr if r['result'] == 'SUCCESS'), xg=sum(r['SHOT_XG'] for r in rr),
+                ps=sum(r['POSTSHOT_XG'] or 0 for r in rr), sot=sum(1 for r in rr if r['POSTSHOT_XG'] is not None))
+for i in IDS:
+    a, b, q = pk(i, 'for'), pk(i, 'against'), PS10[i]
+    check(f'L10 events = match-sum penalty children {i}', a['n'] == q['SHOT_AT_GOAL_NUMBER_BY_ACTION_PENALTY_KICK'] and a['g'] == q['GOALS_BY_ACTION_PENALTY_KICK'] and abs(a['xg'] - q['SHOT_XG_BY_ACTION_PENALTY_KICK']) < 0.01)
+    check(f'L10 events = L2 penalty totals for/against {i}', a['g'] == TEAMS[i]['pen'][0] and abs(a['xg'] - TEAMS[i]['pen'][1]) < 0.01 and b['g'] == TEAMS[i]['pen'][2] and abs(b['xg'] - TEAMS[i]['pen'][3]) < 0.01)
+    f = TEAMS[i]['fin']
+    np_ = dict(g=f['g'] - a['g'], xg=f['xg'] - a['xg'], ps=f['ps'] - a['ps'], sot=f['sot'] - a['sot'],
+               ga=f['ga'] - b['g'], xga=f['xga'] - b['xg'], psa=f['psa'] - b['ps'], sota=f['sota'] - b['sot'])
+    check(f'L10 non-penalty values non-negative {i}', all(v > -1e-9 for v in np_.values()))
+    TEAMS[i]['finnp'] = np_; TEAMS[i]['pk'] = dict(f=a, a=b)
+check('L10 league penalty goals = league total', sum(1 for r in PK if r['result'] == 'SUCCESS') == sum(TEAMS[i]['pen'][0] for i in IDS))
+PKL = dict(n=len(PK), g=sum(1 for r in PK if r['result'] == 'SUCCESS'), xg=round(sum(r['SHOT_XG'] for r in PK), 4),
+           ps=round(sum(r['POSTSHOT_XG'] or 0 for r in PK), 4), sot=sum(1 for r in PK if r['POSTSHOT_XG'] is not None))
+FINNP = {k: round(sum(TEAMS[i]['finnp'][k] for i in IDS), 4) for k in ('g', 'xg', 'ps', 'sot')}
+check('L10 league non-penalty + penalties = all shots', all(abs(FINNP[k] + PKL[k] - FIN[k]) < 0.01 for k in ('g', 'xg', 'ps', 'sot')))
 
 # ---------- Impect player profiles (published player_iteration_profile_scores, iteration 1915) ----------
 # Best fit = highest published profile score among the profiles whose position set overlaps the list's
@@ -240,8 +313,8 @@ for g, grp in PGRP.items():
 check('profiles: one FB without a qualifying set', sum(1 for g in PGRP for r in lists[g]['rows'] if r['prof'] is None) == 1)
 
 # scorers & final-pass assists (all players, per club entry)
-allp = [dict(sq=k[0], id=k[1], name=names[k][1] if k in names else None, goals=int(v['GOALS']), pens=int(v['GOALS_BY_ACTION_PENALTY_KICK']), xg=round(v['SHOT_XG'], 2),
-             fp=int(fpv(*k)[3]), xa=round(v['EXPECTED_GOAL_ASSISTS'], 2), share=round(v['share'], 1)) for k, v in P5.items()]
+allp = [dict(sq=k[0], id=k[1], name=names[k][1] if k in names else None, goals=int(v['GOALS']), pens=int(v['GOALS_BY_ACTION_PENALTY_KICK']), xg=v['SHOT_XG'],
+             fp=int(fpv(*k)[3]), xa=v['EXPECTED_GOAL_ASSISTS'], share=v['share']) for k, v in P5.items()]
 for p in allp:
     if p['goals'] or p['fp']: check(f'name present {p["id"]}', p['name'])
 def top(key, n=20):
@@ -252,7 +325,7 @@ scorers, assisters = top('goals'), top('fp')
 for p in scorers[:12]: check(f'scorer KPI == event goals {p["id"]}', p['goals'] == int(fpv(p['sq'], p['id'])[5]))
 
 # ---------- assemble ----------
-LD = dict(fin=FIN, levn=LEVN, isr_dates=L8['isr_dates'], ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
+LD = dict(fin=FIN, finnp=FINNP, pkl=PKL, levn=LEVN, isr_dates=L8['isr_dates'], ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
           league=dict(n=240, hw=hw, dr=dr, aw=aw, goals=goals, hgoals=hgoals, agoals=goals - hgoals, sc=sc.most_common(10), btts=btts, o25=o25, nil=nil,
                       bins=L3['lg_bins'], stop=L3['lg_stop'], first=L3['first_goal'], forms=L1['form_league'], n_start=L1['n_start_rows'],
                       corner_types=L2['corner_types'], lg_sp=L2['lg_sp'], first_date=first_date, last_date=last_date,

@@ -28,7 +28,7 @@ const tn = id => ZHL ? LD.zh[id] : LD.name[id];
 const ts = id => ZHL ? LD.zs[id] : LD.en_s[id];
 // half-up rounding on the decimal representation (matches build_text.py)
 function rnd(x, d) { const s = x < 0 ? -1 : 1; const v = Math.round(Number(Math.abs(x) + "e" + d)); return (s * Number(v + "e-" + d)).toFixed(d); }
-const f0 = v => rnd(v, 0), f1 = v => rnd(v, 1), f2 = v => rnd(v, 2), pc = v => rnd(v * 100, 0) + "%", p1 = v => rnd(v * 100, 1) + "%";
+const f0 = v => rnd(v, 0), f1 = v => rnd(v, 1), f2 = v => rnd(v, 2), h100 = v => Number((v * 100).toPrecision(12)), pc = v => rnd(h100(v), 0) + "%", p1 = v => rnd(h100(v), 1) + "%";
 const sgn = (v, d) => (v > 0 ? "+" : v < 0 ? "−" : "") + rnd(Math.abs(v), d);
 const logo = w => LOGO.replace('width="W"', `width="${w}"`).replace('height="H"', `height="${Math.round(w * 30 / 176)}"`);
 function crestUrl(id) { if (id == 2938) return "https://s3.eu-central-1.amazonaws.com/impect-images/custom/squad/m/2938_m_1760431216.png"; return `https://s3.eu-central-1.amazonaws.com/impect-images/v3/squad/m/${LD.crest[id]}.png`; }
@@ -173,7 +173,7 @@ pages.push({crumb: T.contents, title: T.contents, sub: T.contentsSub, body: T.se
 
 // ===== style heat table
 (function () {
-  const rows = IDS.map(id => `<tr><td style="width:36px;padding:3px 6px">${crest(id, 26)}</td><td style="font-size:18px">${tn(id)}</td>${TM[id].style.map(v => { const x = Math.round(v * 100); return `<td style="text-align:center;font-weight:600;font-size:18px;background:${ramp(DIV, v)};color:${v > 0.82 || v < 0.18 ? '#fff' : '#18181b'}">${x}</td>`; }).join("")}</tr>`).join("");
+  const rows = IDS.map(id => `<tr><td style="width:36px;padding:3px 6px">${crest(id, 26)}</td><td style="font-size:18px">${tn(id)}</td>${TM[id].style.map(v => { const x = rnd(h100(v), 0); return `<td style="text-align:center;font-weight:600;font-size:18px;background:${ramp(DIV, v)};color:${v > 0.82 || v < 0.18 ? '#fff' : '#18181b'}">${x}</td>`; }).join("")}</tr>`).join("");
   page("style", card(0, 0, 1190, 804, `<div style="padding:14px 22px 0"><table class="tbl c" style="font-size:17px;border-collapse:separate;border-spacing:3px"><tr><th></th><th>${U.club}</th>${U.styles.map(s => `<th style="text-align:center;width:128px;line-height:20px;font-size:15.5px">${s}</th>`).join("")}</tr>${rows}</table><div class="cap" style="margin-top:6px">${ZHL ? "表格按最终排名排序。颜色：红 = 低于联赛平均，绿 = 高于联赛平均（50）。" : "Rows in final-table order. Colour: red = below the league average, green = above (50)."}</div></div>`) + insCol(P.style.ins));
 })();
 
@@ -218,7 +218,7 @@ function phaseStack(key, fld, desc, totK) {
 }
 phaseStack("xgfor", "xg_ph", true, "xg");
 
-// ===== shot xG, post-shot xG and goals (season totals, for and against)
+// ===== non-penalty shot xG, post-shot xG and goals (season totals, for and against)
 (function () {
   const dd = (a, b) => Number(f1(a)) - Number(f1(b));            // difference of the displayed one-decimal values
   const col = v => v > 0.04 ? "#15803d" : v < -0.04 ? "#b91c1c" : "#52525b";
@@ -227,10 +227,10 @@ phaseStack("xgfor", "xg_ph", true, "xg");
                 : ["Goals", "Shot xG", "Post-shot xG", "Post-shot xG − shot xG", "Goals − post-shot xG", "Conceded", "Shot xG against", "Post-shot xG against", "Goals prevented"];
   const th1 = `<tr><th></th><th></th><th colspan="5" style="text-align:center;font-size:17px;border-bottom:2px solid #16a34a;color:#047857">${ZHL ? "进攻" : "Attacking"}</th><th style="width:18px"></th><th colspan="4" style="text-align:center;font-size:17px;border-bottom:2px solid #1d4ed8;color:#1d4ed8">${ZHL ? "防守" : "Defending"}</th></tr>`;
   const th2 = `<tr><th></th><th>${U.club}</th>${H.slice(0, 5).map(h => `<th class="n" style="font-size:14px;line-height:17px;width:104px">${h}</th>`).join("")}<th></th>${H.slice(5).map(h => `<th class="n" style="font-size:14px;line-height:17px;width:104px">${h}</th>`).join("")}</tr>`;
-  const rows = IDS.map(id => { const q = TM[id].fin;
+  const rows = IDS.map(id => { const q = TM[id].finnp;
     return `<tr style="height:38px"><td style="width:34px;padding:0 6px!important">${crest(id, 24)}</td><td style="font-size:17px;white-space:nowrap">${ts(id)}</td><td class="n">${q.g}</td><td class="n">${f1(q.xg)}</td><td class="n">${f1(q.ps)}</td>${dc(dd(q.ps, q.xg))}${dc(dd(q.g, q.ps))}<td></td><td class="n">${q.ga}</td><td class="n">${f1(q.xga)}</td><td class="n">${f1(q.psa)}</td>${dc(dd(q.psa, q.ga))}</tr>`; }).join("");
-  const cap = ZHL ? "表格按最终排名排序。差值按显示的一位小数计算。射正后 xG − 射门 xG 为正：射门落点带来增益；进球 − 射正后 xG 为正：进球多于射正质量对应的预期；扑救贡献 = 对手射正后 xG − 失球，为正表示少丢球。"
-                  : "Rows in final-table order. Differences use the displayed one-decimal values. Post-shot xG − shot xG above 0: added value from shot placement; goals − post-shot xG above 0: more goals than the quality of the shots on target implies; goals prevented = opponents' post-shot xG − goals conceded, above 0 = fewer goals conceded.";
+  const cap = ZHL ? "表格按最终排名排序，所有数值不含点球。差值按显示的一位小数计算。射正后 xG − 射门 xG 为正：射门落点带来增益；进球 − 射正后 xG 为正：进球多于射正质量对应的预期；扑救贡献 = 对手射正后 xG − 失球，为正表示少丢球。"
+                  : "Rows in final-table order; all values exclude penalties. Differences use the displayed one-decimal values. Post-shot xG − shot xG above 0: added value from shot placement; goals − post-shot xG above 0: more goals than the quality of the shots on target implies; goals prevented = opponents' post-shot xG − goals conceded, above 0 = fewer goals conceded.";
   page("finish", card(0, 0, 1190, 804, `<div style="padding:8px 18px 0"><table class="tbl c pt" style="font-size:16.5px">${th1}${th2}${rows}</table><div class="cap" style="margin-top:6px;line-height:20px">${cap}</div></div>`) + insCol(P.finish.ins));
 })();
 

@@ -24,10 +24,15 @@ def order(fn, desc=True):
 def rank_of(i, fn, desc=True):
     v = fn(T[i]); return 1 + sum(1 for j in IDS if (fn(T[j]) > v + 1e-9 if desc else fn(T[j]) < v - 1e-9))
 from decimal import Decimal, ROUND_HALF_UP
-def rnd(x, d): return format(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP), 'f')
+def rnd(x, d): return format((x if isinstance(x, Decimal) else Decimal(repr(float(x)))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP), 'f')
+def fx(v, d, plus=False):
+    """half-up display with a true minus sign; plus=True adds '+' to positive values."""
+    s = rnd(abs(v), d); nz = s.strip('0.') != ''
+    return ('−' if v < 0 and nz else '+' if plus and v > 0 and nz else '') + s
 def f1(x): return rnd(x, 1)
 def f2(x): return rnd(x, 2)
-def pc(x): return rnd(x * 100, 0) + '%'
+def h100(x): return Decimal(repr(float(x))) * 100   # exact percent scaling (no float noise before half-up)
+def pc(x): return rnd(h100(x), 0) + '%'
 def en(i): return ES[i]
 def zh(i): return ZS[i]
 def dEN(s): d = datetime.date.fromisoformat(s); return f'{d.day} {d.strftime("%b")}'
@@ -47,7 +52,7 @@ def G(o, disp):
     return out
 def gE(g, each=' each'): return f'{joinE([en(i) for i in g[0]])} ({g[1]}{each if len(g[0]) > 1 else ""})'
 def gZ(g, each='各 '): return f'{joinZ([zh(i) for i in g[0]])}（{each if len(g[0]) > 1 else ""}{g[1]}）'
-p1d = lambda v: f1(v * 100) + '%'
+p1d = lambda v: rnd(h100(v), 1) + '%'
 i0 = lambda v: rnd(v, 0)
 
 E, Z = {}, {}   # page texts
@@ -89,10 +94,10 @@ pg('xpts', 'Expected points and xG', 'Shot-based xG for and against per match �
 ins('xpts', (
  [["c", "Most xG", f'{joinE([en(i) for i in xgL])} created the most shot-based xG per match ({f2(xgV)}). {en(order(pm("xg"))[1][0])} ({f2(order(pm("xg"))[1][1])}) and {en(order(pm("xg"))[2][0])} ({f2(order(pm("xg"))[2][1])}) followed.'],
   ["c", "Least xG against", f'{joinE([en(i) for i in xgaL])} conceded the least xG per match ({f2(xgaV)}), then {en(order(pm("xga"),False)[1][0])} ({f2(order(pm("xga"),False)[1][1])}). {en(order(pm("xga"),False)[-1][0])} conceded the most ({f2(order(pm("xga"),False)[-1][1])}).'],
-  ["c", "Points v xPts", f'{en(dif[0][0])} took {dif[0][1]:+.1f} points relative to xPts and {en(dif[1][0])} {dif[1][1]:+.1f}. {en(dif[-1][0])} ({dif[-1][1]:+.1f}) and {en(dif[-2][0])} ({dif[-2][1]:+.1f}) were furthest below.']],
+  ["c", "Points v xPts", f'{en(dif[0][0])} took {fx(dif[0][1], 1, True)} points relative to xPts and {en(dif[1][0])} {fx(dif[1][1], 1, True)}. {en(dif[-1][0])} ({fx(dif[-1][1], 1, True)}) and {en(dif[-2][0])} ({fx(dif[-2][1], 1, True)}) were furthest below.']],
  [["c", "xG 最高", f'{joinZ([zh(i) for i in xgL])}场均射门 xG 最高（{f2(xgV)}），{zh(order(pm("xg"))[1][0])}（{f2(order(pm("xg"))[1][1])}）和{zh(order(pm("xg"))[2][0])}（{f2(order(pm("xg"))[2][1])}）次之。'],
   ["c", "被 xG 最低", f'{joinZ([zh(i) for i in xgaL])}场均被 xG 最低（{f2(xgaV)}），其次是{zh(order(pm("xga"),False)[1][0])}（{f2(order(pm("xga"),False)[1][1])}）。{zh(order(pm("xga"),False)[-1][0])}最高（{f2(order(pm("xga"),False)[-1][1])}）。'],
-  ["c", "积分与 xPts", f'{zh(dif[0][0])}场上积分比 xPts 多 {dif[0][1]:.1f} 分，{zh(dif[1][0])}多 {dif[1][1]:.1f} 分。{zh(dif[-1][0])}（{dif[-1][1]:.1f}）和{zh(dif[-2][0])}（{dif[-2][1]:.1f}）低于 xPts 最多。']]))
+  ["c", "积分与 xPts", f'{zh(dif[0][0])}场上积分比 xPts 多 {fx(dif[0][1], 1)} 分，{zh(dif[1][0])}多 {fx(dif[1][1], 1)} 分。{zh(dif[-1][0])}（{fx(dif[-1][1], 1)}）和{zh(dif[-2][0])}（{fx(dif[-2][1], 1)}）低于 xPts 最多。']]))
 
 # ---------- 5 league in numbers ----------
 n = LG['n']; g = LG['goals']
@@ -100,10 +105,10 @@ sc0 = LG['sc'][0]
 pg('numbers', 'The league in numbers', f'All {n} league matches • results, goals and scorelines', '联赛数据总览', f'全部 {n} 场联赛 • 赛果、进球与比分', C[0][0], C[0][1])
 ins('numbers', (
  [["c", "Results", f'Home wins {LG["hw"]} ({pc(LG["hw"]/n)}), draws {LG["dr"]} ({pc(LG["dr"]/n)}), away wins {LG["aw"]} ({pc(LG["aw"]/n)}).'],
-  ["c", "Goals", f'{g} goals, {f2(g/n)} per match: {LG["hgoals"]} by home teams and {LG["agoals"]} by away teams. {LG["og"]:.0f} own goals; {LG["pens"][0]:.0f} penalty goals.'],
+  ["c", "Goals", f'{g} goals, {f2(g/n)} per match: {LG["hgoals"]} by home teams and {LG["agoals"]} by away teams. {fx(LG["og"], 0)} own goals; {fx(LG["pens"][0], 0)} penalty goals.'],
   ["c", "Scorelines", f'Most common score: {sc0[0].replace("-","–")} ({sc0[1]} matches). Both teams scored in {LG["btts"]} matches ({pc(LG["btts"]/n)}); {LG["o25"]} had three or more goals; {LG["nil"]} ended 0–0.']],
  [["c", "赛果", f'主胜 {LG["hw"]} 场（{pc(LG["hw"]/n)}），平局 {LG["dr"]} 场（{pc(LG["dr"]/n)}），客胜 {LG["aw"]} 场（{pc(LG["aw"]/n)}）。'],
-  ["c", "进球", f'共 {g} 球，场均 {f2(g/n)} 球：主队 {LG["hgoals"]} 球，客队 {LG["agoals"]} 球。乌龙球 {LG["og"]:.0f} 个，点球进球 {LG["pens"][0]:.0f} 个。'],
+  ["c", "进球", f'共 {g} 球，场均 {f2(g/n)} 球：主队 {LG["hgoals"]} 球，客队 {LG["agoals"]} 球。乌龙球 {fx(LG["og"], 0)} 个，点球进球 {fx(LG["pens"][0], 0)} 个。'],
   ["c", "比分", f'最常见比分为 {sc0[0].replace("-","–")}（{sc0[1]} 场）。双方均有进球 {LG["btts"]} 场（{pc(LG["btts"]/n)}），总进球 3 个及以上 {LG["o25"]} 场，0–0 {LG["nil"]} 场。']]))
 led('league', [LG['hw'], LG['dr'], LG['aw'], g])
 
@@ -115,11 +120,11 @@ pg('split', 'Home and away, first and second half of the season', 'Points on the
    '主客场与上下半程', '场上积分（扣分前）• 左：主场与客场 • 右：第 1–15 轮与第 16–30 轮', C[0][0], C[0][1])
 ins('split', (
  [["c", "Home and away", f'Most home points: {joinE([en(i) for i in hL])} ({hV}). Most away points: {joinE([en(i) for i in aL])} ({aV}). {en(order(lambda t:t["pa"])[-1][0])} took {order(lambda t:t["pa"])[-1][1]} away points.'],
-  ["c", "Matchdays 1–15", f'{joinE([en(i) for i in p1L])} took {p1V:.0f} points from the first 15 matchdays, {p1V - order(lambda t:t["p1"])[1][1]:.0f} more than any other club.'],
-  ["c", "Matchdays 16–30", f'{joinE([en(i) for i in p2L])} took the most points from matchdays 16–30 ({p2V:.0f}). Largest rise: {en(ch[0][0])} ({ch[0][1]:+.0f}); largest fall: {en(ch[-1][0])} ({ch[-1][1]:+.0f}).']],
+  ["c", "Matchdays 1–15", f'{joinE([en(i) for i in p1L])} took {fx(p1V, 0)} points from the first 15 matchdays, {fx(p1V - order(lambda t:t["p1"])[1][1], 0)} more than any other club.'],
+  ["c", "Matchdays 16–30", f'{joinE([en(i) for i in p2L])} took the most points from matchdays 16–30 ({fx(p2V, 0)}). Largest rise: {en(ch[0][0])} ({fx(ch[0][1], 0, True)}); largest fall: {en(ch[-1][0])} ({fx(ch[-1][1], 0, True)}).']],
  [["c", "主客场", f'主场积分最多：{joinZ([zh(i) for i in hL])}（{hV} 分）。客场积分最多：{joinZ([zh(i) for i in aL])}（{aV} 分）。{zh(order(lambda t:t["pa"])[-1][0])}客场得 {order(lambda t:t["pa"])[-1][1]} 分。'],
-  ["c", "第 1–15 轮", f'{joinZ([zh(i) for i in p1L])}前 15 轮拿到 {p1V:.0f} 分，比其他任何球队多 {p1V - order(lambda t:t["p1"])[1][1]:.0f} 分。'],
-  ["c", "第 16–30 轮", f'第 16–30 轮积分最多的是{joinZ([zh(i) for i in p2L])}（{p2V:.0f} 分）。增幅最大：{zh(ch[0][0])}（+{ch[0][1]:.0f}）；降幅最大：{zh(ch[-1][0])}（{ch[-1][1]:.0f}）。']]))
+  ["c", "第 1–15 轮", f'{joinZ([zh(i) for i in p1L])}前 15 轮拿到 {fx(p1V, 0)} 分，比其他任何球队多 {fx(p1V - order(lambda t:t["p1"])[1][1], 0)} 分。'],
+  ["c", "第 16–30 轮", f'第 16–30 轮积分最多的是{joinZ([zh(i) for i in p2L])}（{fx(p2V, 0)} 分）。增幅最大：{zh(ch[0][0])}（+{fx(ch[0][1], 0)}）；降幅最大：{zh(ch[-1][0])}（{fx(ch[-1][1], 0)}）。']]))
 assert len(p1L) == 1
 
 # ---------- 7 style ----------
@@ -130,7 +135,7 @@ pg('style', 'Style of play', 'Impect style-of-play fit, 0–100 (50 = league ave
    '比赛风格', 'Impect 比赛风格匹配度，0–100（50 = 联赛平均）• 一支球队可同时在多种风格上得分较高', C[1][0], C[1][1])
 def stl(k, lang):
     L_, v = st_lead[k]; nm = (SN_E if lang == 'e' else SN_Z)[k]
-    return (f'{nm}: {joinE([en(i) for i in L_])} ({round(v*100)})' if lang == 'e' else f'{nm}：{joinZ([zh(i) for i in L_])}（{round(v*100)}）')
+    return (f'{nm}: {joinE([en(i) for i in L_])} ({rnd(h100(v), 0)})' if lang == 'e' else f'{nm}：{joinZ([zh(i) for i in L_])}（{rnd(h100(v), 0)}）')
 ins('style', (
  [["c", "Highest: possession, heavy metal", f'{stl(0,"e")}. {stl(1,"e")}.'],
   ["c", "Highest: pressing, direct", f'{stl(2,"e")}. {stl(3,"e")}.'],
@@ -167,10 +172,10 @@ pg('poss', 'Possession and territory', 'Ball possession, field tilt (share of fi
 ins('poss', (
  [["c", "Possession", f'{en(po[0][0])} had the highest possession ({pc(po[0][1])}), then {en(po[1][0])} ({pc(po[1][1])}). {en(po[-1][0])} had the lowest ({pc(po[-1][1])}).'],
   ["c", "Field tilt", f'{en(ti[0][0])} ({pc(ti[0][1])}) and {en(ti[1][0])} ({pc(ti[1][1])}) had the largest share of final-third passes; {en(ti[-1][0])} the smallest ({pc(ti[-1][1])}).'],
-  ["c", "Passing accuracy", f'{en(pa[0][0])} {f1(pa[0][1]*100)}%, {en(pa[1][0])} {f1(pa[1][1]*100)}%. Lowest: {en(pa[-1][0])} ({f1(pa[-1][1]*100)}%).']],
+  ["c", "Passing accuracy", f'{en(pa[0][0])} {rnd(h100(pa[0][1]), 1)}%, {en(pa[1][0])} {rnd(h100(pa[1][1]), 1)}%. Lowest: {en(pa[-1][0])} ({rnd(h100(pa[-1][1]), 1)}%).']],
  [["c", "控球率", f'{zh(po[0][0])}控球率最高（{pc(po[0][1])}），{zh(po[1][0])}其次（{pc(po[1][1])}）。{zh(po[-1][0])}最低（{pc(po[-1][1])}）。'],
   ["c", "场地倾斜度", f'{zh(ti[0][0])}（{pc(ti[0][1])}）和{zh(ti[1][0])}（{pc(ti[1][1])}）进攻三区传球占比最高；{zh(ti[-1][0])}最低（{pc(ti[-1][1])}）。'],
-  ["c", "传球成功率", f'{zh(pa[0][0])} {f1(pa[0][1]*100)}%，{zh(pa[1][0])} {f1(pa[1][1]*100)}%。最低为{zh(pa[-1][0])}（{f1(pa[-1][1]*100)}%）。']]))
+  ["c", "传球成功率", f'{zh(pa[0][0])} {rnd(h100(pa[0][1]), 1)}%，{zh(pa[1][0])} {rnd(h100(pa[1][1]), 1)}%。最低为{zh(pa[-1][0])}（{rnd(h100(pa[-1][1]), 1)}%）。']]))
 
 # ---------- 10 phase shares ----------
 ph = lambda k: (lambda t: t['phase'][k])
@@ -211,10 +216,10 @@ pg('suffer', 'Opponents\' progression against each club', 'Opponents bypassed an
 ins('suffer', (
  [["c", "Fewest players bypassed", f'Opponents bypassed the fewest players per match against {en(sb[0][0])} ({f1(sb[0][1])}) and {en(sb[1][0])} ({f1(sb[1][1])}); the most against {en(sb[-1][0])} ({f1(sb[-1][1])}).'],
   ["c", "Fewest defenders bypassed", f'{en(sbd[0][0])} had the fewest defenders bypassed per match ({f1(sbd[0][1])}), then {en(sbd[1][0])} ({f1(sbd[1][1])}). Most: {en(sbd[-1][0])} ({f1(sbd[-1][1])}).'],
-  ["c", "Balance", f'Net players bypassed per match (own minus conceded) ranged from {order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][1]:+.1f} ({en(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][0])}) to {order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][1]:+.1f} ({en(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][0])}).']],
+  ["c", "Balance", f'Net players bypassed per match (own minus conceded) ranged from {fx(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][1], 1, True)} ({en(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][0])}) to {fx(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][1], 1, True)} ({en(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][0])}).']],
  [["c", "被越过人数最少", f'对阵{zh(sb[0][0])}（{f1(sb[0][1])}）和{zh(sb[1][0])}（{f1(sb[1][1])}）时，对手场均越过人数最少；对阵{zh(sb[-1][0])}时最多（{f1(sb[-1][1])}）。'],
   ["c", "后卫被越过最少", f'{zh(sbd[0][0])}场均后卫被越过人数最少（{f1(sbd[0][1])}），{zh(sbd[1][0])}其次（{f1(sbd[1][1])}）。最多：{zh(sbd[-1][0])}（{f1(sbd[-1][1])}）。'],
-  ["c", "差值", f'场均越过人数差（本队减对手）从{zh(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][0])}的 {order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][1]:+.1f} 到{zh(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][0])}的 {order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][1]:+.1f}。']]))
+  ["c", "差值", f'场均越过人数差（本队减对手）从{zh(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][0])}的 {fx(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[0][1], 1, True)} 到{zh(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][0])}的 {fx(order(lambda t:t["su"]["BYPASSED_OPPONENTS"]-t["su"]["SUFFERED_BYPASSED_OPPONENTS"])[-1][1], 1, True)}。']]))
 
 # ---------- 13/14 xG by phase ----------
 PHK = ['IN_POSSESSION', 'ATTACKING_TRANSITION', 'SECOND_BALL', 'SET_PIECE']
@@ -226,10 +231,10 @@ def phase_page(key, fld, gfld, desc, titleE, titleZ, subE, subZ, sec):
     a = [G(order(lambda t, k=k: t[fld][k] / 30, desc), f2) for k in PHK]
     shr = order(lambda t: t[fld]['SET_PIECE'] / sum(t[fld].values()), True)
     gl = {k: sum(T[i][gfld][k] for i in IDS) for k in PHK}
-    E_ = [["c", "League split", f'League xG by phase: settled possession {pc(lg_tot["IN_POSSESSION"]/tot)}, transition {pc(lg_tot["ATTACKING_TRANSITION"]/tot)}, set pieces {pc(lg_tot["SET_PIECE"]/tot)}, second balls {pc(lg_tot["SECOND_BALL"]/tot)}. Goals: {gl["IN_POSSESSION"]:.0f}, {gl["ATTACKING_TRANSITION"]:.0f}, {gl["SET_PIECE"]:.0f}, {gl["SECOND_BALL"]:.0f}.'],
+    E_ = [["c", "League split", f'League xG by phase: settled possession {pc(lg_tot["IN_POSSESSION"]/tot)}, transition {pc(lg_tot["ATTACKING_TRANSITION"]/tot)}, set pieces {pc(lg_tot["SET_PIECE"]/tot)}, second balls {pc(lg_tot["SECOND_BALL"]/tot)}. Goals: {fx(gl["IN_POSSESSION"], 0)}, {fx(gl["ATTACKING_TRANSITION"], 0)}, {fx(gl["SET_PIECE"], 0)}, {fx(gl["SECOND_BALL"], 0)}.'],
           ["c", "Settled possession and transition", f'{"Most" if desc else "Least"} per match in settled possession: {gE(a[0][0])}; in transition: {gE(a[1][0])}.'],
           ["c", "Set pieces and second balls", f'{"Most" if desc else "Least"} per match from set pieces: {gE(a[3][0])}; from second balls: {gE(a[2][0])}.']]
-    Z_ = [["c", "联赛分布", f'联赛 xG 按阶段：阵地进攻 {pc(lg_tot["IN_POSSESSION"]/tot)}、进攻转换 {pc(lg_tot["ATTACKING_TRANSITION"]/tot)}、定位球 {pc(lg_tot["SET_PIECE"]/tot)}、二点球 {pc(lg_tot["SECOND_BALL"]/tot)}。对应进球 {gl["IN_POSSESSION"]:.0f}、{gl["ATTACKING_TRANSITION"]:.0f}、{gl["SET_PIECE"]:.0f}、{gl["SECOND_BALL"]:.0f} 个。'],
+    Z_ = [["c", "联赛分布", f'联赛 xG 按阶段：阵地进攻 {pc(lg_tot["IN_POSSESSION"]/tot)}、进攻转换 {pc(lg_tot["ATTACKING_TRANSITION"]/tot)}、定位球 {pc(lg_tot["SET_PIECE"]/tot)}、二点球 {pc(lg_tot["SECOND_BALL"]/tot)}。对应进球 {fx(gl["IN_POSSESSION"], 0)}、{fx(gl["ATTACKING_TRANSITION"], 0)}、{fx(gl["SET_PIECE"], 0)}、{fx(gl["SECOND_BALL"], 0)} 个。'],
           ["c", "阵地进攻与转换", f'场均阵地进攻 {"xG 最高" if desc else "被 xG 最低"}：{gZ(a[0][0])}；进攻转换：{gZ(a[1][0])}。'],
           ["c", "定位球与二点球", f'场均定位球 {"xG 最高" if desc else "被 xG 最低"}：{gZ(a[3][0])}；二点球：{gZ(a[2][0])}。']]
     if not desc:
@@ -273,12 +278,12 @@ spxa = order(lambda t: t['xga_ph']['SET_PIECE'], False)
 pg('sp', 'Set pieces by club', 'Set-piece phase: goals and shot xG for and against over the season • corners, free kicks and throw-ins',
    '各队定位球', '定位球阶段：全季进球与射门 xG（进攻与防守）• 角球、任意球与界外球', C[4][0], C[4][1])
 ins('sp', (
- [["c", "Set-piece goals", f'Most set-piece goals: {en(spg[0][0])} ({spg[0][1]:.0f}), {en(spg[1][0])} ({spg[1][1]:.0f}). Most set-piece xG: {en(spx[0][0])} ({f1(spx[0][1])}).'],
-  ["c", "Conceded", f'Fewest set-piece goals conceded: {en(spa[0][0])} ({spa[0][1]:.0f}). Most: {en(spa[-1][0])} ({spa[-1][1]:.0f}). Least set-piece xG conceded: {en(spxa[0][0])} ({f1(spxa[0][1])}).'],
-  ["c", "League", f'Set-piece phases produced {lgg["SET_PIECE"]:.0f} goals ({pc(lgg["SET_PIECE"]/g)} of all goals) from {f1(lgx["SET_PIECE"])} xG.']],
- [["c", "定位球进球", f'定位球进球最多：{zh(spg[0][0])}（{spg[0][1]:.0f} 球）、{zh(spg[1][0])}（{spg[1][1]:.0f} 球）。定位球 xG 最高：{zh(spx[0][0])}（{f1(spx[0][1])}）。'],
-  ["c", "失球", f'定位球失球最少：{zh(spa[0][0])}（{spa[0][1]:.0f} 球）。最多：{zh(spa[-1][0])}（{spa[-1][1]:.0f} 球）。定位球被 xG 最低：{zh(spxa[0][0])}（{f1(spxa[0][1])}）。'],
-  ["c", "联赛", f'定位球阶段共产生 {lgg["SET_PIECE"]:.0f} 球（占全部进球 {pc(lgg["SET_PIECE"]/g)}），对应 {f1(lgx["SET_PIECE"])} xG。']]))
+ [["c", "Set-piece goals", f'Most set-piece goals: {en(spg[0][0])} ({fx(spg[0][1], 0)}), {en(spg[1][0])} ({fx(spg[1][1], 0)}). Most set-piece xG: {en(spx[0][0])} ({f1(spx[0][1])}).'],
+  ["c", "Conceded", f'Fewest set-piece goals conceded: {en(spa[0][0])} ({fx(spa[0][1], 0)}). Most: {en(spa[-1][0])} ({fx(spa[-1][1], 0)}). Least set-piece xG conceded: {en(spxa[0][0])} ({f1(spxa[0][1])}).'],
+  ["c", "League", f'Set-piece phases produced {fx(lgg["SET_PIECE"], 0)} goals ({pc(lgg["SET_PIECE"]/g)} of all goals) from {f1(lgx["SET_PIECE"])} xG.']],
+ [["c", "定位球进球", f'定位球进球最多：{zh(spg[0][0])}（{fx(spg[0][1], 0)} 球）、{zh(spg[1][0])}（{fx(spg[1][1], 0)} 球）。定位球 xG 最高：{zh(spx[0][0])}（{f1(spx[0][1])}）。'],
+  ["c", "失球", f'定位球失球最少：{zh(spa[0][0])}（{fx(spa[0][1], 0)} 球）。最多：{zh(spa[-1][0])}（{fx(spa[-1][1], 0)} 球）。定位球被 xG 最低：{zh(spxa[0][0])}（{f1(spxa[0][1])}）。'],
+  ["c", "联赛", f'定位球阶段共产生 {fx(lgg["SET_PIECE"], 0)} 球（占全部进球 {pc(lgg["SET_PIECE"]/g)}），对应 {f1(lgx["SET_PIECE"])} xG。']]))
 assert len([1 for i, v in spg if v == spg[0][1]]) == 1
 
 # ---------- 18 corners, penalties, headers ----------
@@ -288,12 +293,12 @@ pen = order(lambda t: t['pen'][0]); hd = order(lambda t: t['hdr'][0])
 pg('corners', 'Corners, penalties and headers', f'League corner deliveries by type ({ctn} corners) • penalty, header and long-range goals by club',
    '角球、点球与头球', f'联赛角球按落点类型（{ctn} 个角球）• 各队点球、头球与远射进球', C[4][0], C[4][1])
 ins('corners', (
- [["c", "Corner types", f'Near-post deliveries were the most common ({ct["CORNER_NEAR_POST"][1]}, {ct["CORNER_NEAR_POST"][3]:.0f} goals), then central ({ct["CORNER_CENTRAL"][1]}) and far post ({ct["CORNER_FAR_POST"][1]}).'],
-  ["c", "Penalties", f'{LG["pens"][0]:.0f} penalty goals in the league. Most: {gE(G(pen,i0)[0])}, then {gE(G(pen,i0)[1])}.'],
-  ["c", "Headers and long range", f'{LG["hdr"][0]:.0f} headed goals ({f1(LG["hdr"][1])} xG) and {LG["lrs"][0]:.0f} long-range goals ({f1(LG["lrs"][1])} xG). Most headed goals: {gE(G(hd,i0)[0])}.']],
- [["c", "角球类型", f'近门柱最常见（{ct["CORNER_NEAR_POST"][1]} 次，{ct["CORNER_NEAR_POST"][3]:.0f} 球），其次是中路（{ct["CORNER_CENTRAL"][1]} 次）和远门柱（{ct["CORNER_FAR_POST"][1]} 次）。'],
-  ["c", "点球", f'联赛点球进球 {LG["pens"][0]:.0f} 个。最多：{gZ(G(pen,i0)[0])}，其次{gZ(G(pen,i0)[1])}。'],
-  ["c", "头球与远射", f'头球进球 {LG["hdr"][0]:.0f} 个（{f1(LG["hdr"][1])} xG），远射进球 {LG["lrs"][0]:.0f} 个（{f1(LG["lrs"][1])} xG）。头球进球最多：{gZ(G(hd,i0)[0])}。']]))
+ [["c", "Corner types", f'Near-post deliveries were the most common ({ct["CORNER_NEAR_POST"][1]}, {fx(ct["CORNER_NEAR_POST"][3], 0)} goals), then central ({ct["CORNER_CENTRAL"][1]}) and far post ({ct["CORNER_FAR_POST"][1]}).'],
+  ["c", "Penalties", f'{fx(LG["pens"][0], 0)} penalty goals in the league. Most: {gE(G(pen,i0)[0])}, then {gE(G(pen,i0)[1])}.'],
+  ["c", "Headers and long range", f'{fx(LG["hdr"][0], 0)} headed goals ({f1(LG["hdr"][1])} xG) and {fx(LG["lrs"][0], 0)} long-range goals ({f1(LG["lrs"][1])} xG). Most headed goals: {gE(G(hd,i0)[0])}.']],
+ [["c", "角球类型", f'近门柱最常见（{ct["CORNER_NEAR_POST"][1]} 次，{fx(ct["CORNER_NEAR_POST"][3], 0)} 球），其次是中路（{ct["CORNER_CENTRAL"][1]} 次）和远门柱（{ct["CORNER_FAR_POST"][1]} 次）。'],
+  ["c", "点球", f'联赛点球进球 {fx(LG["pens"][0], 0)} 个。最多：{gZ(G(pen,i0)[0])}，其次{gZ(G(pen,i0)[1])}。'],
+  ["c", "头球与远射", f'头球进球 {fx(LG["hdr"][0], 0)} 个（{f1(LG["hdr"][1])} xG），远射进球 {fx(LG["lrs"][0], 0)} 个（{f1(LG["lrs"][1])} xG）。头球进球最多：{gZ(G(hd,i0)[0])}。']]))
 
 
 # ---------- 19 goal timing ----------
@@ -365,25 +370,29 @@ ins('opplev', (
 for k in (E, Z): k['opplev']['lev'] = [[L, LVE[L] if k is E else LVZ[L]] for L in LEV]
 assert min(T[i]['lev'][L]['n'] for i in IDS for L in LEV) == 3 and max(T[i]['lev'][L]['n'] for i in IDS for L in LEV) == 12
 
-# ---------- shot xG, post-shot xG and goals (ad-hoc pull L9) ----------
-FN = F['fin']
-pg('finish', 'Shot xG, post-shot xG and goals', 'Season totals • goals exclude own goals (an own goal has no shot) • post-shot xG covers shots on target only and adds where the ball crosses the goal line',
-   '射门 xG、射正后 xG 与进球', '赛季合计 • 进球不含乌龙球（乌龙球没有射门）• 射正后 xG 只计射正，并加入球越过门线的位置', C[2][0], C[2][1])
+ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('isr', 0), ('opplev', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('finish', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
+         ('sp', 4), ('corners', 4), ('timing', 4), ('state', 4), ('rk_att', 5), ('rk_def', 5), ('rk_duel', 5), ('rk_recv', 5),
+         ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7), ('styledef', 7)]
+# ---------- non-penalty shot xG, post-shot xG and goals (ad-hoc pulls L9 + L10) ----------
+FN = F['finnp']; PKL = F['pkl']
+GKPG = 3 + [k for k, _ in ORDER].index('pl_GK')
+pg('finish', 'Non-penalty shot xG, post-shot xG and goals', 'Season totals without penalties • goals also exclude own goals (an own goal has no shot) • post-shot xG covers shots on target only and adds where the ball crosses the goal line',
+   '非点球射门 xG、射正后 xG 与进球', '赛季合计，不含点球 • 进球同时不含乌龙球（乌龙球没有射门）• 射正后 xG 只计射正，并加入球越过门线的位置', C[2][0], C[2][1])
 d1 = lambda a, b: round(float(f1(a)) - float(f1(b)), 1)          # difference of the displayed one-decimal values
 sg1 = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + f1(abs(v))
-oP = order(lambda t: d1(t['fin']['ps'], t['fin']['xg']))         # placement: post-shot xG minus shot xG
-oG = order(lambda t: d1(t['fin']['g'], t['fin']['ps']))          # goals minus post-shot xG
-oK = order(lambda t: d1(t['fin']['psa'], t['fin']['ga']))        # goals prevented: opponents' post-shot xG minus goals conceded
+oP = order(lambda t: d1(t['finnp']['ps'], t['finnp']['xg']))     # placement: post-shot xG minus shot xG
+oG = order(lambda t: d1(t['finnp']['g'], t['finnp']['ps']))      # goals minus post-shot xG
+oK = order(lambda t: d1(t['finnp']['psa'], t['finnp']['ga']))    # goals prevented: opponents' post-shot xG minus goals conceded
 gPh, gPl = G(oP, sg1), G(list(reversed(oP)), sg1); gGh, gGl = G(oG, sg1), G(list(reversed(oG)), sg1); gKh, gKl = G(oK, sg1), G(list(reversed(oK)), sg1)
 nKp = sum(1 for i, v in oK if v > 0)
 assert oP[0][1] > 0 > oP[-1][1] and oG[0][1] > 0 > oG[-1][1] and oK[0][1] > 0 > oK[-1][1]
 ins('finish', (
- [["c", "League totals", f'{int(FN["sot"])} shots on target. Shot xG {f1(FN["xg"])}, post-shot xG {f1(FN["ps"])}, goals {int(FN["g"])} (own goals excluded).'],
-  ["c", "Attacking", f'Post-shot xG above shot xG by most: {gE(gPh[0], "")}; furthest below: {gE(gPl[0], "")}. Goals above post-shot xG by most: {gE(gGh[0], "")}; furthest below: {gE(gGl[0], "")}.'],
-  ["c", "Defending", f'Opponents\' post-shot xG minus goals conceded (goals prevented): highest {gE(gKh[0], "")}, lowest {gE(gKl[0], "")}. Positive for {nKp} of 16 clubs.']],
- [["c", "联赛合计", f'射正 {int(FN["sot"])} 次。射门 xG {f1(FN["xg"])}，射正后 xG {f1(FN["ps"])}，进球 {int(FN["g"])}（不含乌龙球）。'],
-  ["c", "进攻端", f'射正后 xG 高出射门 xG 最多：{gZ(gPh[0], "")}；低于最多：{gZ(gPl[0], "")}。进球高出射正后 xG 最多：{gZ(gGh[0], "")}；低于最多：{gZ(gGl[0], "")}。'],
-  ["c", "防守端", f'对手射正后 xG 减失球（扑救贡献）：最高{gZ(gKh[0], "")}，最低{gZ(gKl[0], "")}。16 队中 {nKp} 队为正。']]))
+ [["c", "League totals", f'Without penalties: {int(FN["sot"])} shots on target, shot xG {f1(FN["xg"])}, post-shot xG {f1(FN["ps"])}, goals {int(FN["g"])}. Penalties (not in the table): {PKL["n"]} taken, {PKL["g"]} scored, shot xG {f1(PKL["xg"])}, post-shot xG {f1(PKL["ps"])}.'],
+  ["c", "Attacking", f'Post-shot xG above shot xG by most: {gE(gPh[0])}; furthest below: {gE(gPl[0])}. Goals above post-shot xG by most: {gE(gGh[0])}; furthest below: {gE(gGl[0])}.'],
+  ["c", "Defending", f'Opponents\' post-shot xG minus goals conceded (goals prevented): highest {gE(gKh[0])}, lowest {gE(gKl[0])}. Positive for {nKp} of 16 clubs. The goalkeeper list (page {GKPG}) includes penalties.']],
+ [["c", "联赛合计", f'不含点球：射正 {int(FN["sot"])} 次，射门 xG {f1(FN["xg"])}，射正后 xG {f1(FN["ps"])}，进球 {int(FN["g"])}。点球（未计入本表）：共 {PKL["n"]} 次，罚进 {PKL["g"]} 个，射门 xG {f1(PKL["xg"])}，射正后 xG {f1(PKL["ps"])}。'],
+  ["c", "进攻端", f'射正后 xG 高出射门 xG 最多：{gZ(gPh[0])}；低于最多：{gZ(gPl[0])}。进球高出射正后 xG 最多：{gZ(gGh[0])}；低于最多：{gZ(gGl[0])}。'],
+  ["c", "防守端", f'对手射正后 xG 减失球（扑救贡献）：最高{gZ(gKh[0])}，最低{gZ(gKl[0])}。16 队中 {nKp} 队为正。第 {GKPG} 页门将榜含点球。']]))
 
 # ---------- 21-23 ranking heat tables ----------
 RK = {
@@ -406,7 +415,7 @@ for key, cols in RK.items():
     out = []
     for c in cols:
         vals = {i: c[3](T[i]) for i in IDS}
-        dv = {i: Decimal(rnd(vals[i] * 100, 0) if c[5] == 'p' else rnd(vals[i], c[5])) for i in IDS}  # rank on the displayed value
+        dv = {i: Decimal(rnd(h100(vals[i]), 0) if c[5] == 'p' else rnd(vals[i], c[5])) for i in IDS}  # rank on the displayed value
         ranks = {i: 1 + sum(1 for j in IDS if (dv[j] > dv[i] if c[4] else dv[j] < dv[i])) for i in IDS}
         out.append(dict(k=c[0], en=c[1], zh=c[2], desc=c[4], fmt=c[5], v={i: vals[i] for i in IDS}, r=ranks))
     RKT[key] = out
@@ -495,7 +504,7 @@ E['notes']['items'] = [
  ["Assists", "Assists are counted as the final pass to the goalscorer. The same convention is applied in the 16 club reports."],
  ["Dismissals", f'Red cards include second yellow cards ({LG["reds"]} in total), checked against the match event list.'],
  ["Data version", f'Compared with the 9 November 2026 data snapshot, a re-pull on 13 December 2026 changed values in one match only (Shandong Taishan 3–1 Chongqing, 16 May); this report uses the re-pulled data.'],
- ["Rankings", "Ranks are based on the values as displayed (after rounding); clubs or players with equal displayed values share a rank."],
+ ["Rounding and ranks", "Each value is rounded once, half up, from Impect's unrounded value. Ranks are based on the values as displayed; clubs or players with equal displayed values share a rank."],
  ["Names", "Player names follow the Impect database spelling."],
  ["Squad rating and opponent level", "ISR = Impect squad rating: expected share of points, (3 × wins + draws) / 3, against an average European team at a neutral venue (0.50); one worldwide scale for men's clubs, with non-European clubs placed on it through squad market value. Opponent level = the opponent's latest ISR on or before the match date, in four equal slices of that day's 16-club range (the Impect portal uses a reference competition, so its levels can differ). Ad-hoc analyses, checked against each club's matches, points, goals and xG."],
  ["Receiving zones", "Opponents bypassed per match by receiving a team-mate's pass, by zone: between the lines = defensive, central and attacking midfield zones; out wide = wing and full-back zones; in behind = behind the defensive line from a pass played in front of it; in the box = the opponent's box. Opponents' values = what each club allowed. Ad-hoc analysis, checked against per-match sums."],
@@ -506,15 +515,12 @@ Z['notes']['items'] = [
  ["助攻", "助攻按进球前的最后一传统计，16 份球队报告采用相同口径。"],
  ["红牌", f'红牌包含两黄变一红（共 {LG["reds"]} 次），已与比赛事件列表核对。'],
  ["数据版本", f'与 2026 年 11 月 9 日的数据快照相比，12 月 13 日重新拉取的数据仅有 1 场比赛的数值发生变化（5月16日 山东泰山 3–1 重庆）；本报告使用重新拉取后的数据。'],
- ["排名", "排名按显示数值（四舍五入后）计算；显示数值相同的球队或球员并列同一名次。"],
+ ["取整与排名", "每个数值由 Impect 未取整的原始数值一次四舍五入得到；排名按显示数值计算，显示数值相同的球队或球员并列同一名次。"],
  ["姓名", "球员姓名沿用 Impect 数据库写法。"],
  ["球队实力评级与对手水平", "ISR = Impect 球队实力评级：在中立场对阵欧洲平均水平球队的预期得分率，即（3 × 胜 + 平）/ 3，0.50 = 欧洲平均。全球男足俱乐部使用同一标尺，欧洲以外的球队由 Impect 通过球队身价置于该标尺上。对手水平 = 对手在比赛日当天或之前最近一次的 ISR，在当日 16 支中超球队 ISR 区间内四等分归档（Impect 平台按参照联赛分档，因此档位可能不同）。两者均为自定义分析，已与各队 30 场比赛的积分、进球和 xG 核对。"],
  ["接球区域", "通过接到队友传球场均越过的对手人数，按区域划分：线间 = 后腰、中场、前腰区域；边路 = 边锋与边后卫区域；身后 = 从对手防线前传出、在防线身后接球；禁区内 = 对手禁区。对手数值 = 各队被对手完成的数值。自定义分析；赛季数值已与逐场合计核对。"],
 ]
 # ---------- style-of-play definitions (Impect squad_style_of_play glossary, 43 factors, all weight 1) ----------
-ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('isr', 0), ('opplev', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('finish', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
-         ('sp', 4), ('corners', 4), ('timing', 4), ('state', 4), ('rk_att', 5), ('rk_def', 5), ('rk_duel', 5), ('rk_recv', 5),
-         ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7), ('styledef', 7)]
 STYLE_PG = 3 + [k for k, _ in ORDER].index('style')
 pg('styledef', 'Style-of-play definitions', f'How Impect builds the six style values on page {STYLE_PG} • factors as listed in the Impect style-of-play glossary, all weighted equally',
    '比赛风格说明', f'第 {STYLE_PG} 页六种比赛风格的构成 • 指标依据 Impect 比赛风格词表，各指标权重相同', C[7][0], C[7][1])
