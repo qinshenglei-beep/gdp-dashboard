@@ -25,7 +25,7 @@ n=max(pages); assert sorted(pages)==list(range(1,n+1)), sorted(pages)
 body=''
 for k in range(1,n+1):
     t=pages[k]
-    t=t.split('\n',1)[1]  # drop the "[Page k of n ...]" header line
+    if not (n == 1 and t.lstrip().startswith('{')): t=t.split('\n',1)[1]  # drop the "[Page k of n ...]" header line (unpaged results have none)
     t=re.sub(r'\n+\[End of page \d+ of \d+[^\]]*\]\s*$','',t)
     body+=t
 d=json.loads(body); assert d['success'] and d['error'] is None

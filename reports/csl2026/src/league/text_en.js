@@ -35,7 +35,7 @@ window.T = {
    ]
   ],
   "body": "Dalian Yingbo and Chengdu Rongcheng finished level on 52 points; Dalian are first, having won both meetings. 9 clubs had points deducted (59 points in total). The league produced 762 goals (3.18 per match) and 700.1 shot-based xG. This report covers results, team profiles, attacking and defending, set pieces and game flow, Impect team rankings and player rankings by position.",
-  "foot": "Data: Impect &nbsp;•&nbsp; Prepared 13 December 2026 &nbsp;•&nbsp; Data cut-off 8 November 2026 &nbsp;•&nbsp; League matches only; final table includes the league's points deductions"
+  "foot": "Data: Impect &nbsp;•&nbsp; Prepared 14 December 2026 &nbsp;•&nbsp; Data cut-off 8 November 2026 &nbsp;•&nbsp; League matches only; final table includes the league's points deductions"
  },
  "order": [
   "table",
@@ -50,6 +50,7 @@ window.T = {
   "phase",
   "prog",
   "xgfor",
+  "finish",
   "suffer",
   "xgag",
   "press",
@@ -138,6 +139,10 @@ window.T = {
     [
      "Attacking: xG by phase",
      14
+    ],
+    [
+     "Shot xG, post-shot xG and goals",
+     15
     ]
    ]
   ],
@@ -147,19 +152,19 @@ window.T = {
    [
     [
      "Opponents' progression against each club",
-     15
-    ],
-    [
-     "Defending: xG conceded by phase",
      16
     ],
     [
-     "Pressing",
+     "Defending: xG conceded by phase",
      17
     ],
     [
-     "Ball wins and ball losses",
+     "Pressing",
      18
+    ],
+    [
+     "Ball wins and ball losses",
+     19
     ]
    ]
   ],
@@ -169,19 +174,19 @@ window.T = {
    [
     [
      "Set pieces by club",
-     19
-    ],
-    [
-     "Corners, penalties and headers",
      20
     ],
     [
-     "When goals were scored",
+     "Corners, penalties and headers",
      21
     ],
     [
-     "Game state, first goals and dismissals",
+     "When goals were scored",
      22
+    ],
+    [
+     "Game state, first goals and dismissals",
+     23
     ]
    ]
   ],
@@ -191,19 +196,19 @@ window.T = {
    [
     [
      "Impect rankings: attacking",
-     23
-    ],
-    [
-     "Impect rankings: defending",
      24
     ],
     [
-     "Impect rankings: duels, ball security and discipline",
+     "Impect rankings: defending",
      25
     ],
     [
-     "Impect rankings: receiving zones",
+     "Impect rankings: duels, ball security and discipline",
      26
+    ],
+    [
+     "Impect rankings: receiving zones",
+     27
     ]
    ]
   ],
@@ -213,35 +218,35 @@ window.T = {
    [
     [
      "Overall Impect score: top 20",
-     27
-    ],
-    [
-     "Top scorers and assists",
      28
     ],
     [
-     "Centre-backs: top 20",
+     "Top scorers and assists",
      29
     ],
     [
-     "Full-backs: top 20",
+     "Centre-backs: top 20",
      30
     ],
     [
-     "Central midfielders: top 20",
+     "Full-backs: top 20",
      31
     ],
     [
-     "Attacking midfielders and wingers: top 20",
+     "Central midfielders: top 20",
      32
     ],
     [
-     "Strikers: top 10",
+     "Attacking midfielders and wingers: top 20",
      33
     ],
     [
-     "Goalkeepers: all 21 qualified",
+     "Strikers: top 10",
      34
+    ],
+    [
+     "Goalkeepers: all 21 qualified",
+     35
     ]
    ]
   ],
@@ -251,15 +256,15 @@ window.T = {
    [
     [
      "Methodology",
-     35
-    ],
-    [
-     "Data notes",
      36
     ],
     [
-     "Style-of-play definitions",
+     "Data notes",
      37
+    ],
+    [
+     "Style-of-play definitions",
+     38
     ]
    ]
   ]
@@ -679,7 +684,7 @@ window.T = {
     [
      "c",
      "Reading the scale",
-     "ISR is Impect's strength index on one scale for men's clubs worldwide; 0.50 = an average European team. Impect recomputes the history as coverage grows; values as read on 13 Dec 2026. Ranks use the displayed two-decimal values."
+     "ISR is Impect's strength index on one scale for men's clubs worldwide; 0.50 = an average European team. Impect recomputes the history as coverage grows; values as read on 14 Dec 2026. Ranks use the displayed two-decimal values."
     ]
    ]
   },
@@ -720,6 +725,28 @@ window.T = {
     [
      "BOTTOM",
      "Bottom"
+    ]
+   ]
+  },
+  "finish": {
+   "title": "Shot xG, post-shot xG and goals",
+   "sub": "Season totals • goals exclude own goals (an own goal has no shot) • post-shot xG covers shots on target only and adds where the ball crosses the goal line",
+   "crumb": "Attacking",
+   "ins": [
+    [
+     "c",
+     "League totals",
+     "2193 shots on target. Shot xG 700.1, post-shot xG 736.3, goals 753 (own goals excluded)."
+    ],
+    [
+     "c",
+     "Attacking",
+     "Post-shot xG above shot xG by most: Dalian (+8.7); furthest below: Taishan (−3.8). Goals above post-shot xG by most: Taishan (+6.0); furthest below: Guoan (−5.7)."
+    ],
+    [
+     "c",
+     "Defending",
+     "Opponents' post-shot xG minus goals conceded (goals prevented): highest Guoan (+3.6), lowest Henan (−7.0). Positive for 7 of 16 clubs."
     ]
    ]
   },
@@ -842,7 +869,7 @@ window.T = {
     ],
     [
      "Analyses",
-     "Some aggregations (expected points, game state, goal timing, first goals, comebacks, set-piece splits) were produced with custom analyses on Impect data rather than standard platform reports. They were checked against Impect's own totals (goals, shots, xG, cards)."
+     "Some aggregations (expected points, game state, goal timing, first goals, comebacks, set-piece splits, post-shot xG by club) were produced with custom analyses on Impect data rather than standard platform reports. They were checked against Impect's own totals (goals, shots, xG, cards)."
     ],
     [
      "Impect score",
@@ -855,6 +882,10 @@ window.T = {
     [
      "Goalkeepers",
      "Goals prevented = post-shot xG faced minus goals conceded, per 90 minutes."
+    ],
+    [
+     "Three xG measures",
+     "Shot xG: the probability that a shot is scored, from its situation before the strike (distance, angle, body part, assisting action, match situation, defenders between ball and goal); all shots count, penalties and direct free kicks included. Post-shot xG: shots on target only, adding where the ball crosses the goal line (other shots count 0); above shot xG = added value from placement. Packing xG: xG of every ball played within 35 m of goal, valuing dangerous positions even without a shot. All are Impect models; other providers' xG is not directly comparable."
     ]
    ]
   },
@@ -865,7 +896,7 @@ window.T = {
    "items": [
     [
      "Scope",
-     "League matches only, 6 Mar – 8 Nov 2026. Data cut-off: 8 November 2026. Prepared 13 December 2026."
+     "League matches only, 6 Mar – 8 Nov 2026. Data cut-off: 8 November 2026. Prepared 14 December 2026."
     ],
     [
      "Final table",
@@ -1119,5 +1150,5 @@ window.T = {
   }
  },
  "contents": "Contents",
- "contentsSub": "37 pages, eight sections"
+ "contentsSub": "38 pages, eight sections"
 };

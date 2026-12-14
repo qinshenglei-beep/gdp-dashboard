@@ -193,6 +193,29 @@ for i in IDS:
 for z in RZ:
     check(f'recv league own = conceded {z}', abs(sum(TEAMS[i]['recv']['own'][z] for i in IDS) - sum(TEAMS[i]['recv']['conc'][z] for i in IDS)) < 0.05)
 
+# ---------- shot xG, post-shot xG and goals for and against (ad-hoc pull L9, iteration 1915) ----------
+L9 = R('L9_psxg')
+check('L9 iteration 1915', L9['iterationId'] == 1915)
+P9 = {int(r[0]): dict(zip(L9['cols'], r)) for r in L9['rows']}
+check('L9 covers the 16 clubs', sorted(P9) == sorted(IDS))
+for i in IDS:
+    q = P9[i]
+    check(f'L9 matches 30 {i}', q['matches'] == 30 and q['IT_matches'] == 30)
+    check(f'L9 goals = table GF/GA {i}', q['goalsTeam'] == TROW[i][4] and q['goalsOpponent'] == TROW[i][5])
+    check(f'L9 GF = goals + opponent own goals {i}', q['goalsTeam'] == q['GOALS'] + q['O_OWNGOALS'] and q['goalsOpponent'] == q['O_GOALS'] + q['OWNGOALS'])
+    check(f'L9 opponent own goals = A_OWNGOALS {i}', q['O_OWNGOALS'] == TEAMS[i]['og_for'])
+    check(f'L9 shot xG = season xG {i}', abs(q['SHOT_XG'] - TEAMS[i]['xg']) < 0.01 and abs(q['O_SHOT_XG'] - TEAMS[i]['xga']) < 0.01)
+    check(f'L9 shots = season shots {i}', q['SHOT_AT_GOAL_NUMBER'] == TEAMS[i]['sh'] and q['O_SHOT_AT_GOAL_NUMBER'] == TEAMS[i]['sha'])
+    check(f'L9 conceded = opponent values {i}', q['CONCEDED_GOALS'] == q['O_GOALS'] and abs(q['CONCEDED_POSTSHOT_XG'] - q['O_POSTSHOT_XG']) < 0.05
+          and abs(q['CONCEDED_SHOT_XG'] - q['O_SHOT_XG']) < 0.05)
+    check(f'L9 iteration per-match = match sums / 30 {i}', all(abs(q['IT_' + c] * 30 - q[c]) < 0.05 for c in ('SHOT_XG', 'POSTSHOT_XG', 'GOALS', 'SHOT_AT_GOAL_NUMBER_ON_TARGET')))
+    check(f'L9 goals = successful shots {i}', q['GOALS'] == q['SHOT_AT_GOAL_NUMBER_SUCCESS'] and q['GOALS'] <= q['SHOT_AT_GOAL_NUMBER_ON_TARGET'] <= q['SHOT_AT_GOAL_NUMBER'])
+    TEAMS[i]['fin'] = dict(g=int(q['GOALS']), xg=q['SHOT_XG'], ps=q['POSTSHOT_XG'], sot=int(q['SHOT_AT_GOAL_NUMBER_ON_TARGET']),
+                           ga=int(q['O_GOALS']), xga=q['O_SHOT_XG'], psa=q['O_POSTSHOT_XG'], sota=int(q['O_SHOT_AT_GOAL_NUMBER_ON_TARGET']))
+for a, b in (('g', 'ga'), ('ps', 'psa'), ('sot', 'sota'), ('xg', 'xga')):
+    check(f'L9 league balance {a}', abs(sum(TEAMS[i]['fin'][a] for i in IDS) - sum(TEAMS[i]['fin'][b] for i in IDS)) < 0.01)
+FIN = {k: round(sum(TEAMS[i]['fin'][k] for i in IDS), 4) for k in ('g', 'xg', 'ps', 'sot')}
+
 # ---------- Impect player profiles (published player_iteration_profile_scores, iteration 1915) ----------
 # Best fit = highest published profile score among the profiles whose position set overlaps the list's
 # position group AND in whose position set the player has >= 8 full-match equivalents (the report's floor).
@@ -229,7 +252,7 @@ scorers, assisters = top('goals'), top('fp')
 for p in scorers[:12]: check(f'scorer KPI == event goals {p["id"]}', p['goals'] == int(fpv(p['sq'], p['id'])[5]))
 
 # ---------- assemble ----------
-LD = dict(levn=LEVN, isr_dates=L8['isr_dates'], ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
+LD = dict(fin=FIN, levn=LEVN, isr_dates=L8['isr_dates'], ids=IDS, name=NAME, en_s=EN_S, zh=ZH, zs=ZS, crest=CREST, teams=TEAMS, h2h=h2h_rows,
           league=dict(n=240, hw=hw, dr=dr, aw=aw, goals=goals, hgoals=hgoals, agoals=goals - hgoals, sc=sc.most_common(10), btts=btts, o25=o25, nil=nil,
                       bins=L3['lg_bins'], stop=L3['lg_stop'], first=L3['first_goal'], forms=L1['form_league'], n_start=L1['n_start_rows'],
                       corner_types=L2['corner_types'], lg_sp=L2['lg_sp'], first_date=first_date, last_date=last_date,

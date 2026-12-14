@@ -6,8 +6,8 @@
 
 | 路径 | 内容 |
 |---|---|
-| `league/raw/` | 从 Impect 拉取的联赛原始数据（iteration 1915，240 场）：L0 名称、L1/L2 球队汇总、L3 比赛进程、L4/L5 球员、L6 比赛列表、L7 球员角色画像、L8 球队 ISR / 对手水平 / 接球区域（L7、L8 为自定义分析）|
-| `league/build_facts.py` | 读取原始数据，做 902 项一致性校验，生成 `data_league.js` / `facts.json` |
+| `league/raw/` | 从 Impect 拉取的联赛原始数据（iteration 1915，240 场）：L0 名称、L1/L2 球队汇总、L3 比赛进程、L4/L5 球员、L6 比赛列表、L7 球员角色画像、L8 球队 ISR / 对手水平 / 接球区域、L9 各队射门 xG / 射正后 xG / 进球（L7–L9 为自定义分析）|
+| `league/build_facts.py` | 读取原始数据，做 1052 项一致性校验，生成 `data_league.js` / `facts.json` |
 | `league/build_text.py` | 由 `facts.json` 生成中英文文字（`text_en.js` / `text_zh.js`）和排名表（`data_rk.js`），含并列与"最高/最多"断言 |
 | `league/league_tpl.js` | 联赛报告渲染模板（页面上的数字全部来自数据，无手工录入） |
 | `report/` | 共用模板 `tpl.js`、`tpl.css`、`labels.js`、`logo.js`，渲染 `render_kw.js`，PPTX 生成 `make_pptx_edit.js`，联赛积分与球队数据 `data_team.js` |
@@ -22,7 +22,7 @@
 需要 Python 3、Node.js、Chromium/Playwright、poppler（pdfinfo）。
 
 ```bash
-cd league && python3 build_facts.py && python3 build_text.py   # 应输出 checks 902 failed 0
+cd league && python3 build_facts.py && python3 build_text.py   # 应输出 checks 1052 failed 0
 cd ../report && npm ci                                          # 安装 pptxgenjs
 HTML=league/report_zh.html node render_kw.js "$PWD/league/out_zh.pdf" "." "/tmp/shot_"
 node make_pptx_edit.js league/report_zh.html league/out_zh.pptx "2026 中超联赛 Impect 技战术报告" "Microsoft YaHei"

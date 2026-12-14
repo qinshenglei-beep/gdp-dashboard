@@ -365,6 +365,26 @@ ins('opplev', (
 for k in (E, Z): k['opplev']['lev'] = [[L, LVE[L] if k is E else LVZ[L]] for L in LEV]
 assert min(T[i]['lev'][L]['n'] for i in IDS for L in LEV) == 3 and max(T[i]['lev'][L]['n'] for i in IDS for L in LEV) == 12
 
+# ---------- shot xG, post-shot xG and goals (ad-hoc pull L9) ----------
+FN = F['fin']
+pg('finish', 'Shot xG, post-shot xG and goals', 'Season totals • goals exclude own goals (an own goal has no shot) • post-shot xG covers shots on target only and adds where the ball crosses the goal line',
+   '射门 xG、射正后 xG 与进球', '赛季合计 • 进球不含乌龙球（乌龙球没有射门）• 射正后 xG 只计射正，并加入球越过门线的位置', C[2][0], C[2][1])
+d1 = lambda a, b: round(float(f1(a)) - float(f1(b)), 1)          # difference of the displayed one-decimal values
+sg1 = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + f1(abs(v))
+oP = order(lambda t: d1(t['fin']['ps'], t['fin']['xg']))         # placement: post-shot xG minus shot xG
+oG = order(lambda t: d1(t['fin']['g'], t['fin']['ps']))          # goals minus post-shot xG
+oK = order(lambda t: d1(t['fin']['psa'], t['fin']['ga']))        # goals prevented: opponents' post-shot xG minus goals conceded
+gPh, gPl = G(oP, sg1), G(list(reversed(oP)), sg1); gGh, gGl = G(oG, sg1), G(list(reversed(oG)), sg1); gKh, gKl = G(oK, sg1), G(list(reversed(oK)), sg1)
+nKp = sum(1 for i, v in oK if v > 0)
+assert oP[0][1] > 0 > oP[-1][1] and oG[0][1] > 0 > oG[-1][1] and oK[0][1] > 0 > oK[-1][1]
+ins('finish', (
+ [["c", "League totals", f'{int(FN["sot"])} shots on target. Shot xG {f1(FN["xg"])}, post-shot xG {f1(FN["ps"])}, goals {int(FN["g"])} (own goals excluded).'],
+  ["c", "Attacking", f'Post-shot xG above shot xG by most: {gE(gPh[0], "")}; furthest below: {gE(gPl[0], "")}. Goals above post-shot xG by most: {gE(gGh[0], "")}; furthest below: {gE(gGl[0], "")}.'],
+  ["c", "Defending", f'Opponents\' post-shot xG minus goals conceded (goals prevented): highest {gE(gKh[0], "")}, lowest {gE(gKl[0], "")}. Positive for {nKp} of 16 clubs.']],
+ [["c", "联赛合计", f'射正 {int(FN["sot"])} 次。射门 xG {f1(FN["xg"])}，射正后 xG {f1(FN["ps"])}，进球 {int(FN["g"])}（不含乌龙球）。'],
+  ["c", "进攻端", f'射正后 xG 高出射门 xG 最多：{gZ(gPh[0], "")}；低于最多：{gZ(gPl[0], "")}。进球高出射正后 xG 最多：{gZ(gGh[0], "")}；低于最多：{gZ(gGl[0], "")}。'],
+  ["c", "防守端", f'对手射正后 xG 减失球（扑救贡献）：最高{gZ(gKh[0], "")}，最低{gZ(gKl[0], "")}。16 队中 {nKp} 队为正。']]))
+
 # ---------- 21-23 ranking heat tables ----------
 RK = {
  'rk_att': [('GF', 'Goals', '进球', lambda t: t['GF'] / 30, 1, 2), ('xg', 'Shot xG', '射门 xG', lambda t: t['xg'] / 30, 1, 2), ('pxg', 'Packing xG', 'Packing xG', lambda t: t['pxg'] / 30, 1, 2),
@@ -452,20 +472,22 @@ E['method']['items'] = [
  ["Player threshold", "Players need at least 8 full-match equivalents (720 minutes) for one club. Players who moved between CSL clubs are listed separately for each club."],
  ["Overall and full-back scores", "The overall list and the full-back list use a minutes-weighted average of each player's Impect score per 90 across the positions he played. Centre-back and centre-forward lists use the score at that position; the midfield and attacking-midfield/winger lists use the Impect score that Impect computes over the whole position group (defensive + central midfield; attacking midfield + wingers)."],
  ["Multiple lists", "A player can appear in more than one list (for example the overall list and a position list) when he meets the threshold in each."],
- ["Analyses", "Some aggregations (expected points, game state, goal timing, first goals, comebacks, set-piece splits) were produced with custom analyses on Impect data rather than standard platform reports. They were checked against Impect's own totals (goals, shots, xG, cards)."],
+ ["Analyses", "Some aggregations (expected points, game state, goal timing, first goals, comebacks, set-piece splits, post-shot xG by club) were produced with custom analyses on Impect data rather than standard platform reports. They were checked against Impect's own totals (goals, shots, xG, cards)."],
  ["Impect score", "Impect's packing-based player rating per 90 minutes, split into offensive and defensive components. It is the same metric for every outfield position and is not built around one position's tasks, so each position list compares players only within that position group and adds position-related columns and the Impect profile fit."],
  ["Impect profiles", "Impect's published profile scores (0–100%): each profile weights KPIs and scores for one position set and is ranked among all players in that set, without a minutes floor. Shown: the highest-scoring profile covering the list's positions in which the player has at least 8 full-match equivalents (profiles that round to the same percent are all listed; – = none reached 8). A profile measures closeness to a role, not quality. Chinese profile names are this report's translations."],
  ["Goalkeepers", "Goals prevented = post-shot xG faced minus goals conceded, per 90 minutes."],
+ ["Three xG measures", "Shot xG: the probability that a shot is scored, from its situation before the strike (distance, angle, body part, assisting action, match situation, defenders between ball and goal); all shots count, penalties and direct free kicks included. Post-shot xG: shots on target only, adding where the ball crosses the goal line (other shots count 0); above shot xG = added value from placement. Packing xG: xG of every ball played within 35 m of goal, valuing dangerous positions even without a shot. All are Impect models; other providers' xG is not directly comparable."],
 ]
 Z['method']['items'] = [
  ["数据来源", "所有数据均来自 Impect 2026 中超联赛事件数据（240 场）。球队数据除特别说明外为场均；球员数据除特别说明外为每 90 分钟。"],
  ["球员门槛", "球员须在同一球队折合 8 场（720 分钟）及以上。赛季中在中超球队之间转会的球员按球队分别列出。"],
  ["综合与边后卫评分", "综合榜和边后卫榜采用球员在各位置每 90 分钟 Impect 评分按出场时间加权的平均值。中卫榜和中锋榜使用该位置的 Impect 评分；中场榜与前腰/边锋榜使用 Impect 按整个位置组（后腰 + 中场；前腰 + 左右边锋）计算的 Impect 评分。"],
  ["多榜单", "球员在多个榜单均达到门槛时，可同时出现在多个榜单中（例如综合榜与位置榜）。"],
- ["分析方式", "部分汇总（预期积分、比分状态、进球时间、首开纪录、落后后积分、定位球拆分）为基于 Impect 数据的自定义分析，而非平台标准报告；已与 Impect 官方合计（进球、射门、xG、红黄牌）核对。"],
+ ["分析方式", "部分汇总（预期积分、比分状态、进球时间、首开纪录、落后后积分、定位球拆分、各队射正后 xG）为基于 Impect 数据的自定义分析，而非平台标准报告；已与 Impect 官方合计（进球、射门、xG、红黄牌）核对。"],
  ["Impect 评分", "Impect 基于 Packing 的每 90 分钟球员评分，分为进攻与防守两部分。所有非门将位置使用同一指标，并非针对某一位置的专项任务设计；因此各位置榜单只在同一位置组内比较，并另列该位置相关数据与 Impect 角色画像。"],
  ["Impect 角色画像", "Impect 公布的角色画像评分（0–100%）：每种画像对某一位置集合的若干指标加权，并在该位置集合的全部球员中排名，不设出场门槛。表中显示覆盖本榜位置、且球员在该位置集合折合 8 场及以上的画像中得分最高者（四舍五入后百分比相同的全部列出；– 表示没有达到 8 场的画像）。画像反映与某种角色的吻合程度，不代表水平高低。画像中文名为本报告译名。"],
  ["门将", "扑救贡献 = 面对的射正后 xG 减去失球，按每 90 分钟计算。"],
+ ["三种 xG", "射门 xG：根据射门前的情境（距离、角度、身体部位、助攻方式、比赛情境、球与球门之间的防守人数）估算该次射门的进球概率，所有射门均计入，含点球和直接任意球。射正后 xG：只计射正，并加入球越过门线的位置（射偏、被封堵、击中门框计为 0）；高于射门 xG 表示射门落点带来增益。Packing xG：距球门 35 米内每一次出球（传球、传中、射门、角球、任意球）的 xG，即使没有形成射门，也衡量到达危险位置的价值。三者均为 Impect 模型，与其他数据商的 xG 不可直接比较。"],
 ]
 E['notes']['items'] = [
  ["Scope", f'League matches only, {dEN(LG["first_date"])} – {dEN(LG["last_date"])} 2026. Data cut-off: 8 November 2026. Prepared {prepE}.'],
@@ -490,7 +512,7 @@ Z['notes']['items'] = [
  ["接球区域", "通过接到队友传球场均越过的对手人数，按区域划分：线间 = 后腰、中场、前腰区域；边路 = 边锋与边后卫区域；身后 = 从对手防线前传出、在防线身后接球；禁区内 = 对手禁区。对手数值 = 各队被对手完成的数值。自定义分析；赛季数值已与逐场合计核对。"],
 ]
 # ---------- style-of-play definitions (Impect squad_style_of_play glossary, 43 factors, all weight 1) ----------
-ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('isr', 0), ('opplev', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
+ORDER = [('table', 0), ('xpts', 0), ('numbers', 0), ('split', 0), ('isr', 0), ('opplev', 0), ('style', 1), ('forms', 1), ('poss', 1), ('phase', 1), ('prog', 2), ('xgfor', 2), ('finish', 2), ('suffer', 3), ('xgag', 3), ('press', 3), ('wins', 3),
          ('sp', 4), ('corners', 4), ('timing', 4), ('state', 4), ('rk_att', 5), ('rk_def', 5), ('rk_duel', 5), ('rk_recv', 5),
          ('pl_overall', 6), ('pl_ga', 6), ('pl_CB', 6), ('pl_FB', 6), ('pl_CM', 6), ('pl_OM', 6), ('pl_ST', 6), ('pl_GK', 6), ('method', 7), ('notes', 7), ('styledef', 7)]
 STYLE_PG = 3 + [k for k, _ in ORDER].index('style')

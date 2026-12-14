@@ -218,6 +218,22 @@ function phaseStack(key, fld, desc, totK) {
 }
 phaseStack("xgfor", "xg_ph", true, "xg");
 
+// ===== shot xG, post-shot xG and goals (season totals, for and against)
+(function () {
+  const dd = (a, b) => Number(f1(a)) - Number(f1(b));            // difference of the displayed one-decimal values
+  const col = v => v > 0.04 ? "#15803d" : v < -0.04 ? "#b91c1c" : "#52525b";
+  const dc = v => `<td class="n" style="font-weight:700;color:${col(v)}">${sgn(v, 1)}</td>`;
+  const H = ZHL ? ["进球", "射门 xG", "射正后 xG", "射正后 xG − 射门 xG", "进球 − 射正后 xG", "失球", "被射门 xG", "被射正后 xG", "扑救贡献"]
+                : ["Goals", "Shot xG", "Post-shot xG", "Post-shot xG − shot xG", "Goals − post-shot xG", "Conceded", "Shot xG against", "Post-shot xG against", "Goals prevented"];
+  const th1 = `<tr><th></th><th></th><th colspan="5" style="text-align:center;font-size:17px;border-bottom:2px solid #16a34a;color:#047857">${ZHL ? "进攻" : "Attacking"}</th><th style="width:18px"></th><th colspan="4" style="text-align:center;font-size:17px;border-bottom:2px solid #1d4ed8;color:#1d4ed8">${ZHL ? "防守" : "Defending"}</th></tr>`;
+  const th2 = `<tr><th></th><th>${U.club}</th>${H.slice(0, 5).map(h => `<th class="n" style="font-size:14px;line-height:17px;width:104px">${h}</th>`).join("")}<th></th>${H.slice(5).map(h => `<th class="n" style="font-size:14px;line-height:17px;width:104px">${h}</th>`).join("")}</tr>`;
+  const rows = IDS.map(id => { const q = TM[id].fin;
+    return `<tr style="height:38px"><td style="width:34px;padding:0 6px!important">${crest(id, 24)}</td><td style="font-size:17px;white-space:nowrap">${ts(id)}</td><td class="n">${q.g}</td><td class="n">${f1(q.xg)}</td><td class="n">${f1(q.ps)}</td>${dc(dd(q.ps, q.xg))}${dc(dd(q.g, q.ps))}<td></td><td class="n">${q.ga}</td><td class="n">${f1(q.xga)}</td><td class="n">${f1(q.psa)}</td>${dc(dd(q.psa, q.ga))}</tr>`; }).join("");
+  const cap = ZHL ? "表格按最终排名排序。差值按显示的一位小数计算。射正后 xG − 射门 xG 为正：射门落点带来增益；进球 − 射正后 xG 为正：进球多于射正质量对应的预期；扑救贡献 = 对手射正后 xG − 失球，为正表示少丢球。"
+                  : "Rows in final-table order. Differences use the displayed one-decimal values. Post-shot xG − shot xG above 0: added value from shot placement; goals − post-shot xG above 0: more goals than the quality of the shots on target implies; goals prevented = opponents' post-shot xG − goals conceded, above 0 = fewer goals conceded.";
+  page("finish", card(0, 0, 1190, 804, `<div style="padding:8px 18px 0"><table class="tbl c pt" style="font-size:16.5px">${th1}${th2}${rows}</table><div class="cap" style="margin-top:6px;line-height:20px">${cap}</div></div>`) + insCol(P.finish.ins));
+})();
+
 // ===== suffered progression
 page("suffer", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "对手场均越过人数" : "Opponents bypassed by the opposition", t => t.su.SUFFERED_BYPASSED_OPPONENTS, false, f1, 384)}${rankCol(ZHL ? "对手场均越过后卫人数" : "Defenders bypassed by the opposition", t => t.su.SUFFERED_BYPASSED_DEFENDERS, false, f1, 384)}${rankCol(ZHL ? "越过人数差（本队 − 对手）" : "Net bypassed (own − opposition)", t => t.su.BYPASSED_OPPONENTS - t.su.SUFFERED_BYPASSED_OPPONENTS, true, v => sgn(v, 1), 384)}</div>`) + insCol(P.suffer.ins));
 phaseStack("xgag", "xga_ph", false, "xga");
@@ -341,12 +357,12 @@ plPage("ST", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], xg90, 
 plPage("GK", [fmC, [ZHL ? "扑救贡献" + per : "Goals prevented" + per, r => f2(r.GK_PREVENTED_GOALS_TOTAL_POSTSHOT_XG), bold], [ZHL ? "失球" + per : "Conceded" + per, r => f2(r.CONCEDED_GOALS)], [ZHL ? "射正后 xG" + per : "Post-shot xG faced" + per, r => f2(r.CONCEDED_POSTSHOT_XG)], [ZHL ? "高空球接/击出率" : "High balls caught/punched", r => pc(r.GK_CAUGHT_AND_PUNCHED_HIGH_BALLS_PERCENT)], [ZHL ? "长传成功率" : "Successful launches", r => pc(r.GK_SUCCESSFUL_LAUNCHES_PERCENT)], [ZHL ? "传球成功率" : "Pass acc.", r => pc(r.RATIO_PASSING_ACCURACY)], [U.score, sc], profC], ZHL ? "长传指 35 米以上的运动战传球（不含球门球）。" : "Launches are open-play passes over 35 m (goal kicks excluded).");
 
 // ===== appendix
-function listPage(key, extra, split) {
+function listPage(key, extra, split, tight) {
   const it = P[key].items; const half = split || Math.ceil(it.length / 2);
-  const col = (arr, x) => card(x, 0, 890, 804, `<div style="padding:26px 34px">${arr.map(r => `<div style="margin-bottom:26px"><div style="font-size:22px;font-weight:600;color:#065f46">${r[0]}</div><div style="font-size:19.5px;line-height:31px;margin-top:6px">${r[1]}</div></div>`).join("")}${x && extra ? extra : ""}</div>`);
+  const col = (arr, x) => card(x, 0, 890, 804, `<div style="padding:${tight ? 22 : 26}px 34px">${arr.map(r => `<div style="margin-bottom:${tight ? 18 : 26}px"><div style="font-size:22px;font-weight:600;color:#065f46">${r[0]}</div><div style="font-size:19.5px;line-height:${tight ? 30 : 31}px;margin-top:6px">${r[1]}</div></div>`).join("")}${x && extra ? extra : ""}</div>`);
   page(key, col(it.slice(0, half), 0) + col(it.slice(half), 910));
 }
-listPage("method");
+listPage("method", "", 0, true);
 listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfdf5;border-radius:10px;font-size:18px;line-height:28px">${ZHL ? `数据核对：报告生成时自动执行 ${LD.n_checks} 项一致性检查（由 240 场赛果重算积分榜、扣分、进球时段合计、红牌与事件列表、球员进球与球队合计、出场门槛、ISR 与对手档位下的积分/进球/xG 合计、接球区域逐场合计等），全部通过。` : `Data checks: ${LD.n_checks} automated consistency checks ran when this report was built (table recomputed from the 240 results, deductions, goal-timing totals, red cards against the event list, player goals against team totals, playing-time thresholds, points/goals/xG by opponent level against season totals, receiving zones against per-match sums); all passed.`}</div>`, 6);
 
 // style-of-play definitions (appendix)
