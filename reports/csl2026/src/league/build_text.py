@@ -168,13 +168,13 @@ ins('forms', (
 sc = lambda k: (lambda t: t['sc'][k])
 po = order(sc('RATIO_BALL_POSSESSION')); ti = order(sc('FIELD_TILT')); pa = order(sc('RATIO_PASSING_ACCURACY'))
 pg('poss', 'Possession and territory', 'Ball possession, field tilt (share of final-third passes) and passing accuracy • league ranking, 1 = highest',
-   '控球与场地控制', '控球率、场地倾斜度（进攻三区传球占比）与传球成功率 • 联赛排名，1 = 最高', C[1][0], C[1][1])
+   '控球与场地控制', '控球率、进攻三区传球占比与传球成功率 • 联赛排名，1 = 最高', C[1][0], C[1][1])
 ins('poss', (
  [["c", "Possession", f'{en(po[0][0])} had the highest possession ({pc(po[0][1])}), then {en(po[1][0])} ({pc(po[1][1])}). {en(po[-1][0])} had the lowest ({pc(po[-1][1])}).'],
   ["c", "Field tilt", f'{en(ti[0][0])} ({pc(ti[0][1])}) and {en(ti[1][0])} ({pc(ti[1][1])}) had the largest share of final-third passes; {en(ti[-1][0])} the smallest ({pc(ti[-1][1])}).'],
   ["c", "Passing accuracy", f'{en(pa[0][0])} {rnd(h100(pa[0][1]), 1)}%, {en(pa[1][0])} {rnd(h100(pa[1][1]), 1)}%. Lowest: {en(pa[-1][0])} ({rnd(h100(pa[-1][1]), 1)}%).']],
  [["c", "控球率", f'{zh(po[0][0])}控球率最高（{pc(po[0][1])}），{zh(po[1][0])}其次（{pc(po[1][1])}）。{zh(po[-1][0])}最低（{pc(po[-1][1])}）。'],
-  ["c", "场地倾斜度", f'{zh(ti[0][0])}（{pc(ti[0][1])}）和{zh(ti[1][0])}（{pc(ti[1][1])}）进攻三区传球占比最高；{zh(ti[-1][0])}最低（{pc(ti[-1][1])}）。'],
+  ["c", "进攻三区传球占比", f'{zh(ti[0][0])}（{pc(ti[0][1])}）和{zh(ti[1][0])}（{pc(ti[1][1])}）进攻三区传球占比最高；{zh(ti[-1][0])}最低（{pc(ti[-1][1])}）。'],
   ["c", "传球成功率", f'{zh(pa[0][0])} {rnd(h100(pa[0][1]), 1)}%，{zh(pa[1][0])} {rnd(h100(pa[1][1]), 1)}%。最低为{zh(pa[-1][0])}（{rnd(h100(pa[-1][1]), 1)}%）。']]))
 
 # ---------- 10 phase shares ----------

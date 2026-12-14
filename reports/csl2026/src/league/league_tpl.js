@@ -188,7 +188,7 @@ pages.push({crumb: T.contents, title: T.contents, sub: T.contentsSub, body: T.se
 })();
 
 // ===== possession & territory
-page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "控球率" : "Possession", t => t.sc.RATIO_BALL_POSSESSION, true, pc, 384)}${rankCol(ZHL ? "场地倾斜度" : "Field tilt", t => t.sc.FIELD_TILT, true, pc, 384)}${rankCol(ZHL ? "传球成功率" : "Passing accuracy", t => t.sc.RATIO_PASSING_ACCURACY, true, p1, 384)}</div>`) + insCol(P.poss.ins));
+page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "控球率" : "Possession", t => t.sc.RATIO_BALL_POSSESSION, true, pc, 384)}${rankCol(ZHL ? "进攻三区传球占比" : "Field tilt", t => t.sc.FIELD_TILT, true, pc, 384)}${rankCol(ZHL ? "传球成功率" : "Passing accuracy", t => t.sc.RATIO_PASSING_ACCURACY, true, p1, 384)}</div>`) + insCol(P.poss.ins));
 
 // ===== phase shares
 (function () {
