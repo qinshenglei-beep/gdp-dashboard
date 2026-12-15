@@ -15,6 +15,8 @@
 #           or it is a league-level value computed here for that page
 #
 # Usage:  python3 audit.py EN.pdf ZH.pdf      (exit code 1 if anything fails)
+import re as _re
+PREP_DAY = _re.search(r'Prepared (\d+) December 2026', open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'text_en.js'), encoding='utf8').read()).group(1)
 import json, re, sys, subprocess, collections, os
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -418,7 +420,7 @@ def page7(pg, lang):
         row(pg, lang, [nm(i, lang), b[i], f'({rb[i]})', a[i], f'({ra[i]})', ch[i]])
     facts = facts_from([a, b, ch])
     up = sum(1 for i in IDS if Decimal(ch[i]) > 0); dn = sum(1 for i in IDS if Decimal(ch[i]) < 0)
-    lg = {str(up), str(dn), '0.50', '2026', '3', '10', '11', '12', '14', '16'}  # dates: 3 Mar, 10 Nov, read on 14 Dec 2026
+    lg = {str(up), str(dn), '0.50', '2026', '3', '10', '11', '12', '13', '16'}  # dates: 3 Mar, 10 Nov, ISR read on 13 Dec 2026
     claims = claim_top(a) + claim_top(a, k=2) + claim_top(a, k=3) + claim_top(b) + claim_top(ch) + claim_top(ch, k=2) + claim_top(ch, False)
     Ins(pg, lang, SIDE).check(facts, lg, claims)
 
@@ -882,7 +884,7 @@ def allowed37(pg, lang):
     ch = [m for m in M if m[1] == '2026-05-16' and m[3] == 1884 and m[4] == 15235]
     ok(len(ch) == 1 and (ch[0][5], ch[0][6]) == (3, 1), pg.n, lang, 'changed match Taishan 3-1 Chongqing on 16 May')
     a, b = ORDER[0], ORDER[1]
-    return {'2026', '6', '3', '8', '11', '14', '12', '9', '13', '5', '16', '1', '0.50', '30', str(len(M)), str(FJ['n_checks']),
+    return {'2026', '6', '3', '8', '11', PREP_DAY, '12', '9', '13', '5', '16', '1', '0.50', '30', str(len(M)), str(FJ['n_checks']),
             str(sum(1 for i in IDS if DED[i])), str(sum(DED.values())), str(FINAL[a]), str(len(REDS['rows'])), str(len(IDS))}
 
 def allowed38(pg, lang):
@@ -914,7 +916,7 @@ def allowed1(pg, lang):
     ok(nm(champ, lang, True) in t, pg.n, lang, f'champion {EN_FULL[champ]} named')
     top = [k for k, r in P5.items() if r['GOALS'] == gl['GOALS']]
     ok(all(FPN[k][1] in t for k in top), pg.n, lang, 'top scorer named')
-    return {'2026', '30', '3', '6', '11', '8', '12', '14', str(FINAL[champ]), str(n), str(g), f(g / n, 2), pct(hw / n), str(hw), str(dr), str(n - hw - dr),
+    return {'2026', '30', '3', '6', '11', '8', '12', PREP_DAY, str(FINAL[champ]), str(n), str(g), f(g / n, 2), pct(hw / n), str(hw), str(dr), str(n - hw - dr),
             str(int(gl['GOALS'])), str(sum(1 for i in IDS if DED[i])), str(sum(DED.values())), f(sum(T1[i]['SHOT_XG'] for i in IDS), 1)}
 
 PAGES = {1: text_page(allowed1), 2: page2, 3: page3, 4: page4, 5: page5, 6: page6, 7: page7, 8: page8, 9: page9, 10: page10, 11: page11, 12: page12, 13: page13,

@@ -35,7 +35,7 @@ window.T = {
    ]
   ],
   "body": "Dalian Yingbo and Chengdu Rongcheng finished level on 52 points; Dalian are first, having won both meetings. 9 clubs had points deducted (59 points in total). The league produced 762 goals (3.18 per match) and 700.1 shot-based xG. This report covers results, team profiles, attacking and defending, set pieces and game flow, Impect team rankings and player rankings by position.",
-  "foot": "Data: Impect &nbsp;•&nbsp; Prepared 14 December 2026 &nbsp;•&nbsp; Data cut-off 8 November 2026 &nbsp;•&nbsp; League matches only; final table includes the league's points deductions"
+  "foot": "Data: Impect &nbsp;•&nbsp; Prepared 15 December 2026 &nbsp;•&nbsp; Data cut-off 8 November 2026 &nbsp;•&nbsp; League matches only; final table includes the league's points deductions"
  },
  "order": [
   "table",
@@ -404,7 +404,7 @@ window.T = {
   },
   "poss": {
    "title": "Possession and territory",
-   "sub": "Ball possession, field tilt (share of final-third passes) and passing accuracy • league ranking, 1 = highest",
+   "sub": "Ball possession, final-third pass share and passing accuracy • league ranking, 1 = highest",
    "crumb": "Team profiles",
    "ins": [
     [
@@ -414,7 +414,7 @@ window.T = {
     ],
     [
      "c",
-     "Field tilt",
+     "Final-third pass share",
      "Port (63%) and Guoan (62%) had the largest share of final-third passes; Tianjin the smallest (36%)."
     ],
     [
@@ -684,7 +684,7 @@ window.T = {
     [
      "c",
      "Reading the scale",
-     "ISR is Impect's strength index on one scale for men's clubs worldwide; 0.50 = an average European team. Impect recomputes the history as coverage grows; values as read on 14 Dec 2026. Ranks use the displayed two-decimal values."
+     "ISR is Impect's strength index on one scale for men's clubs worldwide; 0.50 = an average European team. Impect recomputes the history as coverage grows; values as read on 13 Dec 2026. Ranks use the displayed two-decimal values."
     ]
    ]
   },
@@ -896,7 +896,7 @@ window.T = {
    "items": [
     [
      "Scope",
-     "League matches only, 6 Mar – 8 Nov 2026. Data cut-off: 8 November 2026. Prepared 14 December 2026."
+     "League matches only, 6 Mar – 8 Nov 2026. Data cut-off: 8 November 2026. Prepared 15 December 2026."
     ],
     [
      "Final table",

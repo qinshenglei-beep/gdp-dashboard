@@ -1,5 +1,5 @@
 // League report renderer. Reads window.LD (data), window.RK (rankings), window.T (text). No numbers are typed here.
-const ZHL = T.lang === "zh";
+const KOL = T.lang === "ko", ZHL = T.lang === "zh" || KOL;   // Korean uses the CJK layout; its labels are set below
 const U = ZHL ? {
   club: "球队", P: "赛", W: "胜", D: "平", L: "负", GF: "进", GA: "失", GD: "净胜", raw: "场上积分", ded: "扣分", pts: "积分", xg: "场均 xG", xga: "场均被 xG", xpts: "xPts",
   home: "主场", away: "客场", h1: "第 1–15 轮", h2: "第 16–30 轮", player: "球员", pos: "位置", fm: "折合场次", score: "IMPECT", off: "进攻", def: "防守", goals: "进球", ast: "助攻",
@@ -23,9 +23,185 @@ const U = ZHL ? {
   bins: ["1–15", "16–30", "31–45+", "46–60", "61–75", "76–90+"],
   ctype: {CORNER_NEAR_POST: "Near post", CORNER_CENTRAL: "Central", CORNER_FAR_POST: "Far post", CORNER_OPEN_PLAY: "Short / played out", CORNER_VARIANT: "Routine", CORNER_OTHER: "Other", CORNER_DIRECT_SHOT: "Direct shot"},
 };
+if (KOL) Object.assign(U, {
+  club: "구단", P: "경기", W: "승", D: "무", L: "패", GF: "득점", GA: "실점", GD: "득실", raw: "경기 승점", ded: "삭감", pts: "승점", xg: "경기당 xG", xga: "경기당 허용 xG", xpts: "xPts",
+  home: "홈", away: "원정", h1: "1–15라운드", h2: "16–30라운드", player: "선수", pos: "포지션", fm: "환산 경기", score: "IMPECT", off: "공격", def: "수비", goals: "골", ast: "도움",
+  styles: ["점유와 통제", "헤비메탈 축구", "적극적 압박", "직선적·공중볼", "안전 우선", "역습"], avg: "리그 평균",
+  pos_: {GK: "GK", CB: "CB", RB: "RB", LB: "LB", DM: "DM", CM: "CM", AM: "AM", RW: "RW", LW: "LW", ST: "ST"},
+  ph6: ["자기 팀 점유 공격", "자기 팀 공격 전환", "상대 점유 공격", "상대 공격 전환", "세컨드볼 (양 팀)", "세트피스 (양 팀)"],
+  ph4: {IN_POSSESSION: "점유 공격", ATTACKING_TRANSITION: "공격 전환", SECOND_BALL: "세컨드볼", SET_PIECE: "세트피스"},
+  act: {LOW_PASS: "땅볼 패스", CHIPPED_PASS: "칩 패스", DIAGONAL_PASS: "대각선 롱패스", DRIBBLE: "드리블", HIGH_CROSS: "높은 크로스", LOW_CROSS: "낮은 크로스", SHORT_AERIAL_PASS: "짧은 공중 패스", HEADER: "헤더"},
+  thirds: ["수비 지역", "중앙 지역", "공격 지역", "상대 박스", "기타 구역"],
+  ctype: {CORNER_NEAR_POST: "니어 포스트", CORNER_CENTRAL: "중앙", CORNER_FAR_POST: "파 포스트", CORNER_OPEN_PLAY: "숏 코너 / 오픈 플레이", CORNER_VARIANT: "약속된 플레이", CORNER_OTHER: "기타", CORNER_DIRECT_SHOT: "직접 슈팅"},
+});
+const KON = {1881: "상하이 하이강", 1882: "베이징 궈안", 1884: "산둥 타이산", 1885: "허난", 1889: "톈진 진먼후", 1890: "상하이 선화", 2938: "저장", 3513: "청두 룽청", 3514: "우한 싼전", 5056: "칭다오 하이뉴", 6278: "칭다오 시하이안", 6279: "선전 신펑청", 10046: "윈난 위쿤", 10047: "다롄 잉보", 15234: "랴오닝 톄런", 15235: "충칭 퉁량룽"};
+const KOS = {1881: "하이강", 1882: "궈안", 1884: "타이산", 1885: "허난", 1889: "톈진", 1890: "선화", 2938: "저장", 3513: "청두", 3514: "우한", 5056: "하이뉴", 6278: "시하이안", 6279: "선전", 10046: "윈난", 10047: "다롄", 15234: "랴오닝", 15235: "충칭"};
+// Korean: remaining template labels (the Chinese literals above) are mapped here; longest first. Text from text_ko.js has no Chinese, so only template labels are touched.
+const KO_TPL = {
+"2026<br>中超联赛": "CSL<br>2026",
+"2026年11月10日（末轮后）": "2026년 11월 10일 (최종 라운드 후)",
+"2026年3月3日（赛季前）": "2026년 3월 3일 (시즌 전)",
+"3 球及以上": "3골 이상",
+"ISR：赛季前与末轮后": "ISR: 시즌 전과 최종 라운드 후",
+"PPDA 与压迫高度": "PPDA와 압박 높이",
+"上半程与下半程积分": "전반기와 후반기 승점",
+"主场与客场积分": "홈과 원정 승점",
+"主胜": "홈 승",
+"平局": "무승부",
+"客胜": "원정 승",
+"主队 / 客队进球": "홈 / 원정 득점",
+"主队 / 客队": "홈 / 원정",
+"任意球进球": "프리킥 골",
+"传球成功率": "패스 정확도",
+"位置为该球员在该队的出场分布（折合场次）。进球、助攻、xG、xA 为该队全季合计。": "포지션은 해당 선수의 이 팀 내 포지션별 출전 분포(환산 경기). 골, 도움, xG, xA는 이 팀에서의 시즌 합계.",
+"位置列为该球员在该队全部位置的出场分布；折合场次为该位置（组）的出场。评分及每 90 分钟数据为该位置（组）数据；进球与助攻为该队全季合计。": "포지션 열은 해당 선수의 이 팀 내 전체 포지션별 출전 분포. 환산 경기는 해당 포지션(그룹) 출전. 평점과 90분당 수치는 해당 포지션(그룹) 기준이며, 골과 도움은 이 팀에서의 시즌 합계.",
+"其中积分": "그중 승점",
+"其他": "기타",
+"净胜": "득실",
+"助攻榜（最后一传）": "도움 순위 (마지막 패스)",
+"助攻": "도움",
+"压迫": "압박",
+"双方均进球": "양 팀 모두 득점",
+"各队最常用的三种首发阵型（场次）": "구단별 최다 사용 선발 포메이션 3개 (경기 수)",
+"场上积分与 xPts": "경기 승점과 xPts",
+"场上积分": "경기 승점",
+"场均 xG 与被 xG": "경기당 xG와 허용 xG",
+"场均 xG 差": "경기당 xG 차이",
+"场均 xG": "경기당 xG",
+"场均抢断越过对手人数（按区域）": "경기당 볼 탈취로 제거한 상대 수 (구역별)",
+"场均积分": "경기당 승점",
+"场均被 xG": "경기당 허용 xG",
+"场均越过对手人数（按动作）": "경기당 제친 상대 수 (동작별)",
+"失球": "실점",
+"头球 xG": "헤더 xG",
+"头球进球": "헤더 골",
+"头球": "헤더",
+"定位球": "세트피스",
+"射手榜": "득점 순위",
+"射正后 xG − 射门 xG": "슈팅 후 xG − 슈팅 기반 xG",
+"被射正后 xG": "허용 슈팅 후 xG",
+"进球 − 射正后 xG": "득점 − 슈팅 후 xG",
+"射正后 xG": "슈팅 후 xG",
+"被射门 xG": "허용 슈팅 기반 xG",
+"射门 xG": "슈팅 기반 xG",
+"射门": "슈팅",
+"按合计排序": "합계순",
+"按末轮后 ISR 排序": "최종 라운드 후 ISR 순",
+"接球越过后卫": "볼 받기로 제친 수비수",
+"抢断越过对手": "볼 탈취 제거 상대",
+"扑救贡献": "실점 방지",
+"扣分": "삭감",
+"该位置折合场次": "해당 포지션 환산 경기",
+"折合场次": "환산 경기",
+"曾落后（场）": "열세 경험 (경기)",
+"最吻合的 Impect 角色画像": "가장 부합하는 Impect 역할 프로필",
+"柱末数值 = 越过对手总数": "막대 끝 값 = 제친 상대 총수",
+"次数": "횟수",
+"每 100 次 xG": "100회당 xG",
+"点球 xG": "페널티킥 xG",
+"点球进球": "페널티킥 골",
+"点球": "페널티킥",
+"球员": "선수",
+"球队": "구단",
+"界外球进球": "스로인 골",
+"积分": "승점",
+"空中对抗成功率": "공중볼 경합 성공률",
+"第 16–30 轮": "16–30라운드",
+"第 1–15 轮": "1–15라운드",
+"类型": "유형",
+"红牌": "퇴장",
+"虚线 = 联赛平均": "점선 = 리그 평균",
+"联赛平均": "리그 평균",
+"联赛进球按时段": "시간대별 리그 득점",
+"联赛首发阵型": "리그 선발 포메이션",
+"表格按最终排名排序。场均积分按扣分前积分计算（0–3，颜色越深越高）；xG 差 = 射门 xG − 被射门 xG。": "최종 순위 순. 경기당 승점은 삭감 전 승점 기준(0–3, 색이 진할수록 높음). xG 차이 = 슈팅 기반 xG − 허용 슈팅 기반 xG.",
+"表格按最终排名排序，所有数值不含点球。差值按显示的一位小数计算。射正后 xG − 射门 xG 为正：射门落点带来增益；进球 − 射正后 xG 为正：进球多于射正质量对应的预期；扑救贡献 = 对手射正后 xG − 失球，为正表示少丢球。": "최종 순위 순이며 모든 수치는 페널티킥 제외. 차이는 표시된 소수 첫째 자리 값으로 계산. 슈팅 후 xG − 슈팅 기반 xG가 양수: 슈팅이 향한 골문 내 지점에서 이득. 득점 − 슈팅 후 xG가 양수: 유효슈팅의 질에 따른 기대보다 많이 득점. 실점 방지 = 상대 슈팅 후 xG − 실점, 양수는 실점을 덜 했음을 뜻함.",
+"被 xG": "허용 xG",
+"角球落点类型（联赛）": "코너킥 전달 유형 (리그)",
+"角球进球": "코너킥 골",
+"角球": "코너킥",
+"赛果分布": "경기 결과 분포",
+"越过对手": "제친 상대",
+"进攻": "공격",
+"进球": "골",
+"远射 xG": "중거리 슛 xG",
+"远射进球": "중거리 슛 골",
+"长传成功率": "롱패스 성공률",
+"长传指 35 米以上的运动战传球（不含球门球）。": "롱패스는 35m 이상의 오픈 플레이 패스(골킥 제외).",
+"防守": "수비",
+"领先 / 平局 / 落后（时间占比）": "리드 / 동점 / 열세 (시간 비율)",
+"首开纪录（场）": "선제골 (경기)",
+"高空球接/击出率": "공중볼 처리율",
+"（平行）": " (플랫)",
+"（菱形）": " (다이아몬드)",
+"失": "실점",
+"场": "경기",
+"中超<br>联赛": "중국<br>슈퍼리그",
+"(越上越少)": "(위로 갈수록 적음)",
+"越上越少": "위로 갈수록 적음",
+"差值": "차이",
+"场均": "경기당",
+"最常见比分（前 ": "최다 스코어 (상위 ",
+"赛季前": "시즌 전",
+"末轮后": "최종 라운드 후",
+"变化": "변화",
+"表格按最终排名排序。颜色：红 = 低于联赛平均，绿 = 高于联赛平均（50）。": "최종 순위 순. 색상: 빨강 = 리그 평균 미만, 초록 = 리그 평균(50) 초과.",
+"四后卫": "포백",
+"五后卫": "파이브백",
+"控球率": "점유율",
+"进攻三区传球占比": "공격 3분의 1 지역 패스 비율",
+"按本队阵地进攻占比排序。各段合计 = 100%。": "자기 팀 점유 공격 비중 순. 구간 합계 = 100%.",
+"其他动作": "기타 동작",
+"场均越过后卫人数": "경기당 제친 수비수 수",
+"各阶段之和 = 场均射门 xG（含点球）。": "국면별 합계 = 경기당 슈팅 기반 xG(페널티킥 포함).",
+"对手场均越过人数": "상대가 제친 수 (경기당)",
+"对手场均越过后卫人数": "상대가 제친 수비수 수 (경기당)",
+"越过人数差（本队 − 对手）": "제친 수 차이 (자기 팀 − 상대)",
+"PPDA（向右越低 = 压迫越强）→": "PPDA (오른쪽일수록 낮음 = 압박 강함) →",
+"平均压迫高度（米）→": "평균 압박 높이 (m) →",
+"场均压迫次数": "경기당 압박 횟수",
+"场均关键失误（越少越好）": "경기당 치명적 볼 손실 (적을수록 상위)",
+"定位球阶段（全季）": "세트피스 국면 (시즌 합계)",
+"按定位球类型（本队主罚）": "세트피스 유형별 (자기 팀 키커)",
+"按总进球排序；不含乌龙球。": "총 득점 순. 자책골 제외.",
+"时间按事件时钟计算。“曾落后”= 比赛中曾处于落后的场次；其中积分 = 这些比赛最终获得的积分。红牌含两黄变一红。": "시간은 이벤트 시계 기준. \"열세 경험\" = 경기 중 한 번이라도 뒤졌던 경기 수, 그중 승점 = 그 경기들에서 최종적으로 얻은 승점. 퇴장은 경고 누적 퇴장 포함.",
+"射门助攻": "슈팅 어시스트",
+"越过后卫": "제친 수비수",
+"正向 PxT": "포지티브 PxT",
+"被 Packing xG": "허용 Packing xG",
+"被射门": "허용 슈팅",
+"被越过人数": "상대가 제친 수",
+"后卫被越过": "제쳐진 수비수",
+"压迫次数": "압박 횟수",
+"对抗成功率": "경합 성공률",
+"地面对抗成功率": "지상 경합 성공률",
+"二点球争抢成功率": "세컨드볼 획득률",
+"关键失误": "치명적 볼 손실",
+"二点球争抢成功次数": "세컨드볼 획득 수",
+"犯规": "파울",
+"黄牌": "경고",
+"红牌（全季）": "퇴장 (시즌 합계)",
+"线间接球": "라인 사이 볼 받기",
+"边路接球": "측면 볼 받기",
+"身后接球": "뒷공간 볼 받기",
+"禁区内接球": "박스 안 볼 받기",
+"对手线间接球": "상대 라인 사이 볼 받기",
+"对手边路接球": "상대 측면 볼 받기",
+"对手身后接球": "상대 뒷공간 볼 받기",
+"对手禁区内接球": "상대 박스 안 볼 받기",
+"（": " (",
+"）": ")",
+"，": ", ",
+"：": ": ",
+"；": "; ",
+"。": ". ",
+"、": ", "
+};
+const koTpl = h => Object.keys(KO_TPL).sort((a, b) => b.length - a.length).reduce((s, k) => s.split(k).join(KO_TPL[k]), h);
+
 const IDS = LD.ids, TM = LD.teams, LG = LD.league;
-const tn = id => ZHL ? LD.zh[id] : LD.name[id];
-const ts = id => ZHL ? LD.zs[id] : LD.en_s[id];
+const tn = id => KOL ? KON[id] : ZHL ? LD.zh[id] : LD.name[id];
+const ts = id => KOL ? KOS[id] : ZHL ? LD.zs[id] : LD.en_s[id];
 // half-up rounding on the decimal representation (matches build_text.py)
 function rnd(x, d) { const s = x < 0 ? -1 : 1; const v = Math.round(Number(Math.abs(x) + "e" + d)); return (s * Number(v + "e-" + d)).toFixed(d); }
 const f0 = v => rnd(v, 0), f1 = v => rnd(v, 1), f2 = v => rnd(v, 2), h100 = v => Number((v * 100).toPrecision(12)), pc = v => rnd(h100(v), 0) + "%", p1 = v => rnd(h100(v), 1) + "%";
@@ -188,7 +364,7 @@ pages.push({crumb: T.contents, title: T.contents, sub: T.contentsSub, body: T.se
 })();
 
 // ===== possession & territory
-page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "控球率" : "Possession", t => t.sc.RATIO_BALL_POSSESSION, true, pc, 384)}${rankCol(ZHL ? "进攻三区传球占比" : "Field tilt", t => t.sc.FIELD_TILT, true, pc, 384)}${rankCol(ZHL ? "传球成功率" : "Passing accuracy", t => t.sc.RATIO_PASSING_ACCURACY, true, p1, 384)}</div>`) + insCol(P.poss.ins));
+page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "控球率" : "Possession", t => t.sc.RATIO_BALL_POSSESSION, true, pc, 384)}${rankCol(ZHL ? "进攻三区传球占比" : "Final-third pass share", t => t.sc.FIELD_TILT, true, pc, 384)}${rankCol(ZHL ? "传球成功率" : "Passing accuracy", t => t.sc.RATIO_PASSING_ACCURACY, true, p1, 384)}</div>`) + insCol(P.poss.ins));
 
 // ===== phase shares
 (function () {
@@ -265,7 +441,7 @@ phaseStack("xgag", "xga_ph", false, "xga");
   const o = sortBy(t => t.xg_ph.SET_PIECE);
   const th = ZHL ? ["", "球队", "进球", "xG", "失球", "被 xG", "角球", "角球进球", "任意球进球", "界外球进球"] : ["", "Club", "Goals", "xG", "Conc.", "xGA", "Corners", "Corner goals", "Free-kick goals", "Throw-in goals"];
   const rows = o.map(id => { const t = TM[id]; return `<tr><td style="width:36px;padding:3px 6px">${crest(id, 24)}</td><td>${tn(id)}</td><td class="n" style="font-weight:700">${f0(t.g_ph.SET_PIECE)}</td><td class="n">${f1(t.xg_ph.SET_PIECE)}</td><td class="n" style="font-weight:700">${f0(t.ga_ph.SET_PIECE)}</td><td class="n">${f1(t.xga_ph.SET_PIECE)}</td><td class="n" style="color:#52525b">${t.sp.att_CORNER_n}</td><td class="n">${t.sp.att_CORNER_g}</td><td class="n">${t.sp.att_FREE_KICK_g}</td><td class="n">${t.sp.att_THROW_IN_g}</td></tr>`; }).join("");
-  page("sp", card(0, 0, 1190, 804, `<div style="padding:12px 22px 0"><table class="tbl c" style="font-size:18px"><tr>${th.map((h, i) => `<th class="${i > 1 ? 'n' : ''}" style="line-height:20px">${h}</th>`).join("")}</tr><tr><th></th><th></th><th colspan="4" style="text-align:center;color:#047857">${ZHL ? "定位球阶段（全季）" : "Set-piece phase (season)"}</th><th colspan="4" style="text-align:center;color:#047857">${ZHL ? "按定位球类型（本队主罚）" : "By set-piece type (own)"}</th></tr>${rows}</table><div class="cap" style="margin-top:8px;line-height:20px">${ZHL ? `按定位球 xG 排序。左侧为 Impect 定位球阶段合计（联赛 ${f0(IDS.reduce((s, id) => s + TM[id].g_ph.SET_PIECE, 0))} 球）；右侧为按角球、任意球、界外球序列统计（联赛 ${LG.lg_sp.CORNER[1]} + ${LG.lg_sp.FREE_KICK[1]} + ${LG.lg_sp.THROW_IN[1]} 球）。两者为 Impect 的不同统计口径，未做相互换算。` : `Sorted by set-piece xG. Left: Impect set-piece phase totals (league: ${f0(IDS.reduce((s, id) => s + TM[id].g_ph.SET_PIECE, 0))} goals). Right: corner, free-kick and throw-in sequences (league: ${LG.lg_sp.CORNER[1]} + ${LG.lg_sp.FREE_KICK[1]} + ${LG.lg_sp.THROW_IN[1]} goals). These are separate Impect aggregations and are not reconciled.`}</div></div>`) + insCol(P.sp.ins));
+  page("sp", card(0, 0, 1190, 804, `<div style="padding:12px 22px 0"><table class="tbl c" style="font-size:18px"><tr>${th.map((h, i) => `<th class="${i > 1 ? 'n' : ''}" style="line-height:20px">${h}</th>`).join("")}</tr><tr><th></th><th></th><th colspan="4" style="text-align:center;color:#047857">${ZHL ? "定位球阶段（全季）" : "Set-piece phase (season)"}</th><th colspan="4" style="text-align:center;color:#047857">${ZHL ? "按定位球类型（本队主罚）" : "By set-piece type (own)"}</th></tr>${rows}</table><div class="cap" style="margin-top:8px;line-height:20px">${KOL ? `세트피스 xG 순. 왼쪽은 Impect 세트피스 국면 합계(리그 ${f0(IDS.reduce((s, id) => s + TM[id].g_ph.SET_PIECE, 0))}골), 오른쪽은 코너킥·프리킥·스로인 시퀀스 기준(리그 ${LG.lg_sp.CORNER[1]} + ${LG.lg_sp.FREE_KICK[1]} + ${LG.lg_sp.THROW_IN[1]}골). 두 수치는 Impect의 서로 다른 집계 기준이며 상호 환산하지 않음.` : ZHL ? `按定位球 xG 排序。左侧为 Impect 定位球阶段合计（联赛 ${f0(IDS.reduce((s, id) => s + TM[id].g_ph.SET_PIECE, 0))} 球）；右侧为按角球、任意球、界外球序列统计（联赛 ${LG.lg_sp.CORNER[1]} + ${LG.lg_sp.FREE_KICK[1]} + ${LG.lg_sp.THROW_IN[1]} 球）。两者为 Impect 的不同统计口径，未做相互换算。` : `Sorted by set-piece xG. Left: Impect set-piece phase totals (league: ${f0(IDS.reduce((s, id) => s + TM[id].g_ph.SET_PIECE, 0))} goals). Right: corner, free-kick and throw-in sequences (league: ${LG.lg_sp.CORNER[1]} + ${LG.lg_sp.FREE_KICK[1]} + ${LG.lg_sp.THROW_IN[1]} goals). These are separate Impect aggregations and are not reconciled.`}</div></div>`) + insCol(P.sp.ins));
 })();
 
 // ===== corners, pens, headers
@@ -273,7 +449,7 @@ phaseStack("xgag", "xga_ph", false, "xga");
   const ct = LG.corner_types.slice().sort((a, b) => b[1] - a[1]); const mx = ct[0][1];
   const ch = ZHL ? ["类型", "次数", "进球", "xG", "每 100 次 xG"] : ["Type", "Corners", "Goals", "xG", "xG per 100"];
   const crow = ct.map(r => `<tr><td>${U.ctype[r[0]]}</td><td class="n"><span style="display:inline-block;height:14px;width:${r[1] / mx * 120}px;background:#10b981;border-radius:2px;margin-right:8px;vertical-align:-1px"></span>${r[1]}</td><td class="n">${f0(r[3])}</td><td class="n">${f1(r[2])}</td><td class="n">${f1(r[2] / r[1] * 100)}</td></tr>`).join("");
-  const left = card(0, 0, 560, 804, h3(ZHL ? "角球落点类型（联赛）" : "Corner deliveries by type (league)") + `<div style="padding:8px 22px 0"><table class="tbl c" style="font-size:17px"><tr>${ch.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join("")}</tr>${crow}</table><div class="cap" style="margin-top:12px;line-height:20px">${ZHL ? `角球类型细分合计 ${f0(LG.corner_types.reduce((s, r) => s + r[3], 0))} 球、${f1(LG.corner_types.reduce((s, r) => s + r[2], 0))} xG；角球序列合计为 ${LG.lg_sp.CORNER[1]} 球、${f1(LG.lg_sp.CORNER[2])} xG。两者为 Impect 的不同统计口径。` : `The corner-type breakdown totals ${f0(LG.corner_types.reduce((s, r) => s + r[3], 0))} goals and ${f1(LG.corner_types.reduce((s, r) => s + r[2], 0))} xG; corner sequences total ${LG.lg_sp.CORNER[1]} goals and ${f1(LG.lg_sp.CORNER[2])} xG. These are separate Impect aggregations.`}</div></div>`);
+  const left = card(0, 0, 560, 804, h3(ZHL ? "角球落点类型（联赛）" : "Corner deliveries by type (league)") + `<div style="padding:8px 22px 0"><table class="tbl c" style="font-size:17px"><tr>${ch.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join("")}</tr>${crow}</table><div class="cap" style="margin-top:12px;line-height:20px">${KOL ? `코너킥 유형별 합계 ${f0(LG.corner_types.reduce((s, r) => s + r[3], 0))}골, ${f1(LG.corner_types.reduce((s, r) => s + r[2], 0))} xG. 코너킥 시퀀스 합계는 ${LG.lg_sp.CORNER[1]}골, ${f1(LG.lg_sp.CORNER[2])} xG. 두 수치는 Impect의 서로 다른 집계 기준임.` : ZHL ? `角球类型细分合计 ${f0(LG.corner_types.reduce((s, r) => s + r[3], 0))} 球、${f1(LG.corner_types.reduce((s, r) => s + r[2], 0))} xG；角球序列合计为 ${LG.lg_sp.CORNER[1]} 球、${f1(LG.lg_sp.CORNER[2])} xG。两者为 Impect 的不同统计口径。` : `The corner-type breakdown totals ${f0(LG.corner_types.reduce((s, r) => s + r[3], 0))} goals and ${f1(LG.corner_types.reduce((s, r) => s + r[2], 0))} xG; corner sequences total ${LG.lg_sp.CORNER[1]} goals and ${f1(LG.lg_sp.CORNER[2])} xG. These are separate Impect aggregations.`}</div></div>`);
   const o = sortBy(t => t.GF);
   const th = ZHL ? ["", "球队", "点球进球", "点球 xG", "头球进球", "头球 xG", "远射进球", "远射 xG"] : ["", "Club", "Pen. goals", "Pen. xG", "Header goals", "Header xG", "Long-range goals", "Long-range xG"];
   const rows = o.map(id => { const t = TM[id]; return `<tr><td style="width:34px;padding:3px 6px">${crest(id, 22)}</td><td style="white-space:nowrap">${ts(id)}</td><td class="n" style="font-weight:700">${f0(t.pen[0])}</td><td class="n" style="color:#52525b">${f1(t.pen[1])}</td><td class="n" style="font-weight:700">${f0(t.hdr[0])}</td><td class="n" style="color:#52525b">${f1(t.hdr[1])}</td><td class="n" style="font-weight:700">${f0(t.lrs[0])}</td><td class="n" style="color:#52525b">${f1(t.lrs[1])}</td></tr>`; }).join("");
@@ -289,7 +465,7 @@ phaseStack("xgag", "xga_ph", false, "xga");
   const REDS = ["#fef2f2", "#fecaca", "#f87171", "#dc2626", "#991b1b"];
   const rows = IDS.map(id => `<tr><td style="padding:1px 6px">${crest(id, 20)}</td><td style="font-size:15px;padding:1px 6px">${ts(id)}</td>${TM[id].flow.for.map(v => cell(v, GREEN)).join("")}<td style="width:14px"></td>${TM[id].flow.against.map(v => cell(v, REDS)).join("")}</tr>`).join("");
   const hdr = `<tr><th></th><th></th>${U.bins.map(x => `<th style="text-align:center;font-size:12.5px;padding:2px">${x}</th>`).join("")}<th></th>${U.bins.map(x => `<th style="text-align:center;font-size:12.5px;padding:2px">${x}</th>`).join("")}</tr>`;
-  page("timing", card(0, 0, 470, 804, h3(ZHL ? "联赛进球按时段" : "League goals by period", `${LG.goals}`) + `<div style="margin-top:60px">${lb}</div><div class="cap" style="padding:24px 30px;line-height:22px">${ZHL ? `补时进球 ${LG.stop} 个，计入 31–45+ 与 76–90+ 时段。` : `${LG.stop} stoppage-time goals, counted in the 31–45+ and 76–90+ periods.`}</div>`) + card(485, 0, 710, 804, `<div style="padding:14px 12px 0"><div style="display:flex;font-size:16px;font-weight:600;margin-left:150px"><span style="width:270px;text-align:center;color:#047857">${ZHL ? "进球" : "Scored"}</span><span style="width:270px;text-align:center;color:#b91c1c;margin-left:14px">${ZHL ? "失球" : "Conceded"}</span></div><table style="border-collapse:separate;border-spacing:2px;margin-top:4px">${hdr}${rows}</table></div>`) + insCol(P.timing.ins));
+  page("timing", card(0, 0, 470, 804, h3(ZHL ? "联赛进球按时段" : "League goals by period", `${LG.goals}`) + `<div style="margin-top:60px">${lb}</div><div class="cap" style="padding:24px 30px;line-height:22px">${KOL ? `추가시간 득점 ${LG.stop}골, 31–45+ 및 76–90+ 구간에 포함.` : ZHL ? `补时进球 ${LG.stop} 个，计入 31–45+ 与 76–90+ 时段。` : `${LG.stop} stoppage-time goals, counted in the 31–45+ and 76–90+ periods.`}</div>`) + card(485, 0, 710, 804, `<div style="padding:14px 12px 0"><div style="display:flex;font-size:16px;font-weight:600;margin-left:150px"><span style="width:270px;text-align:center;color:#047857">${ZHL ? "进球" : "Scored"}</span><span style="width:270px;text-align:center;color:#b91c1c;margin-left:14px">${ZHL ? "失球" : "Conceded"}</span></div><table style="border-collapse:separate;border-spacing:2px;margin-top:4px">${hdr}${rows}</table></div>`) + insCol(P.timing.ins));
 })();
 
 // ===== game state
@@ -346,7 +522,17 @@ const PROF = {
   COMPLETE_FORWARD: ["Complete forward", "全能型前锋"], DEEP_RUNNING_STRIKER: ["Deep-running striker", "前插型前锋"], POACHER: ["Poacher", "抢点型前锋"], PRESSING_STRIKER: ["Pressing striker", "压迫型前锋"], SECOND_STRIKER: ["Second striker", "影锋"], TARGET_MAN: ["Target man", "支点型前锋"],
   BALL_PLAYING_GK: ["Ball-playing GK", "出球型门将"], BOX_DEFENDER_GK: ["Box-defender GK", "禁区控制型门将"], SHOT_STOPPER_GK: ["Shot-stopper GK", "扑救型门将"], SWEEPER_GK: ["Sweeper GK", "清道夫型门将"],
 };
-const profC = [ZHL ? "最吻合的 Impect 角色画像" : "Best-fit Impect profile", r => r.prof ? r.prof.map(p => PROF[p[0]][ZHL ? 1 : 0]).join(" / ") + ` <b>${r.prof[0][1]}%</b>` : "–", "text-align:left;font-size:14px;white-space:nowrap;color:#3f3f46"];
+const PROF_KO = {
+  AERIALLY_DOMINANT_CB: "공중전형 센터백", AGGRESSIVE_CB: "공격적 센터백", BALL_PLAYING_CB: "빌드업형 센터백", STRATEGIC_CB: "전략형 센터백",
+  CLASSIC_BACK_4_RB: "전통형 라이트백", CLASSIC_BACK_4_LB: "전통형 레프트백", CREATIVE_RB: "창조형 라이트백", CREATIVE_LB: "창조형 레프트백",
+  RIGHT_WINGBACK: "라이트 윙백", LEFT_WINGBACK: "레프트 윙백",
+  ANCHORMAN: "앵커", BALL_WINNING_MIDFIELDER: "볼 위닝 미드필더", BOX_TO_BOX_MIDFIELDER: "박스 투 박스 미드필더", DEEP_LYING_PLAYMAKER: "딥라잉 플레이메이커", CENTRAL_CREATOR: "중앙 창조형 미드필더",
+  CLASSIC_RIGHT_WINGER: "전통형 라이트 윙어", CLASSIC_LEFT_WINGER: "전통형 레프트 윙어", DEEP_RUNNING_RIGHT_WINGER: "침투형 라이트 윙어", DEEP_RUNNING_LEFT_WINGER: "침투형 레프트 윙어",
+  DEFENSIVE_RIGHT_WINGER: "수비형 라이트 윙어", DEFENSIVE_LEFT_WINGER: "수비형 레프트 윙어", DEEP_LYING_STRIKER: "처진 스트라이커",
+  COMPLETE_FORWARD: "컴플리트 포워드", DEEP_RUNNING_STRIKER: "침투형 스트라이커", POACHER: "포처", PRESSING_STRIKER: "압박형 스트라이커", SECOND_STRIKER: "세컨드 스트라이커", TARGET_MAN: "타깃맨",
+  BALL_PLAYING_GK: "빌드업형 GK", BOX_DEFENDER_GK: "박스 장악형 GK", SHOT_STOPPER_GK: "선방형 GK", SWEEPER_GK: "스위퍼형 GK",
+};
+const profC = [ZHL ? "最吻合的 Impect 角色画像" : "Best-fit Impect profile", r => r.prof ? r.prof.map(p => (KOL ? PROF_KO[p[0]] : PROF[p[0]][ZHL ? 1 : 0])).join(" / ") + ` <b>${r.prof[0][1]}%</b>` : "–", "text-align:left;font-size:14px;white-space:nowrap;color:#3f3f46"];
 const fmPos = [ZHL ? "该位置折合场次" : "Full matches in role", r => f1(r.share)];
 const posNote = ZHL ? "位置列为该球员在该队全部位置的出场分布；折合场次为该位置（组）的出场。评分及每 90 分钟数据为该位置（组）数据；进球与助攻为该队全季合计。" : "Positions list all of the player's minutes at that club; full matches count the role (group) only. Scores and per-90 values are for the role (group); goals and assists are season totals for that club.";
 plPage("CB", [posC, fmPos, [U.score, sc, bold], [U.off, so], [U.def, sd], pacc, aer, byp, bwin, profC], posNote);
@@ -363,7 +549,7 @@ function listPage(key, extra, split, tight) {
   page(key, col(it.slice(0, half), 0) + col(it.slice(half), 910));
 }
 listPage("method", "", 0, true);
-listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfdf5;border-radius:10px;font-size:18px;line-height:28px">${ZHL ? `数据核对：报告生成时自动执行 ${LD.n_checks} 项一致性检查（由 240 场赛果重算积分榜、扣分、进球时段合计、红牌与事件列表、球员进球与球队合计、出场门槛、ISR 与对手档位下的积分/进球/xG 合计、接球区域逐场合计等），全部通过。` : `Data checks: ${LD.n_checks} automated consistency checks ran when this report was built (table recomputed from the 240 results, deductions, goal-timing totals, red cards against the event list, player goals against team totals, playing-time thresholds, points/goals/xG by opponent level against season totals, receiving zones against per-match sums); all passed.`}</div>`, 6);
+listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfdf5;border-radius:10px;font-size:18px;line-height:28px">${KOL ? `데이터 검증: 리포트 생성 시 ${LD.n_checks}개 일관성 검사를 자동 실행(240경기 결과로 순위표 재계산, 승점 삭감, 시간대별 득점 합계, 레드카드와 이벤트 목록, 선수 득점과 팀 합계, 출전 기준, ISR 및 상대 등급별 승점/득점/xG 합계, 볼 받기 구역 경기별 합계 등)했으며 모두 통과.` : ZHL ? `数据核对：报告生成时自动执行 ${LD.n_checks} 项一致性检查（由 240 场赛果重算积分榜、扣分、进球时段合计、红牌与事件列表、球员进球与球队合计、出场门槛、ISR 与对手档位下的积分/进球/xG 合计、接球区域逐场合计等），全部通过。` : `Data checks: ${LD.n_checks} automated consistency checks ran when this report was built (table recomputed from the 240 results, deductions, goal-timing totals, red cards against the event list, player goals against team totals, playing-time thresholds, points/goals/xG by opponent level against season totals, receiving zones against per-match sums); all passed.`}</div>`, 6);
 
 // style-of-play definitions (appendix)
 (function () {
@@ -374,7 +560,7 @@ listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfd
     const x = (i % 2) * 910, y = top + Math.floor(i / 2) * (h + gap);
     b += card(x, y, 890, h, `<div class="colbar" style="background:#10b981"></div><div style="display:flex;height:100%">
       <div style="width:330px;padding:12px 16px 0 26px"><div style="font-size:21px;font-weight:600;color:#065f46">${st[0]}</div><div style="font-size:15.5px;line-height:22px;margin-top:6px">${st[1]}</div></div>
-      <div style="flex:1;padding:10px 18px 0 0"><div style="font-size:13px;color:#6b7280;margin-bottom:2px">${ZHL ? `${st[2].length} 项指标` : `${st[2].length} factors`}</div>${st[2].map(f => `<div style="font-size:15px;line-height:20px;white-space:nowrap">• ${f[0]}${f[1] ? ` <b style="color:#b45309">${mk[f[1]]}</b>` : ""}</div>`).join("")}</div></div>`);
+      <div style="flex:1;padding:10px 18px 0 0"><div style="font-size:13px;color:#6b7280;margin-bottom:2px">${KOL ? `지표 ${st[2].length}개` : ZHL ? `${st[2].length} 项指标` : `${st[2].length} factors`}</div>${st[2].map(f => `<div style="font-size:15px;line-height:20px;white-space:nowrap">• ${f[0]}${f[1] ? ` <b style="color:#b45309">${mk[f[1]]}</b>` : ""}</div>`).join("")}</div></div>`);
   });
   page("styledef", b);
 })();
@@ -386,6 +572,7 @@ listPage("notes", `<div style="margin-top:8px;padding:16px 20px;background:#ecfd
     if (p.cover) html += p.html(n, total);
     else html += `<section class="page"><div class="hdr"><div class="logo">${logo(187)}</div><div class="crumb">${T.rep} &nbsp;•&nbsp; ${p.crumb}</div></div><h1 class="ptitle">${p.title}</h1><p class="psub">${p.sub}</p><div class="body">${p.body}</div><div class="ftr"><span>${T.foot}</span><span>${n} / ${total}</span></div></section>`;
   });
+  if (KOL && !window.NO_KOTPL) html = koTpl(html);
   document.getElementById("root").innerHTML = html;
   if (LD.checks_failed.length) document.body.insertAdjacentHTML("afterbegin", `<div style="background:red;color:#fff;font-size:40px">DATA CHECKS FAILED</div>`);
 })();
