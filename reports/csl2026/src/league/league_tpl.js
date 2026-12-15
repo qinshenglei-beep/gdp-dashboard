@@ -244,11 +244,16 @@ function stackBars(order, segs, W, opts = {}) {
   return s + `</svg>`;
 }
 // ---------- ranking columns ----------
+// top 3 / bottom 3 of each rank list: [row background, rank colour]
+const HL = {top: ["#dcfce7", "#15803d"], bot: ["#fee2e2", "#b91c1c"]};
+const rkLeg = () => `<div style="position:absolute;left:26px;bottom:18px;display:flex;gap:22px;font-size:15px;color:#52525b">${[[HL.top, KOL ? "상위 3" : ZHL ? "前 3 名" : "Top 3"], [HL.bot, KOL ? "하위 3" : ZHL ? "后 3 名" : "Bottom 3"]].map(([c, t]) => `<span><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${c[0]};border:1px solid ${c[1]};margin-right:7px;vertical-align:-2px"></span>${t}</span>`).join("")}</div>`;
 function rankCol(title, fn, desc, fmt, w = 380) {
   const o = sortBy(fn, desc); const vals = o.map(id => fn(TM[id]));
   return `<div style="width:${w}px"><div style="text-align:center;font-weight:600;font-size:17px;color:#18181b;height:46px;line-height:20px">${title}</div>` + o.map((id, i) => {
     const rk = 1 + o.findIndex((_, j) => fmt(vals[j]) === fmt(vals[i]));  // rank on the displayed value (list is sorted)
-    return `<div style="display:flex;align-items:center;height:42px;border-top:1px solid #f4f4f5;padding:0 14px"><span style="width:34px;text-align:right;color:#a1a1aa;font-size:14px">${rk}.</span><span style="width:40px;text-align:center">${crest(id, 24)}</span><span style="flex:1;font-size:17px">${ts(id)}</span><span style="font-size:18px;font-weight:600">${fmt(vals[i])}</span></div>`;
+    const rr = o.length - o.map((_, j) => fmt(vals[j]) === fmt(vals[i])).lastIndexOf(true);  // same rank counted from the bottom
+    const hl = rk <= 3 ? HL.top : rr <= 3 ? HL.bot : null;
+    return `<div style="display:flex;align-items:center;height:42px;border-top:1px solid #f4f4f5;padding:0 14px${hl ? `;background:${hl[0]}` : ""}"><span style="width:34px;text-align:right;color:${hl ? hl[1] : "#a1a1aa"};font-size:14px${hl ? ";font-weight:700" : ""}">${rk}.</span><span style="width:40px;text-align:center">${crest(id, 24)}</span><span style="flex:1;font-size:17px">${ts(id)}</span><span style="font-size:18px;font-weight:600">${fmt(vals[i])}</span></div>`;
   }).join("") + `</div>`;
 }
 
@@ -258,7 +263,6 @@ const CSL_LOGO = "";
 const C = T.cover;
 pages.push({cover: true, html: (n, total) => `<section class="page dark">
 <div style="position:absolute;left:80px;top:68px">${logo(258)}</div>
-<div style="position:absolute;right:70px;top:60px;width:130px;height:130px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#27272a;font-size:${ZHL ? 30 : 22}px;text-align:center;line-height:${ZHL ? 38 : 26}px">${ZHL ? "中超<br>联赛" : "Chinese<br>Super<br>League"}</div>
 <div style="position:absolute;left:80px;top:180px;font-size:31px;color:#a1a1aa">${C.kicker}</div>
 <div style="position:absolute;left:80px;top:250px;width:200px;height:200px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center">${CSL_LOGO ? `<img src="${CSL_LOGO}" style="max-width:176px;max-height:176px" alt="">` : `<div style="text-align:center;color:#065f46;font-weight:700;font-size:${ZHL ? 40 : 30}px;line-height:${ZHL ? 52 : 38}px">${ZHL ? "2026<br>中超联赛" : "CSL<br>2026"}</div>`}</div>
 <div style="position:absolute;left:322px;top:258px;font-size:${ZHL ? 100 : 92}px;font-weight:700;line-height:118px">${C.name}</div>
@@ -364,7 +368,7 @@ pages.push({crumb: T.contents, title: T.contents, sub: T.contentsSub, body: T.se
 })();
 
 // ===== possession & territory
-page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "控球率" : "Possession", t => t.sc.RATIO_BALL_POSSESSION, true, pc, 384)}${rankCol(ZHL ? "进攻三区传球占比" : "Final-third pass share", t => t.sc.FIELD_TILT, true, pc, 384)}${rankCol(ZHL ? "传球成功率" : "Passing accuracy", t => t.sc.RATIO_PASSING_ACCURACY, true, p1, 384)}</div>`) + insCol(P.poss.ins));
+page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "控球率" : "Possession", t => t.sc.RATIO_BALL_POSSESSION, true, pc, 384)}${rankCol(ZHL ? "进攻三区传球占比" : "Final-third pass share", t => t.sc.FIELD_TILT, true, pc, 384)}${rankCol(ZHL ? "传球成功率" : "Passing accuracy", t => t.sc.RATIO_PASSING_ACCURACY, true, p1, 384)}</div>${rkLeg()}`) + insCol(P.poss.ins));
 
 // ===== phase shares
 (function () {
@@ -382,7 +386,7 @@ page("poss", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:
   const segs = A.map((a, i) => ({f: t => t.su["BYPASSED_OPPONENTS_BY_ACTION_" + a], c: cols[i]})).concat([{f: t => t.su.BYPASSED_OPPONENTS - A.reduce((s, a) => s + t.su["BYPASSED_OPPONENTS_BY_ACTION_" + a], 0), c: "#e4e4e7"}]);
   const o = sortBy(t => t.su.BYPASSED_OPPONENTS);
   const bd = sortBy(t => t.su.BYPASSED_DEFENDERS);
-  page("prog", card(0, 0, 790, 804, h3(ZHL ? "场均越过对手人数（按动作）" : "Opponents bypassed per match, by action", ZHL ? "柱末数值 = 越过对手总数" : "value = total bypassed") + `<div style="padding:8px 22px 0">${legend(A.map((a, i) => [U.act[a], cols[i]]).concat([[ZHL ? "其他动作" : "Other actions", "#e4e4e7"]]))}</div><div style="padding:0 10px">${stackBars(o, segs, 770, {fmt: f1, rowH: 40, labW: 150, total: t => t.su.BYPASSED_OPPONENTS})}</div>`) + card(805, 0, 390, 804, `<div style="padding:16px 4px 0">${rankCol(ZHL ? "场均越过后卫人数" : "Defenders bypassed per match", t => t.su.BYPASSED_DEFENDERS, true, f1, 380)}</div>`) + insCol(P.prog.ins));
+  page("prog", card(0, 0, 790, 804, h3(ZHL ? "场均越过对手人数（按动作）" : "Opponents bypassed per match, by action", ZHL ? "柱末数值 = 越过对手总数" : "value = total bypassed") + `<div style="padding:8px 22px 0">${legend(A.map((a, i) => [U.act[a], cols[i]]).concat([[ZHL ? "其他动作" : "Other actions", "#e4e4e7"]]))}</div><div style="padding:0 10px">${stackBars(o, segs, 770, {fmt: f1, rowH: 40, labW: 150, total: t => t.su.BYPASSED_OPPONENTS})}</div>`) + card(805, 0, 390, 804, `<div style="padding:16px 4px 0">${rankCol(ZHL ? "场均越过后卫人数" : "Defenders bypassed per match", t => t.su.BYPASSED_DEFENDERS, true, f1, 380)}</div>${rkLeg()}`) + insCol(P.prog.ins));
 })();
 
 // ===== xG by phase for / against
@@ -411,7 +415,7 @@ phaseStack("xgfor", "xg_ph", true, "xg");
 })();
 
 // ===== suffered progression
-page("suffer", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "对手场均越过人数" : "Opponents bypassed by the opposition", t => t.su.SUFFERED_BYPASSED_OPPONENTS, false, f1, 384)}${rankCol(ZHL ? "对手场均越过后卫人数" : "Defenders bypassed by the opposition", t => t.su.SUFFERED_BYPASSED_DEFENDERS, false, f1, 384)}${rankCol(ZHL ? "越过人数差（本队 − 对手）" : "Net bypassed (own − opposition)", t => t.su.BYPASSED_OPPONENTS - t.su.SUFFERED_BYPASSED_OPPONENTS, true, v => sgn(v, 1), 384)}</div>`) + insCol(P.suffer.ins));
+page("suffer", card(0, 0, 1190, 804, `<div style="position:absolute;left:12px;top:14px;display:flex;gap:6px">${rankCol(ZHL ? "对手场均越过人数" : "Opponents bypassed by the opposition", t => t.su.SUFFERED_BYPASSED_OPPONENTS, false, f1, 384)}${rankCol(ZHL ? "对手场均越过后卫人数" : "Defenders bypassed by the opposition", t => t.su.SUFFERED_BYPASSED_DEFENDERS, false, f1, 384)}${rankCol(ZHL ? "越过人数差（本队 − 对手）" : "Net bypassed (own − opposition)", t => t.su.BYPASSED_OPPONENTS - t.su.SUFFERED_BYPASSED_OPPONENTS, true, v => sgn(v, 1), 384)}</div>${rkLeg()}`) + insCol(P.suffer.ins));
 phaseStack("xgag", "xga_ph", false, "xga");
 
 // ===== pressing scatter
@@ -425,7 +429,7 @@ phaseStack("xgag", "xga_ph", false, "xga");
   for (let v = Math.ceil(y0); v <= y1; v += 2) s += `<line x1="${pl}" x2="${W - pr}" y1="${sy(v)}" y2="${sy(v)}" stroke="#f4f4f5"/><text x="${pl - 10}" y="${sy(v) + 5}" text-anchor="end" font-size="14" fill="#71717a">${v}</text>`;
   IDS.forEach((id, i) => s += crestSvg(id, sx(xs[i]), sy(ys[i]), 34));
   s += `<text x="${(W + pl) / 2}" y="${H - 10}" text-anchor="middle" font-size="15" fill="#52525b">${ZHL ? "PPDA（向右越低 = 压迫越强）→" : "PPDA (lower to the right = more intense) →"}</text><text transform="translate(18 ${(H - pb) / 2}) rotate(-90)" text-anchor="middle" font-size="15" fill="#52525b">${ZHL ? "平均压迫高度（米）→" : "Mean pressing height (m) →"}</text></svg>`;
-  page("press", card(0, 0, 790, 804, h3(ZHL ? "PPDA 与压迫高度" : "PPDA and pressing height") + `<div style="margin:6px 0 0 8px">${s}</div>`) + card(805, 0, 390, 804, `<div style="padding:16px 4px 0">${rankCol(ZHL ? "场均压迫次数" : "Presses per match", t => t.su.NUMBER_OF_PRESSES, true, f1, 380)}</div>`) + insCol(P.press.ins));
+  page("press", card(0, 0, 790, 804, h3(ZHL ? "PPDA 与压迫高度" : "PPDA and pressing height") + `<div style="margin:6px 0 0 8px">${s}</div>`) + card(805, 0, 390, 804, `<div style="padding:16px 4px 0">${rankCol(ZHL ? "场均压迫次数" : "Presses per match", t => t.su.NUMBER_OF_PRESSES, true, f1, 380)}</div>${rkLeg()}`) + insCol(P.press.ins));
 })();
 
 // ===== ball wins
@@ -433,7 +437,7 @@ phaseStack("xgag", "xga_ph", false, "xga");
   const Z = ["FIRST_THIRD", "MIDDLE_THIRD", "FINAL_THIRD", "OPPONENT_BOX"]; const cols = ["#a7f3d0", "#34d399", "#059669", "#065f46", "#d4d4d8"];
   const segs = Z.map((z, i) => ({f: t => t.su["BALL_WIN_REMOVED_OPPONENTS_IN_PITCH_POSITION_" + z], c: cols[i]})).concat([{f: t => t.su.BALL_WIN_REMOVED_OPPONENTS - Z.reduce((s, z) => s + t.su["BALL_WIN_REMOVED_OPPONENTS_IN_PITCH_POSITION_" + z], 0), c: cols[4]}]);
   const o = sortBy(t => t.su.BALL_WIN_REMOVED_OPPONENTS);
-  page("wins", card(0, 0, 790, 804, h3(ZHL ? "场均抢断越过对手人数（按区域）" : "Opponents removed by ball wins per match, by zone") + `<div style="padding:8px 22px 0">${legend(U.thirds.map((l, i) => [l, cols[i]]))}</div><div style="padding:0 10px">${stackBars(o, segs, 770, {fmt: f1, rowH: 42, labW: 150, total: t => t.su.BALL_WIN_REMOVED_OPPONENTS})}</div>`) + card(805, 0, 390, 804, `<div style="padding:16px 4px 0">${rankCol(ZHL ? "场均关键失误（越少越好）" : "Critical ball losses per match (fewest first)", t => t.su.CRITICAL_BALL_LOSS_NUMBER, false, f1, 380)}</div>`) + insCol(P.wins.ins));
+  page("wins", card(0, 0, 790, 804, h3(ZHL ? "场均抢断越过对手人数（按区域）" : "Opponents removed by ball wins per match, by zone") + `<div style="padding:8px 22px 0">${legend(U.thirds.map((l, i) => [l, cols[i]]))}</div><div style="padding:0 10px">${stackBars(o, segs, 770, {fmt: f1, rowH: 42, labW: 150, total: t => t.su.BALL_WIN_REMOVED_OPPONENTS})}</div>`) + card(805, 0, 390, 804, `<div style="padding:16px 4px 0">${rankCol(ZHL ? "场均关键失误（越少越好）" : "Critical ball losses per match (fewest first)", t => t.su.CRITICAL_BALL_LOSS_NUMBER, false, f1, 380)}</div>${rkLeg()}`) + insCol(P.wins.ins));
 })();
 
 // ===== set pieces table
