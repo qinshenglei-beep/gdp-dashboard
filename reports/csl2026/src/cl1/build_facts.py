@@ -23,8 +23,8 @@ ZH = {2117: "长春亚泰", 17819: "大连鲲城", 17834: "定南赣联", 17816:
       5055: "南通支云", 17831: "陕西联合", 17818: "上海嘉定汇龙", 17814: "深圳青年人", 17813: "石家庄功夫", 17815: "苏州东吴", 17833: "无锡吴钩", 17835: "延边龙鼎"}
 ZS = {2117: "长春", 17819: "大连", 17834: "定南", 17816: "佛山", 17836: "广州豹", 17821: "广西", 3515: "梅州", 17832: "南京",
       5055: "南通", 17831: "陕西", 17818: "嘉定", 17814: "深圳", 17813: "石家庄", 17815: "苏州", 17833: "无锡", 17835: "延边"}
-EN_S = {2117: "Changchun", 17819: "Dalian K'un", 17834: "Dingnan", 17816: "Foshan", 17836: "GZ-Power", 17821: "Guangxi", 3515: "Meizhou", 17832: "Nanjing",
-        5055: "Nantong", 17831: "Shaanxi", 17818: "Jiading", 17814: "Shenzhen Jrs", 17813: "Shijiazhuang", 17815: "Suzhou", 17833: "Wuxi", 17835: "Yanbian"}
+EN_S = {2117: "Changchun", 17819: "Dalian", 17834: "Dingnan", 17816: "Foshan", 17836: "GZ-Power", 17821: "Guangxi", 3515: "Meizhou", 17832: "Nanjing",
+        5055: "Nantong", 17831: "Shaanxi", 17818: "Jiading", 17814: "Shenzhen", 17813: "Shijiazhuang", 17815: "Suzhou", 17833: "Wuxi", 17835: "Yanbian"}
 IDS = list(ZH)
 NAME = {i: SQ[i]['name'] for i in IDS}
 CREST = {i: SQ[i]['img'] for i in IDS}

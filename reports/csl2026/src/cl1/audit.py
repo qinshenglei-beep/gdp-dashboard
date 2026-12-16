@@ -130,7 +130,7 @@ nil = sum(m['gh'] + m['ga'] == 0 for m in M)
 # ================================================================== cover
 pg = PAGES[0]
 for s in ['162/240', f(G / NM, 2), pct(sum(m['gh'] > m['ga'] for m in M) / NM), f(sum(T1[i]['SHOT_XG'] for i in IDS) / NM, 2)]: claim(pg, s)
-ok(NPAGES == 37, pg, 'page count')
+ok(NPAGES == 40, pg, 'page count')
 
 # ================================================================== sample
 pg = page('数据样本')
@@ -409,10 +409,18 @@ ok(float(cb[o[0]]) > float(cb[o[1]]) > float(cb[o[2]]), pg, 'trailed-points lead
 
 # ================================================================== ranking tables (rank row + value row per club)
 nred = {i: rc[i] / P[i] for i in IDS}
+for i in IDS:   # dismissals = straight reds + second yellows (Impect books a second-yellow dismissal as SECOND_YELLOW_CARD)
+    ok(rc[i] == round((SU[i]['RED_CARD'] + SU[i]['SECOND_YELLOW_CARD']) * P[i]), PAGES[0], f'dismissals = RED_CARD + SECOND_YELLOW_CARD {i}')
 RECV = lambda i, side, k: L8['recv'][str(i)][side][f'BYPASSED_OPPONENTS_RECEIVING_BY_ACTION_AVAILABILITY_{k}']
 RKC = {
  'Impect 排名：进攻': [(lambda i: gf[i] / P[i], 1, 2), (lambda i: T1[i]['SHOT_XG'] / P[i], 1, 2), (lambda i: T1[i]['PACKING_XG'] / P[i], 1, 2), (lambda i: T1[i]['SHOT_AT_GOAL_NUMBER'] / P[i], 1, 1),
                      (lambda i: SU[i]['SHOT_ASSISTS'], 1, 1), (lambda i: SU[i]['EXPECTED_GOAL_ASSISTS'], 1, 2), (lambda i: SU[i]['BYPASSED_OPPONENTS'], 1, 1), (lambda i: SU[i]['BYPASSED_DEFENDERS'], 1, 1), (lambda i: SC[i]['PXT_POSITIVE'], 1, 2)],
+ 'Impect 排名：推进效率与威胁来源': [(lambda i: SC[i]['RATIO_BYPASSED_OPPONENTS'], 1, 2), (lambda i: SC[i]['RATIO_REVERSE_PLAY'], 0, 2), (lambda i: SC[i]['RATIO_ADDED_OPPONENTS'], 0, 2),
+                     (lambda i: SC[i]['RATIO_REMOVED_OPPONENTS'], 1, 2), (lambda i: SU[i]['PXT_PASS'], 1, 2), (lambda i: SU[i]['PXT_DRIBBLE'], 1, 2), (lambda i: SU[i]['PXT_SETPIECE'], 1, 2),
+                     (lambda i: SC[i]['EXPECTED_POINTS_PACKING_XG'], 1, 2)],
+ 'Impect 排名：压迫细分': [(lambda i: SC[i]['MEAN_PRESSURE_HEIGHT'], 1, 1)] + [(lambda i, k=k: SC[i][k], 1, 'p1') for k in ('PRESSURE_DURING_OPP_BUILD_UP_PERCENT', 'PRESSURE_OPP_GK_PERCENT',
+                     'OPP_OPENING_BALLS_PRESSED_PERCENT', 'FORCED_HIGH_PASSES_PERCENT', 'PRESSURE_OPP_BTL_AFTER_OPENING_BALL_PERCENT', 'HIGH_PRESSURE_IN_COUNTER_PRESS_PERCENT')]
+                     + [(lambda i: SU[i]['NUMBER_OF_PRESSES_BUILD_UP'], 1, 1), (lambda i: SU[i]['NUMBER_OF_PRESSES_COUNTER_PRESS'], 1, 1)],
  'Impect 排名：防守': [(lambda i: ga[i] / P[i], 0, 2), (lambda i: T1[i]['A_SHOT_XG'] / P[i], 0, 2), (lambda i: T1[i]['A_PACKING_XG'] / P[i], 0, 2), (lambda i: T1[i]['A_SHOT_AT_GOAL_NUMBER'] / P[i], 0, 1),
                      (lambda i: SU[i]['SUFFERED_BYPASSED_OPPONENTS'], 0, 1), (lambda i: SU[i]['SUFFERED_BYPASSED_DEFENDERS'], 0, 1), (lambda i: SC[i]['PPDA'], 0, 2), (lambda i: SU[i]['BALL_WIN_REMOVED_OPPONENTS'], 1, 1), (lambda i: SU[i]['NUMBER_OF_PRESSES'], 1, 1)],
  'Impect 排名：对抗': [(lambda i: SC[i]['RATIO_DUELS'], 1, 'p'), (lambda i: SC[i]['RATIO_AERIAL_DUELS'], 1, 'p'), (lambda i: SC[i]['RATIO_GROUND_DUELS'], 1, 'p'), (lambda i: SC[i]['RATIO_SECOND_BALL_WINS'], 1, 'p'),
@@ -422,7 +430,7 @@ RKC = {
 for title, cols in RKC.items():
     pg = page(title); disp = []; rks = []
     for fn, hi, d in cols:
-        dv = {i: (pct(fn(i)) if d == 'p' else f(fn(i), d)) for i in IDS}; disp.append(dv); rks.append(comp_rank(dv, hi))
+        dv = {i: (pct(fn(i)) if d == 'p' else pct(fn(i), 1) if d == 'p1' else f(fn(i), d)) for i in IDS}; disp.append(dv); rks.append(comp_rank(dv, hi))
     for i in IDS:
         row(pg, [short(i)] + [r[i] for r in rks])
         row(pg, [d[i] for d in disp])
@@ -494,6 +502,11 @@ ok(nshown == RES['g'] + RES['a'], pg, f'per-90 rows shown {nshown}, expected {RE
 
 # ================================================================== appendix / footers
 pg = page('方法说明'); claim(pg, f'{NM}'); claim(pg, '25%')
+pg = page('压迫与推进效率指标说明')
+TITLES = [p.title.replace(' ', '') for p in PAGES]
+claim(pg, f'第{TITLES.index("Impect排名：推进效率与威胁来源") + 1}页与第{TITLES.index("Impect排名：压迫细分") + 1}页各项指标的定义')
+claim(pg, f'第{TITLES.index("场均积分、预期积分与xG") + 1}页的xPts基于射门xG')
+for s in ('受压强度≥20%', '受压强度≥10%', '高强度压迫（≥50%）', '至少10名球员', '距球门35米内'): claim(pg, s)
 for p in PAGES[2:]: ok(f'样本{NM}/240场' in p.flat and '*嘉定样本仅8场' in p.flat, p, 'footer')
 
 print(f'checks {RES["checks"]}  failed {len(FAILS)}')
